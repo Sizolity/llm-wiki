@@ -1,0 +1,39 @@
+{{define "wiki-content.html"}}
+  {{if .Active}}
+    <article class="wiki-article">
+      <div class="article-kicker">
+        <svg class="article-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8 13h8M8 16h6"/></svg>
+        WIKI PAGE
+      </div>
+      <h1>{{.Active.Title}}</h1>
+      <div class="article-meta"><span class="meta-dot"></span> {{if .Active.Archived}}Archived page · history retained{{else}}Revision {{.Active.Revision}} · Maintained by your AI wiki{{end}}</div>
+      {{if not .Active.Archived}}
+        <div class="article-actions">
+          <button class="button button-light" type="button" hx-get="/wiki/{{.Active.Slug}}/edit" hx-target="#wiki-content" hx-swap="innerHTML">Edit Markdown</button>
+        </div>
+      {{end}}
+      <div class="markdown-body">{{.Active.Body}}</div>
+      {{if .Active.Sources}}
+        <section class="page-sources" aria-label="Source evidence">
+          <h2>Source evidence</h2>
+          {{range .Active.Sources}}
+            <a href="/sources/{{.VersionID}}" hx-get="/sources/{{.VersionID}}" hx-target="#wiki-content" hx-swap="innerHTML" hx-push-url="true">
+              {{.Title}} · v{{.Version}} <span>{{.Filename}}</span>
+            </a>
+          {{end}}
+        </section>
+      {{end}}
+    </article>
+  {{else}}
+    <div class="empty-state">
+      <div class="empty-illustration" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></svg>
+      </div>
+      <span class="eyebrow">YOUR KNOWLEDGE, CONNECTED</span>
+      <h1>A wiki that grows<br>with what you learn.</h1>
+      <p>Bring in a source to create your first page. Your wiki will connect the ideas and keep an evolving overview as you add more.</p>
+      <button class="button button-primary" type="button" onclick="document.getElementById('source-file').click()">Add your first source <span>↑</span></button>
+      <div class="empty-footnote"><span>01</span> Sources stay yours <i></i><span>02</span> Wiki grows over time</div>
+    </div>
+  {{end}}
+{{end}}

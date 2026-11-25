@@ -1,0 +1,9 @@
+{{define "wiki-source.html"}}
+  <article class="wiki-article source-article">
+    <div class="article-kicker">IMMUTABLE SOURCE SNAPSHOT</div>
+    <h1>{{.Source.SourceTitle}}</h1>
+    <div class="article-meta">Version {{.Source.Version}} · {{.Source.OriginalFilename}}</div>
+    <div class="source-body">{{.Content}}</div>
+    <p><a class="source-back" href="/">Back to wiki pages</a></p>
+  </article>
+{{end}}

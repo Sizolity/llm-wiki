@@ -1,0 +1,23 @@
+{{define "runs-list.html"}}
+  {{template "runs-list-content.html" .}}
+{{end}}
+
+{{define "runs-list-content.html"}}
+  {{if .Runs}}
+    <div class="run-list">
+      {{range .Runs}}
+        <article class="run-item" id="run-{{.ID}}">
+          <div class="run-item-top">
+            <span class="run-dot run-{{.Status}}"></span>
+            <span class="run-source">{{if .SourceTitle}}{{.SourceTitle}}{{else}}Wiki maintenance{{end}}</span>
+            <span class="run-status">{{.Status}}</span>
+          </div>
+          {{if gt .Version 0}}<div class="run-version">Source version {{.Version}}</div>{{end}}
+          {{if .Summary}}<p>{{.Summary}}</p>{{else if .Error}}<p class="run-error">{{.Error}}</p>{{else if eq .Status "queued"}}<p>Waiting for the maintenance worker…</p>{{else if eq .Status "running"}}<p>Comparing source with the wiki…</p>{{end}}
+        </article>
+      {{end}}
+    </div>
+  {{else}}
+    <div class="sidebar-empty">Runs will appear when you add a source.</div>
+  {{end}}
+{{end}}

@@ -1,0 +1,51 @@
+{{define "followups-list.html"}}
+  {{template "followups-list-content.html" .}}
+{{end}}
+
+{{define "followups-list-content.html"}}
+  {{if .FollowUpError}}<div class="followup-error" role="alert">{{.FollowUpError}}</div>{{end}}
+  <div class="section-heading">
+    <span>FOLLOW-UPS</span>
+    <span class="section-count">{{len .FollowUps}}</span>
+  </div>
+  {{if .FollowUps}}
+    <div class="followup-list">
+      {{range .FollowUps}}
+        {{$followUp := .}}
+        <article class="followup-item">
+          <div class="followup-item-heading">
+            <span class="followup-type">{{.Type}}</span>
+            <span class="followup-status">{{.Status}}</span>
+          </div>
+          <h3>{{.Question}}</h3>
+          <p>{{.Reason}}</p>
+          {{if or .Pages .Sources}}
+            <div class="followup-links">
+              {{range .Pages}}
+                {{if .URL}}<a href="{{.URL}}" hx-get="{{.URL}}" hx-target="#wiki-content" hx-swap="innerHTML">{{.Label}}</a>{{else}}<span>{{.Label}}</span>{{end}}
+              {{end}}
+              {{range .Sources}}
+                <a href="{{.URL}}" hx-get="{{.URL}}" hx-target="#wiki-content" hx-swap="innerHTML" hx-push-url="true">{{.Label}}</a>
+              {{end}}
+            </div>
+          {{end}}
+          <div class="followup-actions">
+            {{if or (eq .Status "pending") (eq .Status "in_progress") (eq .Status "deferred")}}
+              <form hx-post="/followups/{{.ID}}/investigate" hx-target="#followup-panel" hx-swap="innerHTML" hx-disabled-elt="find button">
+                <button type="submit" class="followup-action-primary">Investigate</button>
+              </form>
+            {{end}}
+            {{range .Actions}}
+              <form hx-post="/followups/{{$followUp.ID}}/status" hx-target="#followup-panel" hx-swap="innerHTML" hx-disabled-elt="find button">
+                <input type="hidden" name="status" value="{{.Status}}">
+                <button type="submit">{{.Label}}</button>
+              </form>
+            {{end}}
+          </div>
+        </article>
+      {{end}}
+    </div>
+  {{else}}
+    <div class="sidebar-empty">No open follow-ups.</div>
+  {{end}}
+{{end}}

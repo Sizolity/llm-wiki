@@ -1,0 +1,27 @@
+{{define "wiki-edit.html"}}
+  {{if .Active}}
+    <article class="wiki-article edit-article">
+      <div class="article-kicker">EDIT WIKI PAGE</div>
+      <h1>{{.Active.Title}}</h1>
+      {{if .Error}}<div class="edit-error" role="alert">{{.Error}}</div>{{end}}
+      <form class="page-edit-form" hx-post="/wiki/{{.Active.Slug}}/edit" hx-target="#wiki-content" hx-swap="innerHTML" hx-disabled-elt="find button">
+        <input type="hidden" name="base_revision" value="{{.BaseRevision}}">
+        <label for="page-markdown">Markdown content</label>
+        <textarea id="page-markdown" name="content" rows="18" required>{{.Draft}}</textarea>
+        {{if .HasConflict}}
+          <details class="current-revision">
+            <summary>Current saved revision {{.Active.Revision}}</summary>
+            <pre>{{.Active.Body}}</pre>
+          </details>
+          <button class="button button-light" type="button" data-revision="{{.Active.RevisionID}}"
+            onclick="this.form.elements.base_revision.value=this.dataset.revision">Use current revision as save base</button>
+        {{end}}
+        <div class="edit-actions">
+          <button class="button button-primary" type="submit">Save revision</button>
+          <button class="button button-light" type="button" hx-get="/wiki/{{.Active.Slug}}" hx-target="#wiki-content" hx-swap="innerHTML">Cancel</button>
+          <span>Saving creates a revision and maintenance event; it does not start an LLM run.</span>
+        </div>
+      </form>
+    </article>
+  {{end}}
+{{end}}
