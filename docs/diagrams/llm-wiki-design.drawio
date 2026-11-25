@@ -1,0 +1,489 @@
+<mxfile host="65bd71144e">
+    <diagram id="app-shell" name="应用骨架">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="LLM Wiki · 搜索优先外壳与 HTMX 模块契约" vertex="1">
+                    <mxGeometry height="26" width="880" x="40" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="browser" parent="1" style="swimlane;html=1;startSize=40;container=1;collapsible=0;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#F7F8FA;strokeColor=#D5DAE1;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=2;" value="浏览器 · 常驻文档外壳　&lt;font color=&quot;#5A626E&quot;&gt;完整页只在冷启动 / 刷新 / 历史恢复时返回&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="160" width="748" y="44" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar-m" parent="browser" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="&lt;b&gt;顶栏 #topbar&lt;/b&gt;&lt;br&gt;品牌 · 收件箱 · 添加资料" vertex="1">
+                    <mxGeometry height="106" width="160" x="12" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="main-m" parent="browser" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="&lt;b&gt;主区 #main&lt;/b&gt;&lt;br&gt;搜索 / 线程 / 阅读 / 收件箱" vertex="1">
+                    <mxGeometry height="106" width="160" x="200" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="overlay-m" parent="browser" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="&lt;b&gt;浮层 #overlay&lt;/b&gt;&lt;br&gt;问答 · 上传 · 活动抽屉" vertex="1">
+                    <mxGeometry height="106" width="160" x="388" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="toast-m" parent="browser" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="&lt;b&gt;提示 #toast&lt;/b&gt;&lt;br&gt;处理进度 · 结果通知" vertex="1">
+                    <mxGeometry height="106" width="160" x="576" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="transport" parent="1" style="swimlane;html=1;startSize=40;container=1;collapsible=0;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#F7F8FA;strokeColor=#D5DAE1;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=2;" value="HTMX 传输契约　&lt;font color=&quot;#5A626E&quot;&gt;属性即协议：局部更新 / 命名事件 / SSE&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="160" width="748" y="240" as="geometry"/>
+                </mxCell>
+                <mxCell id="nav" parent="transport" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#B8C4D6;fontColor=#1B1F24;" value="&lt;b&gt;局部导航&lt;/b&gt;&lt;br&gt;hx-get · hx-target · hx-push-url" vertex="1">
+                    <mxGeometry height="106" width="160" x="12" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="event" parent="transport" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#B8C4D6;fontColor=#1B1F24;" value="&lt;b&gt;事件总线&lt;/b&gt;&lt;br&gt;HX-Trigger: wiki:changed" vertex="1">
+                    <mxGeometry height="106" width="160" x="200" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="oob" parent="transport" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#B8C4D6;fontColor=#1B1F24;" value="&lt;b&gt;OOB 更新&lt;/b&gt;&lt;br&gt;hx-swap-oob 计数 / Toast" vertex="1">
+                    <mxGeometry height="106" width="160" x="388" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="sse" parent="transport" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=14;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#B8C4D6;fontColor=#1B1F24;" value="&lt;b&gt;SSE&lt;/b&gt;&lt;br&gt;sse-connect · chat.delta" vertex="1">
+                    <mxGeometry height="106" width="160" x="576" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="server" parent="1" style="swimlane;html=1;startSize=40;container=1;collapsible=0;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#F7F8FA;strokeColor=#D5DAE1;swimlaneFillColor=#FFFFFF;rounded=1;arcSize=2;" value="Go 服务端　&lt;font color=&quot;#5A626E&quot;&gt;业务状态与页面 HTML 由服务端持有&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="330" width="372" x="188" y="436" as="geometry"/>
+                </mxCell>
+                <mxCell id="router" parent="server" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="&lt;b&gt;路由渲染层&lt;/b&gt;&lt;br&gt;HX-Request ? 片段 : 完整页" vertex="1">
+                    <mxGeometry height="106" width="160" x="12" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="modules" parent="server" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="&lt;b&gt;模块处理器&lt;/b&gt;&lt;br&gt;search · threads · pages&lt;br&gt;inbox · sources" vertex="1">
+                    <mxGeometry height="106" width="160" x="12" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="worker" parent="server" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="&lt;b&gt;维护 Worker&lt;/b&gt;&lt;br&gt;领取 Run · 调用 LLM&lt;br&gt;提交修订" vertex="1">
+                    <mxGeometry height="106" width="160" x="200" y="42" as="geometry"/>
+                </mxCell>
+                <mxCell id="hub" parent="server" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;" value="&lt;b&gt;事件 / SSE Hub&lt;/b&gt;&lt;br&gt;命名事件 · Last-Event-ID" vertex="1">
+                    <mxGeometry height="106" width="160" x="200" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="server" source="router" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="modules">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="server" source="modules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;dashed=1;" target="hub">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="server" source="worker" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;dashed=1;" target="hub">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="db" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=12;align=left;verticalAlign=top;spacingLeft=8;fillColor=#F3EEFF;strokeColor=#B9A6F0;fontColor=#1B1F24;" value="&lt;b&gt;SQLite&lt;/b&gt;&lt;br&gt;来源 · 修订 · Run · 事件 · 会话" vertex="1">
+                    <mxGeometry height="84" width="120" x="314" y="806" as="geometry"/>
+                </mxCell>
+                <mxCell id="wiki" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;fillColor=#F3EEFF;strokeColor=#B9A6F0;fontColor=#1B1F24;" value="&lt;b&gt;Wiki Markdown&lt;/b&gt;&lt;br&gt;data/wiki/*.md" vertex="1">
+                    <mxGeometry height="106" width="160" x="776" y="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="raw" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=top;spacingLeft=10;fillColor=#F3EEFF;strokeColor=#B9A6F0;fontColor=#1B1F24;" value="&lt;b&gt;来源快照&lt;/b&gt;&lt;br&gt;data/raw/ · 不可变" vertex="1">
+                    <mxGeometry height="106" width="160" x="776" y="800" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="browser" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;startArrow=open;" target="transport">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="transport" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;startArrow=open;" target="server">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="modules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="db">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="modules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="wiki">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="worker" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="raw">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="sse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;dashed=1;" target="hub">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="656" y="465"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="home" name="01 首页 · 搜索优先">
+        <mxGraphModel dx="1023" dy="684" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="首页 · 搜索优先（桌面）" vertex="1">
+                    <mxGeometry height="26" width="880" x="40" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="frame" parent="1" style="rounded=1;arcSize=2;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;" value="" vertex="1">
+                    <mxGeometry height="600" width="880" x="40" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar" parent="1" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#E4E9E2;" value="" vertex="1">
+                    <mxGeometry height="46" width="856" x="52" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar-left" parent="1" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="fieldnotes　/　Search" vertex="1">
+                    <mxGeometry height="30" width="600" x="68" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tb0" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="Inbox 3" vertex="1">
+                    <mxGeometry height="30" width="84" x="700" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tb1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#2F684E;strokeColor=#2F684E;fontColor=#FFFFFF;fontStyle=1;" value="＋ Add source" vertex="1">
+                    <mxGeometry height="30" width="116" x="792" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="kicker" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="SEARCH YOUR WIKI" vertex="1">
+                    <mxGeometry height="16" width="600" x="180" y="122" as="geometry"/>
+                </mxCell>
+                <mxCell id="q" parent="1" style="text;html=1;fontSize=26;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;fontFamily=Georgia;" value="How do baselines differ?" vertex="1">
+                    <mxGeometry height="40" width="600" x="180" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="input" parent="1" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#1B1F24;" value="How do baselines differ?" vertex="1">
+                    <mxGeometry height="50" width="600" x="180" y="192" as="geometry"/>
+                </mxCell>
+                <mxCell id="ask" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#2F684E;strokeColor=#2F684E;fontColor=#FFFFFF;fontStyle=1;" value="Ask ⌘↵" vertex="1">
+                    <mxGeometry height="34" width="68" x="700" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="hint" parent="1" style="text;html=1;fontSize=10;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="12 page matches　·　⌘Enter to ask this question" vertex="1">
+                    <mxGeometry height="16" width="600" x="180" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="r0" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;Climate models&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;climate-models.md · baselines differ between the two observational series&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="56" width="600" x="180" y="276" as="geometry"/>
+                </mxCell>
+                <mxCell id="r1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;Measurement methods&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;measurement-methods.md · the 2019 estimate used a different baseline period&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="56" width="600" x="180" y="340" as="geometry"/>
+                </mxCell>
+                <mxCell id="r2" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;Evidence review&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;evidence-review.md · open question: does the method explain the gap?&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="56" width="600" x="180" y="404" as="geometry"/>
+                </mxCell>
+                <mxCell id="cta" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=12;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#EDF4EE;strokeColor=#C9DBC9;fontColor=#214F39;fontStyle=1;" value="✳ Ask your wiki · “How do baselines differ?”　→" vertex="1">
+                    <mxGeometry height="42" width="600" x="180" y="476" as="geometry"/>
+                </mxCell>
+                <mxCell id="drop" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FAFBF8;strokeColor=#C8D2C6;fontColor=#5A626E;dashed=1;" value="Drop a .md or .txt file to add a source" vertex="1">
+                    <mxGeometry height="44" width="600" x="180" y="532" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Search is instant. Ask cites the pages it used. Nothing is written unless you edit or add a source." vertex="1">
+                    <mxGeometry height="16" width="600" x="180" y="586" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="thread" name="02 问答线程">
+        <mxGraphModel dx="1227" dy="821" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="问答线程（桌面）" vertex="1">
+                    <mxGeometry height="26" width="880" x="40" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="frame" parent="1" style="rounded=1;arcSize=2;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;" value="" vertex="1">
+                    <mxGeometry height="600" width="880" x="40" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar" parent="1" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#E4E9E2;" value="" vertex="1">
+                    <mxGeometry height="46" width="856" x="52" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar-left" parent="1" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="← Search　·　Thread" vertex="1">
+                    <mxGeometry height="30" width="600" x="68" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tb0" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="＋ New question" vertex="1">
+                    <mxGeometry height="30" width="124" x="784" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="listbg" parent="1" style="rounded=0;html=1;fillColor=#FAFBF8;strokeColor=#E4E9E2;" value="" vertex="1">
+                    <mxGeometry height="520" width="240" x="52" y="108" as="geometry"/>
+                </mxCell>
+                <mxCell id="listlabel" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="THREADS" vertex="1">
+                    <mxGeometry height="16" width="208" x="68" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="new" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="＋ New question" vertex="1">
+                    <mxGeometry height="32" width="208" x="68" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="t0" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#EDF4EE;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;Baselines and time ranges&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;2 sources · 3 messages&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="52" width="208" x="68" y="186" as="geometry"/>
+                </mxCell>
+                <mxCell id="t1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;Merge duplicate pages?&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;1 source · 2 messages&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="52" width="208" x="68" y="246" as="geometry"/>
+                </mxCell>
+                <mxCell id="t2" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;What changed in v2?&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;1 source · 4 messages&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="52" width="208" x="68" y="306" as="geometry"/>
+                </mxCell>
+                <mxCell id="t3" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;Open questions&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;no sources · 1 message&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="52" width="208" x="68" y="366" as="geometry"/>
+                </mxCell>
+                <mxCell id="u1" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fontSize=11;align=right;verticalAlign=middle;spacingLeft=10;fillColor=#EFF2ED;strokeColor=#EFF2ED;fontColor=#2E3B32;" value="How do baselines differ between the studies?" vertex="1">
+                    <mxGeometry height="44" width="432" x="444" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="a1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#46534A;" value="They use different baseline periods. &lt;b&gt;Climate models&lt;/b&gt; compares them directly; &lt;b&gt;Measurement methods&lt;/b&gt; explains why the 2019 number shifted.&lt;br&gt;&lt;font color=&quot;#214F39&quot;&gt;↳ Climate models　↳ Measurement methods&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="92" width="552" x="324" y="176" as="geometry"/>
+                </mxCell>
+                <mxCell id="u2" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fontSize=11;align=right;verticalAlign=middle;spacingLeft=10;fillColor=#EFF2ED;strokeColor=#EFF2ED;fontColor=#2E3B32;" value="Does that change the 2019 estimate?" vertex="1">
+                    <mxGeometry height="38" width="424" x="452" y="282" as="geometry"/>
+                </mxCell>
+                <mxCell id="a2" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#46534A;" value="It qualifies it rather than replaces it. The estimate still holds for the earlier series, but not for the later one.▍" vertex="1">
+                    <mxGeometry height="84" width="552" x="324" y="334" as="geometry"/>
+                </mxCell>
+                <mxCell id="stop" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#8D4035;fontStyle=1;" value="Stop" vertex="1">
+                    <mxGeometry height="24" width="56" x="820" y="388" as="geometry"/>
+                </mxCell>
+                <mxCell id="composer" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=12;align=left;verticalAlign=top;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#D8E0D7;fontColor=#5A626E;" value="Ask a follow-up…" vertex="1">
+                    <mxGeometry height="88" width="552" x="324" y="474" as="geometry"/>
+                </mxCell>
+                <mxCell id="send" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#2F684E;strokeColor=#2F684E;fontColor=#FFFFFF;fontStyle=1;" value="Ask →" vertex="1">
+                    <mxGeometry height="28" width="56" x="812" y="522" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Threads are saved. Answers never modify the wiki; page changes only happen through edits or new sources." vertex="1">
+                    <mxGeometry height="16" width="552" x="324" y="576" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="reader" name="03 阅读页">
+        <mxGraphModel dx="1227" dy="821" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="阅读页（桌面）" vertex="1">
+                    <mxGeometry height="26" width="880" x="40" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="frame" parent="1" style="rounded=1;arcSize=2;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;" value="" vertex="1">
+                    <mxGeometry height="600" width="880" x="40" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar" parent="1" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#E4E9E2;" value="" vertex="1">
+                    <mxGeometry height="46" width="856" x="52" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar-left" parent="1" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="← Search　·　Knowledge base / Climate models" vertex="1">
+                    <mxGeometry height="30" width="600" x="68" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tb0" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="Edit" vertex="1">
+                    <mxGeometry height="30" width="60" x="776" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tb1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="More" vertex="1">
+                    <mxGeometry height="30" width="60" x="844" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="toc-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="ON THIS PAGE" vertex="1">
+                    <mxGeometry height="16" width="150" x="68" y="122" as="geometry"/>
+                </mxCell>
+                <mxCell id="toc0" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Baselines" vertex="1">
+                    <mxGeometry height="20" width="150" x="68" y="146" as="geometry"/>
+                </mxCell>
+                <mxCell id="toc1" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Time ranges" vertex="1">
+                    <mxGeometry height="20" width="150" x="68" y="170" as="geometry"/>
+                </mxCell>
+                <mxCell id="toc2" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Open questions" vertex="1">
+                    <mxGeometry height="20" width="150" x="68" y="194" as="geometry"/>
+                </mxCell>
+                <mxCell id="toc3" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Sources" vertex="1">
+                    <mxGeometry height="20" width="150" x="68" y="218" as="geometry"/>
+                </mxCell>
+                <mxCell id="kicker" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="WIKI PAGE" vertex="1">
+                    <mxGeometry height="16" width="560" x="250" y="122" as="geometry"/>
+                </mxCell>
+                <mxCell id="ptitle" parent="1" style="text;html=1;fontSize=26;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;fontFamily=Georgia;" value="Climate models" vertex="1">
+                    <mxGeometry height="40" width="560" x="250" y="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="pmeta" parent="1" style="text;html=1;fontSize=10;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Revision 7 · updated 2 days ago · 2 sources · 1 open item" vertex="1">
+                    <mxGeometry height="16" width="560" x="250" y="186" as="geometry"/>
+                </mxCell>
+                <mxCell id="body" parent="1" style="text;html=1;fontSize=12;align=left;verticalAlign=top;fontColor=#3F4B42;whiteSpace=wrap;" value="Models combine observations with assumptions about how the system responds to change.&lt;br&gt;&lt;br&gt;&lt;b&gt;Baselines&lt;/b&gt;&lt;br&gt;The two studies use different baseline periods, which explains most of the gap. Later work qualifies the 2019 estimate rather than replacing it.&lt;br&gt;&lt;br&gt;• Baselines differ between studies&lt;br&gt;• The 2019 estimate applies to the earlier series&lt;br&gt;• Measurement methods remain uncertain" vertex="1">
+                    <mxGeometry height="188" width="560" x="250" y="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="divider" parent="1" style="html=1;fillColor=none;strokeColor=#E4E9E2;" value="" vertex="1">
+                    <mxGeometry height="1" width="560" x="250" y="418" as="geometry"/>
+                </mxCell>
+                <mxCell id="src-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="SOURCE EVIDENCE" vertex="1">
+                    <mxGeometry height="16" width="560" x="250" y="430" as="geometry"/>
+                </mxCell>
+                <mxCell id="src1" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#214F39;whiteSpace=wrap;" value="Research Notes · v2　　notes.md　　→" vertex="1">
+                    <mxGeometry height="20" width="560" x="250" y="450" as="geometry"/>
+                </mxCell>
+                <mxCell id="src2" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#214F39;whiteSpace=wrap;" value="Field observations · v1　　observations.md　　→" vertex="1">
+                    <mxGeometry height="20" width="560" x="250" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="RELATED" vertex="1">
+                    <mxGeometry height="16" width="560" x="250" y="502" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel1" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#214F39;whiteSpace=wrap;" value="Measurement methods　·　Evidence review" vertex="1">
+                    <mxGeometry height="20" width="560" x="250" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="cta" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#EDF4EE;strokeColor=#C9DBC9;fontColor=#214F39;fontStyle=1;" value="✳ Ask about this page" vertex="1">
+                    <mxGeometry height="36" width="240" x="250" y="552" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Edit saves a new revision. Ask opens a thread seeded with this page; neither silently rewrites the page." vertex="1">
+                    <mxGeometry height="14" width="560" x="250" y="600" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="inbox" name="04 收件箱">
+        <mxGraphModel dx="1227" dy="821" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="收件箱 · 待处理事项（桌面）" vertex="1">
+                    <mxGeometry height="26" width="880" x="40" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="frame" parent="1" style="rounded=1;arcSize=2;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;" value="" vertex="1">
+                    <mxGeometry height="600" width="880" x="40" y="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar" parent="1" style="rounded=0;html=1;fillColor=#FFFFFF;strokeColor=#E4E9E2;" value="" vertex="1">
+                    <mxGeometry height="46" width="856" x="52" y="52" as="geometry"/>
+                </mxCell>
+                <mxCell id="topbar-left" parent="1" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Inbox　·　3 open" vertex="1">
+                    <mxGeometry height="30" width="600" x="68" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tb0" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="All" vertex="1">
+                    <mxGeometry height="30" width="56" x="700" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="tb1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="Filters" vertex="1">
+                    <mxGeometry height="30" width="76" x="764" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="listbg" parent="1" style="rounded=0;html=1;fillColor=#FAFBF8;strokeColor=#E4E9E2;" value="" vertex="1">
+                    <mxGeometry height="520" width="330" x="52" y="108" as="geometry"/>
+                </mxCell>
+                <mxCell id="i0" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;fillColor=#EDF4EE;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;CONFLICT · PENDING&lt;/b&gt;&lt;br&gt;Two sources disagree on the 2019 baseline.&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;Climate models · 2 sources&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="84" width="298" x="68" y="122" as="geometry"/>
+                </mxCell>
+                <mxCell id="i1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;DECISION · PENDING&lt;/b&gt;&lt;br&gt;Merge “Measurement methods” into “Evidence review”?&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;2 pages · 1 source&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="84" width="298" x="68" y="218" as="geometry"/>
+                </mxCell>
+                <mxCell id="i2" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;INVESTIGATION · IN PROGRESS&lt;/b&gt;&lt;br&gt;Does the method explain the gap?&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;Measurement methods · 1 source&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="84" width="298" x="68" y="314" as="geometry"/>
+                </mxCell>
+                <mxCell id="i3" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;MAINTENANCE · BLOCKED&lt;/b&gt;&lt;br&gt;Rename failed: target path already exists.&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;old-name · run 8f3a&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="84" width="298" x="68" y="410" as="geometry"/>
+                </mxCell>
+                <mxCell id="badge" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#9A6A32;whiteSpace=wrap;fontStyle=1;" value="CONFLICT · PENDING" vertex="1">
+                    <mxGeometry height="16" width="510" x="398" y="122" as="geometry"/>
+                </mxCell>
+                <mxCell id="q" parent="1" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;fontFamily=Georgia;" value="Two sources disagree on the 2019 baseline." vertex="1">
+                    <mxGeometry height="40" width="510" x="398" y="142" as="geometry"/>
+                </mxCell>
+                <mxCell id="reason" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=top;fontColor=#5A626E;whiteSpace=wrap;" value="Research Notes v2 uses a 2005 baseline; Field observations v1 uses 2015. Neither source explains the choice." vertex="1">
+                    <mxGeometry height="44" width="510" x="398" y="190" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel-label" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="RELATED" vertex="1">
+                    <mxGeometry height="16" width="510" x="398" y="246" as="geometry"/>
+                </mxCell>
+                <mxCell id="rel1" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=middle;fontColor=#214F39;whiteSpace=wrap;" value="Climate models　·　Research Notes · v2　·　Field observations · v1" vertex="1">
+                    <mxGeometry height="20" width="510" x="398" y="264" as="geometry"/>
+                </mxCell>
+                <mxCell id="quote" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FAFBF8;strokeColor=#E4E9E2;fontColor=#46534A;" value="“The 2019 estimate used a different baseline period than the earlier series.”" vertex="1">
+                    <mxGeometry height="62" width="510" x="398" y="296" as="geometry"/>
+                </mxCell>
+                <mxCell id="investigate" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#2F684E;strokeColor=#2F684E;fontColor=#FFFFFF;fontStyle=1;" value="Investigate" vertex="1">
+                    <mxGeometry height="36" width="100" x="398" y="378" as="geometry"/>
+                </mxCell>
+                <mxCell id="resolve" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="Resolve" vertex="1">
+                    <mxGeometry height="36" width="84" x="506" y="378" as="geometry"/>
+                </mxCell>
+                <mxCell id="defer" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#214F39;fontStyle=1;" value="Defer" vertex="1">
+                    <mxGeometry height="36" width="70" x="598" y="378" as="geometry"/>
+                </mxCell>
+                <mxCell id="dismiss" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#5A626E;fontStyle=1;" value="Dismiss" vertex="1">
+                    <mxGeometry height="36" width="76" x="676" y="378" as="geometry"/>
+                </mxCell>
+                <mxCell id="note" parent="1" style="text;html=1;fontSize=10;align=left;verticalAlign=top;fontColor=#5A626E;whiteSpace=wrap;" value="Investigate starts a new run and keeps the item open. Resolve records your decision and closes it. Every action appends to the maintenance log." vertex="1">
+                    <mxGeometry height="44" width="510" x="398" y="432" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="mobile" name="05 移动端">
+        <mxGraphModel dx="1227" dy="821" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0" adaptiveColors="auto">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=17;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="移动端 · 首页 / 阅读 / 问答" vertex="1">
+                    <mxGeometry height="26" width="880" x="40" y="8" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;" value="" vertex="1">
+                    <mxGeometry height="540" width="280" x="40" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;" value="" vertex="1">
+                    <mxGeometry height="540" width="280" x="340" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fontSize=11;align=left;verticalAlign=middle;spacingLeft=0;fillColor=#FFFFFF;strokeColor=#D5DAE1;fontColor=#1B1F24;" value="" vertex="1">
+                    <mxGeometry height="540" width="280" x="640" y="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-title" parent="1" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="fieldnotes" vertex="1">
+                    <mxGeometry height="20" width="160" x="56" y="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-inbox" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=9;align=center;verticalAlign=middle;spacingLeft=2;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#5A626E;" value="Inbox 3" vertex="1">
+                    <mxGeometry height="22" width="72" x="232" y="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-search" parent="1" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontSize=13;align=left;verticalAlign=middle;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#D8DFD7;fontColor=#5A626E;" value="Search or ask…" vertex="1">
+                    <mxGeometry height="44" width="248" x="56" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-hint" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="12 results · ⌘Enter to ask" vertex="1">
+                    <mxGeometry height="14" width="248" x="56" y="182" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-r1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;Climate models&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;baselines, time ranges&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="48" width="248" x="56" y="204" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-r2" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="&lt;b&gt;Measurement methods&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5A626E&quot;&gt;2019 estimate, baseline&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="48" width="248" x="56" y="260" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-cta" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#EDF4EE;strokeColor=#C9DBC9;fontColor=#214F39;fontStyle=1;" value="✳ Ask this question" vertex="1">
+                    <mxGeometry height="36" width="248" x="56" y="320" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-recent" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="CONTINUE READING" vertex="1">
+                    <mxGeometry height="14" width="248" x="56" y="376" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-rec1" parent="1" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="Climate models" vertex="1">
+                    <mxGeometry height="36" width="248" x="56" y="396" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-rec2" parent="1" style="rounded=1;arcSize=6;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#1B1F24;" value="Evidence review" vertex="1">
+                    <mxGeometry height="36" width="248" x="56" y="440" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-tab" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FAFBF8;strokeColor=#E4E9E2;fontColor=#5A626E;fontStyle=1;" value="Search　　Inbox　　＋ Add" vertex="1">
+                    <mxGeometry height="36" width="248" x="56" y="548" as="geometry"/>
+                </mxCell>
+                <mxCell id="ma-cap" parent="1" style="text;html=1;fontSize=9;align=center;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="首页：搜索与提问共用入口" vertex="1">
+                    <mxGeometry height="14" width="280" x="40" y="612" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-title" parent="1" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="←　Climate models" vertex="1">
+                    <mxGeometry height="20" width="248" x="356" y="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-kicker" parent="1" style="text;html=1;fontSize=8;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="WIKI PAGE" vertex="1">
+                    <mxGeometry height="14" width="248" x="356" y="112" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-ptitle" parent="1" style="text;html=1;fontSize=18;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;fontFamily=Georgia;" value="Climate models" vertex="1">
+                    <mxGeometry height="30" width="248" x="356" y="128" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-meta" parent="1" style="text;html=1;fontSize=9;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="Revision 7 · 2 sources" vertex="1">
+                    <mxGeometry height="14" width="248" x="356" y="162" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-body" parent="1" style="text;html=1;fontSize=11;align=left;verticalAlign=top;fontColor=#3F4B42;whiteSpace=wrap;" value="Models combine observations with assumptions about how the system responds to change.&lt;br&gt;&lt;br&gt;&lt;b&gt;Baselines&lt;/b&gt;&lt;br&gt;The two studies use different baseline periods. Later work qualifies the 2019 estimate.&lt;br&gt;&lt;br&gt;• Baselines differ&lt;br&gt;• 2019 applies to the earlier series" vertex="1">
+                    <mxGeometry height="190" width="248" x="356" y="186" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-div" parent="1" style="html=1;fillColor=none;strokeColor=#E4E9E2;" value="" vertex="1">
+                    <mxGeometry height="1" width="248" x="356" y="390" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-src" parent="1" style="text;html=1;fontSize=8;align=left;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;fontStyle=1;" value="SOURCE EVIDENCE" vertex="1">
+                    <mxGeometry height="14" width="248" x="356" y="400" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-src1" parent="1" style="text;html=1;fontSize=10;align=left;verticalAlign=middle;fontColor=#214F39;whiteSpace=wrap;" value="Research Notes · v2" vertex="1">
+                    <mxGeometry height="16" width="248" x="356" y="418" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-cta" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=11;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#EDF4EE;strokeColor=#C9DBC9;fontColor=#214F39;fontStyle=1;" value="✳ Ask about this page" vertex="1">
+                    <mxGeometry height="36" width="248" x="356" y="448" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-tab" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#FAFBF8;strokeColor=#E4E9E2;fontColor=#5A626E;fontStyle=1;" value="Search　　Inbox　　Edit" vertex="1">
+                    <mxGeometry height="36" width="248" x="356" y="548" as="geometry"/>
+                </mxCell>
+                <mxCell id="mb-cap" parent="1" style="text;html=1;fontSize=9;align=center;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="阅读页：正文优先，目录与来源收进浮层" vertex="1">
+                    <mxGeometry height="14" width="280" x="340" y="612" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc-title" parent="1" style="text;html=1;fontSize=12;align=left;verticalAlign=middle;fontColor=#1B1F24;whiteSpace=wrap;fontStyle=1;" value="←　Thread" vertex="1">
+                    <mxGeometry height="20" width="248" x="656" y="76" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc-u1" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fontSize=10;align=right;verticalAlign=middle;spacingLeft=8;fillColor=#EFF2ED;strokeColor=#EFF2ED;fontColor=#2E3B32;" value="How do baselines differ?" vertex="1">
+                    <mxGeometry height="42" width="168" x="736" y="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc-a1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#46534A;" value="They use different periods. See &lt;b&gt;Climate models&lt;/b&gt;.&lt;br&gt;&lt;font color=&quot;#214F39&quot;&gt;↳ Climate models&lt;/font&gt;" vertex="1">
+                    <mxGeometry height="74" width="248" x="656" y="162" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc-u2" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;fontSize=10;align=right;verticalAlign=middle;spacingLeft=8;fillColor=#EFF2ED;strokeColor=#EFF2ED;fontColor=#2E3B32;" value="Does it change 2019?" vertex="1">
+                    <mxGeometry height="36" width="128" x="776" y="246" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc-a2" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#E4E9E2;fontColor=#46534A;" value="It qualifies it, not replaces it.▍" vertex="1">
+                    <mxGeometry height="62" width="248" x="656" y="292" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc-input" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=left;verticalAlign=top;spacingLeft=10;fillColor=#FFFFFF;strokeColor=#D8E0D7;fontColor=#5A626E;" value="Ask a follow-up…" vertex="1">
+                    <mxGeometry height="60" width="248" x="656" y="470" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc-send" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fontSize=10;align=center;verticalAlign=middle;spacingLeft=4;fillColor=#2F684E;strokeColor=#2F684E;fontColor=#FFFFFF;fontStyle=1;" value="Ask →" vertex="1">
+                    <mxGeometry height="26" width="56" x="836" y="496" as="geometry"/>
+                </mxCell>
+                <mxCell id="mc-cap" parent="1" style="text;html=1;fontSize=9;align=center;verticalAlign=middle;fontColor=#5A626E;whiteSpace=wrap;" value="问答：线程保存，可连续追问" vertex="1">
+                    <mxGeometry height="14" width="280" x="640" y="612" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
