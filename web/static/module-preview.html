@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fieldnotes · 模块设计预览</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #202820;
+        --muted: #56645a;
+        --quiet: #69766d;
+        --line: #e2e8e1;
+        --canvas: #f5f7f3;
+        --paper: #fff;
+        --green: #245c43;
+        --green-hover: #194b35;
+        --green-soft: #edf4ed;
+        --amber: #80530d;
+        --amber-soft: #faf3e6;
+        --blue: #355a78;
+        --blue-soft: #edf3f7;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--ink); background: var(--canvas); }
+      button, input, textarea { font: inherit; }
+      button { cursor: pointer; }
+      button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+        outline: 3px solid #6c9b79;
+        outline-offset: 2px;
+      }
+      .app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        height: 100vh;
+        flex-direction: column;
+        padding: 22px 14px 14px;
+        border-right: 1px solid var(--line);
+        background: #fbfcfa;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; padding: 2px 6px 26px; }
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border-radius: 11px;
+        color: white;
+        background: var(--green);
+        font-size: 15px;
+        font-weight: 750;
+      }
+      .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -.3px; }
+      .brand-subtitle { margin-top: 2px; color: var(--quiet); font-size: 10px; letter-spacing: 1.1px; }
+      .nav-label, .section-label {
+        padding: 0 9px;
+        color: var(--quiet);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .nav-list { display: grid; gap: 4px; margin: 9px 0 27px; }
+      .nav-item {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 10px;
+        padding: 0 10px;
+        border: 0;
+        border-radius: 7px;
+        color: #435047;
+        background: transparent;
+        text-align: left;
+        font-size: 13px;
+      }
+      .nav-item:hover { background: #f0f4ef; }
+      .nav-item[aria-selected="true"] { color: #194b35; background: #eaf2e9; font-weight: 650; }
+      .nav-icon { display: grid; width: 18px; place-items: center; color: #607466; }
+      .sidebar-bottom { margin-top: auto; padding: 13px 8px 0; border-top: 1px solid var(--line); }
+      .local-badge { display: flex; align-items: center; gap: 8px; color: #435047; font-size: 12px; }
+      .local-dot { width: 8px; height: 8px; border-radius: 50%; background: #54845f; }
+      .sidebar-note { margin: 8px 0 0; color: var(--quiet); font-size: 11px; line-height: 1.5; }
+
+      .main { min-width: 0; }
+      .topbar {
+        position: sticky;
+        z-index: 2;
+        top: 0;
+        display: flex;
+        min-height: 64px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 24px;
+        border-bottom: 1px solid var(--line);
+        background: rgb(255 255 255 / 96%);
+        backdrop-filter: blur(12px);
+      }
+      .breadcrumbs { display: flex; min-width: 0; align-items: center; gap: 8px; color: var(--quiet); font-size: 12px; }
+      .crumb-current { overflow: hidden; color: var(--ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+      .top-actions { display: flex; align-items: center; gap: 10px; }
+      .prototype-badge { color: var(--amber); font-size: 11px; font-weight: 650; }
+      .button {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 14px;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 650;
+        transition: background-color 150ms ease, border-color 150ms ease;
+      }
+      .button-primary { color: #fff; background: var(--green); }
+      .button-primary:hover { background: var(--green-hover); }
+      .button-secondary { border-color: var(--line); color: var(--ink); background: #fff; }
+      .button-secondary:hover { border-color: #b7c8b7; background: #f9fbf8; }
+      .icon-button {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        color: #4a594f;
+        background: #fff;
+      }
+      .icon-button:hover { background: #f5f8f4; }
+
+      .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 348px; min-height: calc(100vh - 64px); }
+      .content { min-width: 0; padding: 27px clamp(20px, 3vw, 40px) 36px; }
+      .view[hidden] { display: none; }
+      .view-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 23px; }
+      .eyebrow { color: var(--quiet); font-size: 10px; font-weight: 700; letter-spacing: 1.05px; text-transform: uppercase; }
+      h1 { margin: 7px 0 0; font-size: clamp(24px, 3vw, 31px); letter-spacing: -.8px; line-height: 1.2; }
+      .lede { max-width: 680px; margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+      .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+      .pill { display: inline-flex; min-height: 26px; align-items: center; padding: 0 9px; border-radius: 999px; color: #355743; background: var(--green-soft); font-size: 11px; font-weight: 600; }
+      .pill-neutral { color: #4b5a50; background: #eef1ed; }
+
+      .article-card, .panel, .source-row {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+      }
+      .article-card { padding: clamp(20px, 3vw, 30px); }
+      .card-kicker { color: #627166; font-size: 10px; font-weight: 700; letter-spacing: .9px; }
+      .article-card h2 { margin: 9px 0 0; font-size: 22px; letter-spacing: -.45px; }
+      .article-intro { max-width: 760px; margin: 11px 0 0; color: #4f5c53; font-size: 14px; line-height: 1.75; }
+      .article-section { margin-top: 25px; padding-top: 20px; border-top: 1px solid #edf0eb; }
+      .article-section h3 { margin: 0; font-size: 14px; }
+      .article-section p { margin: 8px 0 0; color: #4f5c53; font-size: 13px; line-height: 1.75; }
+      .insight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 13px; }
+      .insight { padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: #fcfdfb; }
+      .insight-label { color: var(--quiet); font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+      .insight p { margin-top: 7px; font-size: 12px; }
+      .source-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .source-chip { display: inline-flex; min-height: 34px; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; color: #3f5045; background: white; font-size: 11px; }
+      .source-chip:hover { border-color: #a9c1aa; background: #f8fbf7; }
+      .source-mark { display: grid; width: 19px; height: 19px; place-items: center; border-radius: 5px; color: #365c43; background: #edf4ed; font-size: 10px; font-weight: 700; }
+      .article-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 15px; border-top: 1px solid #edf0eb; color: var(--quiet); font-size: 11px; }
+
+      .sources-toolbar { display: flex; align-items: center; gap: 10px; }
+      .search { width: min(250px, 40vw); min-height: 44px; padding: 0 12px; border: 1px solid #dfe5dc; border-radius: 7px; color: var(--ink); background: #fff; font-size: 13px; }
+      .source-list { display: grid; gap: 9px; }
+      .source-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 16px; }
+      .source-title { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 650; }
+      .file-icon { display: grid; width: 34px; height: 38px; place-items: center; border: 1px solid #dfe6dd; border-radius: 6px; color: #47664e; background: #f4f8f3; font-size: 9px; font-weight: 700; }
+      .source-meta { margin: 6px 0 0 44px; color: var(--quiet); font-size: 11px; }
+      .source-status { display: inline-flex; min-height: 28px; align-items: center; gap: 6px; padding: 0 9px; border-radius: 999px; color: #345f40; background: #edf5ed; font-size: 10px; font-weight: 650; }
+      .status-pending { color: var(--amber); background: var(--amber-soft); }
+      .source-row .source-description { grid-column: 1 / -1; margin: 3px 0 0; color: #536057; font-size: 12px; line-height: 1.6; }
+
+      .chat {
+        position: sticky;
+        top: 64px;
+        display: flex;
+        height: calc(100vh - 64px);
+        min-height: 560px;
+        flex-direction: column;
+        border-left: 1px solid var(--line);
+        background: #fff;
+      }
+      .chat-header { display: flex; min-height: 64px; align-items: center; justify-content: space-between; padding: 0 17px; border-bottom: 1px solid var(--line); }
+      .chat-title { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+      .assistant-mark { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 8px; color: #254f38; background: #eaf3e9; font-size: 14px; font-weight: 750; }
+      .chat-subtitle { margin-top: 3px; color: var(--quiet); font-size: 10px; font-weight: 400; }
+      .context-note { margin: 13px 14px 3px; padding: 10px 11px; border: 1px solid #e6ece4; border-radius: 7px; color: #4f5d53; background: #f8faf7; font-size: 11px; line-height: 1.5; }
+      .context-note strong { color: #355743; }
+      .chat-log { display: flex; flex: 1; flex-direction: column; gap: 17px; overflow-y: auto; padding: 17px 15px; }
+      .message { display: flex; align-items: flex-start; gap: 9px; }
+      .message-avatar { display: grid; flex: 0 0 26px; width: 26px; height: 26px; place-items: center; border-radius: 50%; color: #405447; background: #edf1ec; font-size: 10px; font-weight: 700; }
+      .message-avatar.ai { color: #315a3d; background: #eaf3e9; }
+      .message-body { min-width: 0; }
+      .message-label { margin: 2px 0 6px; color: var(--quiet); font-size: 9px; font-weight: 700; letter-spacing: .7px; }
+      .message-text { color: #3e4a41; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+      .citations { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+      .citation { display: inline-flex; min-height: 28px; align-items: center; padding: 0 8px; border: 1px solid #dce7dc; border-radius: 5px; color: #355743; background: #f8fbf7; font-size: 10px; }
+      .chat-composer { margin: 0 13px; padding: 10px; border: 1px solid #dfe5dc; border-radius: 8px; background: white; }
+      .chat-composer textarea { display: block; width: 100%; min-height: 54px; resize: vertical; border: 0; color: var(--ink); background: transparent; font-size: 12px; line-height: 1.55; }
+      .chat-composer textarea:focus { outline: none; }
+      .chat-composer textarea::placeholder { color: #657269; }
+      .composer-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 7px; border-top: 1px solid #eff2ed; }
+      .composer-hint { color: var(--quiet); font-size: 10px; }
+      .send-button { display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 7px; color: white; background: var(--green); }
+      .send-button:hover { background: var(--green-hover); }
+      .chat-footnote { margin: 9px 12px 12px; color: var(--quiet); text-align: center; font-size: 10px; line-height: 1.45; }
+      .prototype-notice { margin: 0 14px 12px; padding: 9px 10px; border: 1px solid #ead8b4; border-radius: 6px; color: #68460e; background: #fffaf0; font-size: 10px; line-height: 1.5; }
+
+      dialog {
+        width: min(480px, calc(100vw - 28px));
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--ink);
+        background: #fff;
+        box-shadow: 0 24px 70px rgb(23 39 27 / 22%);
+      }
+      dialog::backdrop { background: rgb(16 28 20 / 44%); }
+      .dialog-body { padding: 22px; }
+      .dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .dialog-heading h2 { margin: 0; font-size: 19px; letter-spacing: -.3px; }
+      .dialog-heading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+      .close-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 7px; color: #46564a; background: white; }
+      .dropzone { display: grid; min-height: 150px; place-items: center; margin-top: 18px; padding: 18px; border: 1px dashed #9eb19f; border-radius: 9px; background: #f9fbf8; text-align: center; }
+      .dropzone p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+      .dropzone strong { display: block; font-size: 13px; }
+      .file-name { min-height: 20px; margin-top: 8px; color: #355743; font-size: 11px; }
+      .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+      @media (max-width: 1120px) {
+        .workspace { grid-template-columns: minmax(0, 1fr); }
+        .chat { position: static; height: 560px; min-height: 0; border-top: 1px solid var(--line); border-left: 0; }
+      }
+      @media (max-width: 680px) {
+        .app { grid-template-columns: 1fr; }
+        .sidebar { position: static; width: auto; height: auto; padding: 12px 14px; border-right: 0; border-bottom: 1px solid var(--line); }
+        .brand { padding: 0 3px 12px; }
+        .brand-mark { width: 32px; height: 32px; }
+        .nav-label, .sidebar-bottom { display: none; }
+        .nav-list { display: flex; gap: 6px; margin: 0; }
+        .nav-item { flex: 1; justify-content: center; min-height: 44px; }
+        .topbar { min-height: 58px; padding: 8px 14px; }
+        .prototype-badge { display: none; }
+        .button { padding: 0 11px; }
+        .content { padding: 22px 14px 26px; }
+        .view-heading { align-items: flex-start; flex-direction: column; }
+        .insight-grid { grid-template-columns: 1fr; }
+        .source-row { padding: 13px; }
+        .chat { height: 520px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" aria-label="工作区导航">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">F</div>
+          <div>
+            <div class="brand-name">Fieldnotes</div>
+            <div class="brand-subtitle">KNOWLEDGE WORKSPACE</div>
+          </div>
+        </div>
+        <div class="nav-label">工作区</div>
+        <nav class="nav-list" role="tablist" aria-label="知识库模块">
+          <button class="nav-item" id="tab-wiki" type="button" role="tab" aria-selected="true" aria-controls="view-wiki" data-view="wiki">
+            <span class="nav-icon" aria-hidden="true">⌂</span> Wiki
+          </button>
+          <button class="nav-item" id="tab-sources" type="button" role="tab" aria-selected="false" aria-controls="view-sources" data-view="sources">
+            <span class="nav-icon" aria-hidden="true">▤</span> Sources
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="local-badge"><span class="local-dot" aria-hidden="true"></span> 本机知识库</div>
+          <p class="sidebar-note">原始资料保留在本地，Wiki 随资料逐步累积。</p>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="breadcrumbs" aria-label="当前位置">
+            <span>Research space</span><span aria-hidden="true">/</span><span class="crumb-current" id="breadcrumb-current">Wiki overview</span>
+          </div>
+          <div class="top-actions">
+            <span class="prototype-badge">设计示例 · 非真实资料</span>
+            <button class="button button-primary" id="open-import" type="button">
+              <span aria-hidden="true">＋</span> 添加资料
+            </button>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <main class="content">
+            <section class="view" id="view-wiki" role="tabpanel" aria-labelledby="tab-wiki">
+              <div class="view-heading">
+                <div>
+                  <div class="eyebrow">持续更新的知识库</div>
+                  <h1>研究概览</h1>
+                  <p class="lede">LLM 不只检索资料，而是把新发现整合进已有页面，让每次阅读都能留下可追溯的知识。</p>
+                  <div class="meta-row">
+                    <span class="pill">Overview</span>
+                    <span class="pill pill-neutral">3 个来源</span>
+                    <span class="pill pill-neutral">更新于今天</span>
+                  </div>
+                </div>
+                <button class="button button-secondary" type="button" data-open-import>
+                  <span aria-hidden="true">＋</span> 摄入新资料
+                </button>
+              </div>
+
+              <article class="article-card">
+                <div class="card-kicker">综合摘要 · 由来源持续演化</div>
+                <h2>把资料变成不断生长的知识结构</h2>
+                <p class="article-intro">当前研究的重点不是收集更多笔记，而是让新来源能修正已有理解、补足证据，并明确指出哪些判断仍待验证。</p>
+
+                <section class="article-section" aria-labelledby="insights-title">
+                  <h3 id="insights-title">当前综合认识</h3>
+                  <div class="insight-grid">
+                    <div class="insight">
+                      <div class="insight-label">已形成的判断</div>
+                      <p>单篇摘要解决“读过什么”；跨来源主题页更适合呈现观点之间的支持、补充与分歧。</p>
+                    </div>
+                    <div class="insight">
+                      <div class="insight-label">仍待验证</div>
+                      <p>新来源与旧结论冲突时，应保留双方依据并标出来源，而不是静默覆盖旧内容。</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="article-section" aria-labelledby="sources-title">
+                  <h3 id="sources-title">相关来源</h3>
+                  <div class="source-chips">
+                    <button class="source-chip" type="button" data-show-sources><span class="source-mark">01</span> Knowledge compounding.md</button>
+                    <button class="source-chip" type="button" data-show-sources><span class="source-mark">02</span> Notes on synthesis.txt</button>
+                    <button class="source-chip" type="button" data-show-sources><span class="source-mark">03</span> Research workflow.md</button>
+                  </div>
+                </section>
+
+                <div class="article-footer">
+                  <span>来源可回溯 · 原始资料不被改写</span>
+                  <span>Wiki 页面由 LLM 维护</span>
+                </div>
+              </article>
+            </section>
+
+            <section class="view" id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+              <div class="view-heading">
+                <div>
+                  <div class="eyebrow">只读的原始资料</div>
+                  <h1>Sources</h1>
+                  <p class="lede">资料摄入后保留原文；生成摘要和 Wiki 更新可以回到对应来源核对。</p>
+                </div>
+                <div class="sources-toolbar">
+                  <label class="visually-hidden" for="source-search">搜索来源</label>
+                  <input class="search" id="source-search" type="search" placeholder="搜索来源…" autocomplete="off">
+                  <button class="button button-primary" type="button" data-open-import>添加资料</button>
+                </div>
+              </div>
+              <div class="source-list" id="source-list">
+                <article class="source-row" data-source="knowledge compounding">
+                  <div>
+                    <div class="source-title"><span class="file-icon">MD</span> Knowledge compounding.md</div>
+                    <div class="source-meta">Markdown · 4.2 KB · 今天 10:42</div>
+                  </div>
+                  <span class="source-status">已整合</span>
+                  <p class="source-description">讨论持续更新的知识库与单次检索式问答之间的区别。</p>
+                </article>
+                <article class="source-row" data-source="notes on synthesis">
+                  <div>
+                    <div class="source-title"><span class="file-icon">TXT</span> Notes on synthesis.txt</div>
+                    <div class="source-meta">Plain text · 1.8 KB · 今天 09:16</div>
+                  </div>
+                  <span class="source-status">已整合</span>
+                  <p class="source-description">记录跨文档综合、来源引用和冲突标记的初步原则。</p>
+                </article>
+                <article class="source-row" data-source="research workflow">
+                  <div>
+                    <div class="source-title"><span class="file-icon">MD</span> Research workflow.md</div>
+                    <div class="source-meta">Markdown · 2.6 KB · 昨天 16:08</div>
+                  </div>
+                  <span class="source-status status-pending">待检查</span>
+                  <p class="source-description">新资料已保存，等待确认模型生成的 Wiki 变更后再纳入综合页。</p>
+                </article>
+              </div>
+            </section>
+          </main>
+
+          <aside class="chat" aria-label="Wiki 对话">
+            <header class="chat-header">
+              <div class="chat-title">
+                <span class="assistant-mark" aria-hidden="true">F</span>
+                <div>Ask your wiki<div class="chat-subtitle">回答基于已整理的页面</div></div>
+              </div>
+              <button class="icon-button" id="clear-chat" type="button" aria-label="清空示例对话">
+                <span aria-hidden="true">＋</span>
+              </button>
+            </header>
+            <div class="context-note"><strong>当前上下文</strong><br>研究概览 · 3 个来源</div>
+            <div class="chat-log" id="chat-log" aria-live="polite">
+              <div class="message">
+                <span class="message-avatar" aria-hidden="true">你</span>
+                <div class="message-body">
+                  <div class="message-label">你的问题</div>
+                  <div class="message-text">新资料应该怎样影响已有的 Wiki？</div>
+                </div>
+              </div>
+              <div class="message">
+                <span class="message-avatar ai" aria-hidden="true">F</span>
+                <div class="message-body">
+                  <div class="message-label">WIKI ASSISTANT</div>
+                  <div class="message-text">先创建来源摘要，再把新证据整合进相关主题页。若观点冲突，应并列保留依据并标注待验证，而不是覆盖旧结论。</div>
+                  <div class="citations">
+                    <button class="citation" type="button" data-show-sources>研究概览.md</button>
+                    <button class="citation" type="button" data-show-sources>Knowledge compounding.md</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <form class="chat-composer" id="chat-form">
+              <label class="visually-hidden" for="chat-question">向 Wiki 提问</label>
+              <textarea id="chat-question" rows="2" placeholder="问一个关于知识库的问题…"></textarea>
+              <div class="composer-footer">
+                <span class="composer-hint">答案应附带 Wiki 页面引用</span>
+                <button class="send-button" type="submit" aria-label="发送问题"><span aria-hidden="true">↑</span></button>
+              </div>
+            </form>
+            <p class="prototype-notice">静态交互示例：对话和导入尚未连接 Go / DeepSeek。</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <form class="dialog-body" id="import-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <h2 id="import-title">添加资料</h2>
+            <p>选择 Markdown 或纯文本。真实流程会保存原文、生成来源页，并自动更新 Wiki 总览与索引。</p>
+          </div>
+          <button class="close-button" type="button" id="close-import" aria-label="关闭">×</button>
+        </div>
+        <label class="dropzone" for="import-file">
+          <span>
+            <strong>选择一个 .md 或 .txt 文件</strong>
+            <p>原始资料只读保存；摄入过程和结果会在 Sources 中显示。</p>
+            <span class="file-name" id="selected-file">尚未选择文件</span>
+          </span>
+        </label>
+        <input class="visually-hidden" id="import-file" type="file" accept=".md,.txt">
+        <div class="dialog-actions">
+          <button class="button button-secondary" type="button" id="cancel-import">取消</button>
+          <button class="button button-primary" type="submit">开始摄入</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      const tabs = [...document.querySelectorAll("[data-view]")];
+      const views = {
+        wiki: document.getElementById("view-wiki"),
+        sources: document.getElementById("view-sources")
+      };
+      const breadcrumb = document.getElementById("breadcrumb-current");
+
+      function showView(name) {
+        for (const [key, view] of Object.entries(views)) view.hidden = key !== name;
+        for (const tab of tabs) tab.setAttribute("aria-selected", String(tab.dataset.view === name));
+        breadcrumb.textContent = name === "wiki" ? "Wiki overview" : "Sources";
+      }
+
+      for (const tab of tabs) tab.addEventListener("click", () => showView(tab.dataset.view));
+      for (const button of document.querySelectorAll("[data-show-sources]")) {
+        button.addEventListener("click", () => showView("sources"));
+      }
+
+      const dialog = document.getElementById("import-dialog");
+      for (const button of document.querySelectorAll("[data-open-import], #open-import")) {
+        button.addEventListener("click", () => dialog.showModal());
+      }
+      for (const button of document.querySelectorAll("#close-import, #cancel-import")) {
+        button.addEventListener("click", () => dialog.close());
+      }
+
+      document.getElementById("import-file").addEventListener("change", (event) => {
+        const file = event.target.files[0];
+        document.getElementById("selected-file").textContent = file ? file.name : "尚未选择文件";
+      });
+
+      document.getElementById("import-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const file = document.getElementById("import-file").files[0];
+        if (!file) {
+          document.getElementById("selected-file").textContent = "请先选择文件。";
+          document.getElementById("import-file").focus();
+          return;
+        }
+        const row = document.createElement("article");
+        row.className = "source-row";
+        row.dataset.source = file.name.toLowerCase();
+
+        const details = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "source-title";
+        const icon = document.createElement("span");
+        icon.className = "file-icon";
+        icon.textContent = file.name.toLowerCase().endsWith(".txt") ? "TXT" : "MD";
+        const name = document.createElement("span");
+        name.textContent = file.name;
+        title.append(icon, name);
+
+        const meta = document.createElement("div");
+        meta.className = "source-meta";
+        meta.textContent = `${(file.size / 1024).toFixed(1)} KB · 刚刚`;
+        details.append(title, meta);
+
+        const status = document.createElement("span");
+        status.className = "source-status";
+        status.textContent = "示例：已整合";
+
+        const description = document.createElement("p");
+        description.className = "source-description";
+        description.textContent = "静态原型状态：来源页已生成，Wiki 总览与索引已自动更新。";
+
+        row.append(details, status, description);
+        document.getElementById("source-list").prepend(row);
+        dialog.close();
+        showView("sources");
+        document.querySelector(".prototype-notice").textContent =
+          "静态原型只模拟状态变化；实际摄入会由 Go 调用 DeepSeek 后自动写入 Wiki。";
+      });
+
+      document.getElementById("source-search").addEventListener("input", (event) => {
+        const query = event.target.value.trim().toLowerCase();
+        for (const row of document.querySelectorAll(".source-row")) {
+          row.hidden = !row.dataset.source.includes(query);
+        }
+      });
+
+      document.getElementById("clear-chat").addEventListener("click", () => {
+        document.getElementById("chat-log").replaceChildren();
+        document.getElementById("chat-question").focus();
+      });
+
+      document.getElementById("chat-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = document.getElementById("chat-question");
+        const question = input.value.trim();
+        if (!question) {
+          input.focus();
+          return;
+        }
+        const notice = document.querySelector(".prototype-notice");
+        notice.textContent = "原型状态：问题未发送。接入后将由 Go /chat 读取 Wiki 并返回带引用的回答。";
+        input.value = "";
+      });
+    </script>
+  </body>
+</html>
