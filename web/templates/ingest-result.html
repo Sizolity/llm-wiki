@@ -1,7 +1,0 @@
-{{define "ingest-result.html"}}
-  <div class="notice notice-success" role="status">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
-    {{.Text}}
-    {{if .RunID}}<a href="#run-{{.RunID}}">View run {{printf "%.8s" .RunID}}</a>{{end}}
-  </div>
-{{end}}

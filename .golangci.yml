@@ -1,0 +1,28 @@
+# golangci-lint v2 configuration.
+#
+# This file only covers code quality and style. The Go toolchain's own checks
+# (gofmt, go fix, go vet, staticcheck) and the test suite are run separately by
+# scripts/dev.ps1, which documents the full order:
+#
+#   ./scripts/dev.ps1 tidy     # go fix + gofmt, after every coding session
+#   ./scripts/dev.ps1 verify   # fmt + mod + vet + staticcheck + lint + test
+#
+# Some checks overlap with the toolchain on purpose: `go vet` and
+# `go tool staticcheck` run at the versions pinned in go.mod, independent of
+# how up to date golangci-lint's integration is.
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - misspell
+    - unconvert
+    - wastedassign
+
+formatters:
+  enable:
+    - gofmt
