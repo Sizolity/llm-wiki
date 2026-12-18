@@ -1,12 +1,17 @@
-.env
-.env.*
-!.env.example
-/data/
-/*.exe
-*.db
-*.db-shm
-*.db-wal
-*.log
-/coverage.out
-/.agents/
-/.playwright-mcp/
+# 可读视图：由 scripts/wiki_views.py 生成，不纳入版本控制
+/index.md
+/log.md
+
+# Agent 工具内部数据（记忆、缓存），不纳入版本控制
+.workbuddy/
+
+# inbox 是待处理中转站，处理后的资料进入 sources/
+/inbox/*
+!/inbox/.gitkeep
+
+# 临时与系统文件
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
