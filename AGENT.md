@@ -274,6 +274,6 @@ func hello() string {
 ### 6.4 状态与记录
 
 - 权威状态只在 `wiki/`、`sources/`、`assets/` 与 git 历史里；`index.md`、`log.md` 可损坏、可删除、可重建。
-- 变更记录由 git 提交自动形成（时间、说明、文件差异）；`log.md` 只是它的可读渲染，汇集约定前缀且涉及 wiki/sources/assets/AGENT.md/scripts/.githooks 的提交，不要求 Agent 自写日志。
+- 变更记录由 git 提交自动形成（时间、说明、文件差异）；`log.md` 只是它的可读渲染，汇集约定前缀且涉及 wiki/sources/assets/AGENT.md/scripts/.githooks 的提交（忽略 `.workbuddy/` 路径），不要求 Agent 自写日志。
 - 本地无法用配置强制限制 git 命令范围（alias、PATH 包装都可绕过，很多命令不触发 hook）；不把限制命令作为保障。常规操作只用 `add` / `commit` / `status` / `log` / `diff` / `mv` / `rm`，不主动改写历史；需要防历史被改写时，另配工作区外备份或远端保护。
 - 规则本身不适用时，提议修改 `AGENT.md`，不要绕开。

@@ -114,6 +114,7 @@ def git(*args: str) -> str:
 
 LOG_PATH_PREFIXES = ("wiki/", "sources/", "assets/", "scripts/", ".githooks/")
 LOG_ROOT_FILES = {"AGENT.md"}
+LOG_IGNORED_PREFIXES = (".workbuddy/",)
 
 
 def commit_changes(commit_hash: str) -> list[tuple[str, str]]:
@@ -175,6 +176,11 @@ def render_log() -> str:
             changes = commit_changes(commit_hash)
         except RuntimeError:
             continue
+        changes = [
+            (status, path)
+            for status, path in changes
+            if not path.startswith(LOG_IGNORED_PREFIXES)
+        ]
         if not is_log_relevant(changes):
             continue
         selected.append((commit_hash, date, subject, changes))
