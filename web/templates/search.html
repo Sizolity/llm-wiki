@@ -1,0 +1,11 @@
+{{define "content"}}{{if .Fragment}}<title hx-swap-oob="true">{{.DocTitle}}</title>{{end}}
+<section class="search-page">
+  <h1>搜索</h1>
+  {{if .Query}}
+  <p class="muted">关键词：{{.Query}}</p>
+  {{template "search_results" .}}
+  {{else}}
+  <p class="muted">输入关键词搜索 wiki 页面。</p>
+  {{end}}
+</section>
+{{end}}

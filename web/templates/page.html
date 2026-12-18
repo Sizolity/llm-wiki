@@ -1,0 +1,32 @@
+{{define "content"}}{{if .Fragment}}<title hx-swap-oob="true">{{.DocTitle}}</title>{{end}}
+<div class="page-layout">
+  <article class="prose">
+    {{.HTML}}
+    {{if .Backlinks}}
+    <section class="backlinks">
+      <h2>链入页面</h2>
+      <ul>
+        {{range .Backlinks}}
+        <li>
+          <a href="/wiki/{{.Slug}}" hx-get="/wiki/{{.Slug}}" hx-target="#content" hx-push-url="true">{{.Title}}</a>
+          {{if .Summary}}<span class="muted"> — {{.Summary}}</span>{{end}}
+        </li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+  </article>
+  {{if .Headings}}
+  <aside class="toc">
+    <nav aria-label="本页目录">
+      <h2>目录</h2>
+      <ul>
+        {{range .Headings}}{{if ge .Level 2}}
+        <li class="toc-level-{{.Level}}"><a href="#{{.ID}}">{{.Text}}</a></li>
+        {{end}}{{end}}
+      </ul>
+    </nav>
+  </aside>
+  {{end}}
+</div>
+{{end}}

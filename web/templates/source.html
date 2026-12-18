@@ -1,0 +1,6 @@
+{{define "content"}}{{if .Fragment}}<title hx-swap-oob="true">{{.DocTitle}}</title>{{end}}
+<article class="prose source-view">
+  <p class="source-badge">来源资料</p>
+  {{.HTML}}
+</article>
+{{end}}

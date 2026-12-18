@@ -1,0 +1,7 @@
+{{define "content"}}{{if .Fragment}}<title hx-swap-oob="true">{{.DocTitle}}</title>{{end}}
+<section class="error-page">
+  <p class="error-code">请求未完成</p>
+  <h1>{{.Message}}</h1>
+  <p><a href="/">返回首页</a></p>
+</section>
+{{end}}

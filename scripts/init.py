@@ -49,6 +49,8 @@ GITIGNORE_FALLBACK = """# 可读视图：由 scripts/wiki_views.py 生成，不�
 *.tmp
 __pycache__/
 *.pyc
+/web/*.exe
+/web/wiki-web
 .DS_Store
 Thumbs.db
 """

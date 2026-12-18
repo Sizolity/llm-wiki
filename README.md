@@ -17,6 +17,8 @@
 ├── AGENT.md          # 工作区最高约定：结构、流程、规则、写作规范
 ├── README.md         # 本文件
 ├── LICENSE           # MIT 许可证
+├── docs/             # 设计文档（web-render-design.md）
+├── web/              # 只读 Web 渲染器（Go + htmx 独立模块）
 ├── index.md          # 可读视图：页面目录（生成物，不提交）
 ├── log.md            # 可读视图：操作日志（生成物，不提交）
 ├── inbox/            # 待处理素材，处理后清空
@@ -58,6 +60,18 @@ python scripts/init.py
 ````
 
 完整规则见 [`AGENT.md`](./AGENT.md)，写作风格参考中文维基百科格式手册与 MediaWiki 文档风格指南。
+
+## Web 只读渲染
+
+`web/` 是独立的 Go 模块，只读地把 `wiki/` 渲染成网页（`net/http` + `goldmark` + `html/template` + 本地 vendored htmx）。不写任何文件、不生成 `index.md` / `log.md`、没有编辑入口；内容文件变化后刷新页面即可见。
+
+```bash
+cd web
+go run . -root .. -addr 127.0.0.1:8080
+go test ./...
+```
+
+路由：`/` 首页目录、`/wiki/{slug}` 页面阅读（正文 / 目录 / 链入页面）、`/sources/{path}` 来源资料、`/assets/{path}` 附件、`/search?q=` 搜索。仅支持 `GET` / `HEAD`；htmx 用于站内局部导航与实时搜索，禁用 JavaScript 时仍可完整阅读。设计说明见 [`docs/web-render-design.md`](./docs/web-render-design.md)。
 
 ## 自动化
 

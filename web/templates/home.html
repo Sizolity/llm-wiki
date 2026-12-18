@@ -1,0 +1,20 @@
+{{define "content"}}{{if .Fragment}}<title hx-swap-oob="true">{{.DocTitle}}</title>{{end}}
+<section class="home">
+  <header class="home-header">
+    <h1>LLM Wiki</h1>
+    <p class="lead">Agent 驱动的本地知识库，只读浏览 <code>wiki/</code> 中的页面。</p>
+  </header>
+  {{if .Entries}}
+  <ul class="page-list">
+    {{range .Entries}}
+    <li class="page-card">
+      <a class="page-link" href="/wiki/{{.Slug}}" hx-get="/wiki/{{.Slug}}" hx-target="#content" hx-push-url="true">{{.Title}}</a>
+      {{if .Summary}}<p class="page-summary">{{.Summary}}</p>{{end}}
+    </li>
+    {{end}}
+  </ul>
+  {{else}}
+  <p class="empty">wiki/ 中还没有页面。</p>
+  {{end}}
+</section>
+{{end}}

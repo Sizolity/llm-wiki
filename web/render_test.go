@@ -1,0 +1,129 @@
+package main
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestRenderMarkdownRewritesLinksAndStructure(t *testing.T) {
+	md := []byte(`# 示例页面
+
+> 摘要说明。
+
+这是导言，引用[1]，见 [其他页面][p-other] 和 [外部站点][u-site] 以及 [章节][a-section]。
+
+## 概述
+
+正文内容，行内代码 ` + "`[1]`" + ` 不处理。
+
+` + "```go" + `
+fmt.Println("[1]")
+` + "```" + `
+
+![标识][i-logo]
+
+## 参考
+
+1. [来源说明][c-src]
+
+## 外部链接
+
+- [外部站点][u-site]
+
+[p-other]: ./other.md
+[u-site]: https://example.com
+[a-section]: #概述
+[i-logo]: ../assets/logo.svg
+[c-src]: ../sources/src.md#sec
+`)
+
+	info, html, err := RenderMarkdown("wiki/sample.md", md)
+	if err != nil {
+		t.Fatalf("RenderMarkdown: %v", err)
+	}
+	if info.Title != "示例页面" {
+		t.Fatalf("title = %q", info.Title)
+	}
+	if len(info.OutPages) != 1 || info.OutPages[0] != "other" {
+		t.Fatalf("out pages = %#v", info.OutPages)
+	}
+
+	wants := []string{
+		`<h1 id="示例页面">`,
+		`<h2 id="概述">`,
+		`href="/wiki/other"`,
+		`hx-get="/wiki/other"`,
+		`href="#%E6%A6%82%E8%BF%B0"`,
+		`href="https://example.com"`,
+		`class="external"`,
+		`rel="noopener noreferrer"`,
+		`target="_blank"`,
+		`src="/assets/logo.svg"`,
+		`alt="标识"`,
+		`loading="lazy"`,
+		`href="/sources/src.md#sec"`,
+		`<sup class="cite">[1]</sup>`,
+	}
+	for _, want := range wants {
+		if !strings.Contains(html, want) {
+			t.Errorf("html missing %q\n%s", want, html)
+		}
+	}
+	if strings.Count(html, `<sup class="cite">[1]</sup>`) != 1 {
+		t.Errorf("citations should only wrap prose text, got:\n%s", html)
+	}
+	if !strings.Contains(html, "<code>[1]</code>") {
+		t.Errorf("inline code [1] should be preserved:\n%s", html)
+	}
+	if !strings.Contains(html, `fmt.Println(&quot;[1]&quot;)`) {
+		t.Errorf("code block should be preserved:\n%s", html)
+	}
+	if strings.Contains(html, "hx-get=\"#") {
+		t.Errorf("anchor links should not use htmx:\n%s", html)
+	}
+}
+
+func TestRenderMarkdownBlocksUnsafeLinksAndRawHTML(t *testing.T) {
+	md := []byte(`# 安全
+
+<script>alert(1)</script>
+
+[坏链接](javascript:alert(1)) 和 [越界](../../etc/passwd) 和 [正常](https://ok.example)。
+`)
+	_, html, err := RenderMarkdown("wiki/safe.md", md)
+	if err != nil {
+		t.Fatalf("RenderMarkdown: %v", err)
+	}
+	if strings.Contains(html, "<script") {
+		t.Fatalf("raw HTML leaked:\n%s", html)
+	}
+	if strings.Contains(strings.ToLower(html), "javascript:") {
+		t.Fatalf("dangerous scheme leaked:\n%s", html)
+	}
+	if strings.Contains(html, "etc/passwd") {
+		t.Fatalf("traversal link leaked:\n%s", html)
+	}
+	if !strings.Contains(html, `class="blocked-link"`) {
+		t.Fatalf("blocked link not marked:\n%s", html)
+	}
+	if !strings.Contains(html, `href="https://ok.example"`) {
+		t.Fatalf("valid link missing:\n%s", html)
+	}
+}
+
+func TestRenderMarkdownDeduplicatesHeadingIDs(t *testing.T) {
+	md := []byte("# 页面\n\n## 概述\n\n一。\n\n## 概述\n\n二。\n")
+	info, html, err := RenderMarkdown("wiki/dup.md", md)
+	if err != nil {
+		t.Fatalf("RenderMarkdown: %v", err)
+	}
+	if len(info.Headings) != 3 {
+		t.Fatalf("headings = %#v", info.Headings)
+	}
+	if info.Headings[1].ID != "概述" || info.Headings[2].ID != "概述-2" {
+		t.Fatalf("heading ids = %#v", info.Headings)
+	}
+	if !strings.Contains(html, `id="概述"`) || !strings.Contains(html, `id="概述-2"`) {
+		t.Fatalf("html missing deduped ids:\n%s", html)
+	}
+}

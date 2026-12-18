@@ -1,0 +1,25 @@
+{{define "layout"}}<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.DocTitle}}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" hx-get="/" hx-target="#content" hx-push-url="true">LLM Wiki</a>
+    <form class="search-form" action="/search" method="get" role="search">
+      <label class="sr-only" for="q">搜索 wiki</label>
+      <input id="q" name="q" type="search" placeholder="搜索页面…" autocomplete="off"
+             hx-get="/search" hx-trigger="input changed delay:200ms" hx-target="#search-results" hx-swap="innerHTML">
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+    </form>
+  </header>
+  <main id="content">
+{{template "content" .}}
+  </main>
+  <footer class="site-footer">只读渲染 · 数据来自 <code>wiki/</code> 文件 · 无写入入口</footer>
+</body>
+</html>{{end}}

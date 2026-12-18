@@ -1,0 +1,11 @@
+{{define "search_results"}}{{if .Query}}{{if .Results}}<div class="search-panel">
+  <ul class="search-list">
+    {{range .Results}}
+    <li class="search-item">
+      <a class="search-link" href="/wiki/{{.Slug}}">{{.Title}}</a>
+      {{if .Snippet}}<p class="search-snippet">{{.Snippet}}</p>{{else if .Summary}}<p class="search-snippet">{{.Summary}}</p>{{end}}
+    </li>
+    {{end}}
+  </ul>
+  <p class="search-more"><a href="/search?q={{.Query}}">查看全部结果</a></p>
+</div>{{else}}<div class="search-panel"><p class="search-empty">没有找到匹配「{{.Query}}」的页面。</p></div>{{end}}{{end}}{{end}}
