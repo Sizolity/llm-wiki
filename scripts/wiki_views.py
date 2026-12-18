@@ -113,7 +113,7 @@ def git(*args: str) -> str:
 
 
 LOG_PATH_PREFIXES = ("wiki/", "sources/", "assets/", "scripts/", ".githooks/")
-LOG_ROOT_FILES = {"AGENT.md"}
+LOG_ROOT_FILES = {"AGENT.md", "README.md", "LICENSE"}
 LOG_IGNORED_PREFIXES = (".workbuddy/",)
 
 
