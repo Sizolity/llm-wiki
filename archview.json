@@ -1,0 +1,9 @@
+{
+  "layers": [
+    ["internal/utils", "internal/core"],
+    ["internal/document", "internal/os"],
+    ["internal/git"],
+    ["wiki"],
+    ["internal/workspace"]
+  ]
+}

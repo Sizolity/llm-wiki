@@ -7,7 +7,7 @@
 --   xmake tidy    编码之后运行：go fix -> gofmt（会改文件）
 --   xmake verify  提交之前运行：只读检查，全绿才算完
 --
--- 单项任务（fmt/fix/vet/staticcheck/lint/test/arch）用于排查某个环节；
+-- 单项任务（fmt/fix/vet/staticcheck/lint/test）用于排查某个环节；
 -- mutate / deps / vuln 是独立的分析任务，不进入 verify（慢或需要网络）。
 
 set_project("karo")
@@ -55,34 +55,34 @@ task("tidy")
 task("vet")
     set_menu {
         usage = "xmake vet",
-        description = "go vet 静态检查"
+        description = "vet 检查（经 golangci-lint 的 govet linter，规则等价于 go vet）"
     }
     on_run(function ()
         os.cd(os.projectdir())
-        cprint("${cyan}==> go vet")
-        os.execv("go", {"vet", "./..."})
+        cprint("${cyan}==> vet (golangci-lint govet)")
+        os.execv("go", {"tool", "golangci-lint", "run", "--enable-only", "govet"})
     end)
 
 task("staticcheck")
     set_menu {
         usage = "xmake staticcheck",
-        description = "go tool staticcheck（版本随 go.mod 固定）"
+        description = "staticcheck 检查（经 golangci-lint 的 staticcheck + unused linter，规则等价于 standalone staticcheck）"
     }
     on_run(function ()
         os.cd(os.projectdir())
-        cprint("${cyan}==> staticcheck")
-        os.execv("go", {"tool", "staticcheck", "./..."})
+        cprint("${cyan}==> staticcheck (golangci-lint staticcheck + unused)")
+        os.execv("go", {"tool", "golangci-lint", "run", "--enable-only", "staticcheck", "--enable-only", "unused"})
     end)
 
 task("lint")
     set_menu {
         usage = "xmake lint",
-        description = "golangci-lint run（配置见 .golangci.yml）"
+        description = "全量静态检查（golangci-lint：govet + staticcheck + unused + 独有规则，配置见 .golangci.yml）"
     }
     on_run(function ()
         os.cd(os.projectdir())
         cprint("${cyan}==> golangci-lint")
-        os.execv("golangci-lint", {"run"})
+        os.execv("go", {"tool", "golangci-lint", "run"})
     end)
 
 task("gotest")
@@ -99,7 +99,7 @@ task("gotest")
 task("verify")
     set_menu {
         usage = "xmake verify",
-        description = "提交之前：fmt 检查 + mod tidy 检查 + vet + staticcheck + lint + 测试（只读）"
+        description = "提交之前：fmt 检查 + mod tidy 检查 + 全量 lint（含 vet/staticcheck）+ 测试（只读）"
     }
     on_run(function ()
         os.cd(os.projectdir())
@@ -115,14 +115,8 @@ task("verify")
         cprint("${cyan}==> go mod tidy (check)")
         os.execv("go", {"mod", "tidy", "-diff"})
 
-        cprint("${cyan}==> go vet")
-        os.execv("go", {"vet", "./..."})
-
-        cprint("${cyan}==> staticcheck")
-        os.execv("go", {"tool", "staticcheck", "./..."})
-
-        cprint("${cyan}==> golangci-lint")
-        os.execv("golangci-lint", {"run"})
+        cprint("${cyan}==> golangci-lint (vet + staticcheck + unused + extra rules)")
+        os.execv("go", {"tool", "golangci-lint", "run"})
 
         cprint("${cyan}==> go test")
         os.execv("go", {"test", "./..."})
@@ -130,22 +124,52 @@ task("verify")
         cprint("${green}verify: ok")
     end)
 
-task("arch")
+task("archview")
     set_menu {
-        usage = "xmake arch",
-        description = "环检查：跑架构边界与低层独占规则测试（依赖方向 / 禁止反向依赖）"
+        usage = "xmake archview [options]",
+        description = "架构视图：go tool archview（默认 http://127.0.0.1:8788；--out 导出单文件 HTML；--diff=REF 标改动）",
+        options = {
+            {'a', "addr", "kv", nil, "监听地址，默认 127.0.0.1:8788"},
+            {'o', "out", "kv", nil, "把自包含页面写到该文件后退出（单文件导出）"},
+            {'e', "edn", "kv", nil, "把 uml-viewer 拓扑 IR 写到该文件后退出"},
+            {'d', "diff", "kv", nil, "把工作区相对该 git ref 的改动标在函数/类型上，例如 HEAD"},
+            {'w', "watch", "k", nil, "轮询源码变化并自动重载页面"},
+            {nil, "no-crap", "k", nil, "跳过 CRAP 指标（不运行 go-crap 与测试）"}
+        }
     }
     on_run(function ()
         os.cd(os.projectdir())
-        -- 规则在 wiki/architecture_test.go：packageRules 约束分层依赖方向，
-        -- TestLowLevelBoundaries 约束 os / io/fs / path/filepath / os/exec 的唯一归属。
-        -- 这些测试也在 xmake verify 的 go test 里跑，这里提供聚焦入口。
-        cprint("${cyan}==> architecture / cycle check")
-        os.execv("go", {
-            "test", "./...",
-            "-run", "^(TestPackageDependencies|TestLowLevelBoundaries)$",
-            "-count=1", "-v"
-        })
+        import("core.base.option")
+        local argv = {"tool", "archview"}
+        local function add_flag(flag, name)
+            local v = option.get(name)
+            if v and v ~= "" then
+                table.insert(argv, flag)
+                table.insert(argv, tostring(v))
+            end
+        end
+        add_flag("-addr", "addr")
+        add_flag("-out", "out")
+        add_flag("-edn", "edn")
+        add_flag("-diff", "diff")
+        if option.get("watch") then
+            table.insert(argv, "-watch")
+        end
+        if option.get("no-crap") then
+            table.insert(argv, "-no-crap")
+        else
+            -- CRAP 指标由 go-crap 计算；解析 go tool 固定的 go-crap 路径，
+            -- 不依赖 PATH 上的全局命令。
+            local crap = os.iorunv("go", {"tool", "-n", "go-crap"})
+            table.insert(argv, "-crap-cmd")
+            table.insert(argv, crap:trim())
+        end
+        local shown = {}
+        for i = 3, #argv do
+            table.insert(shown, argv[i])
+        end
+        cprint("${cyan}==> go tool archview %s", table.concat(shown, " "))
+        os.execv("go", argv)
     end)
 
 task("deps")
@@ -177,7 +201,7 @@ task("mutate")
         options = {
             {'d', "diff", "kv", nil, "只变异相对该 git ref 变更的行，例如 HEAD"},
             {'w', "workers", "kv", nil, "并行 worker 数（gremlins --workers）"},
-            {nil, "paths", "vs", nil, "只变异指定包路径，例如 ./internal/validate；默认 ./..."}
+            {nil, "paths", "vs", nil, "只变异指定包路径，例如 ./internal/core；默认 ./..."}
         }
     }
     on_run(function ()

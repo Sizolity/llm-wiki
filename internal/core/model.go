@@ -7,10 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"unicode"
-
-	"karo/internal/paths"
-	"karo/internal/validate"
+	"time"
 )
 
 // ErrInvalid is wrapped by every value-rule violation in this package.
@@ -20,14 +17,22 @@ func invalid(field, reason string) error {
 	return fmt.Errorf("%w: %s: %s", ErrInvalid, field, reason)
 }
 
+func requireNonEmpty(field, raw string) error {
+	if raw == "" {
+		return invalid(field, "must not be empty")
+	}
+	return nil
+}
+
 // PageID is the stable identity of a Page. It is opaque to the domain; the
 // page file carries the same token inside its wiki-meta comment.
 type PageID string
 
-// NewPageID validates a page identity token.
+// NewPageID requires a non-empty opaque identity; lexical token rules belong
+// to the file format that carries the identity, not to the domain.
 func NewPageID(raw string) (PageID, error) {
-	if err := checkToken("page id", raw); err != nil {
-		return "", err
+	if raw == "" {
+		return "", invalid("page id", "must not be empty")
 	}
 	return PageID(raw), nil
 }
@@ -35,32 +40,23 @@ func NewPageID(raw string) (PageID, error) {
 // RevisionID identifies one immutable page snapshot in the repository.
 type RevisionID string
 
-// NewRevisionID validates a revision identity token.
+// NewRevisionID requires a non-empty opaque revision identity.
 func NewRevisionID(raw string) (RevisionID, error) {
-	if err := checkToken("revision id", raw); err != nil {
-		return "", err
+	if raw == "" {
+		return "", invalid("revision id", "must not be empty")
 	}
 	return RevisionID(raw), nil
 }
 
-// Path is the current workspace-relative address of a Page, slash separated.
+// Path is an opaque page location token.
 type Path string
 
-// NewPath validates a portable page path. All path policy lives in package
-// paths; core keeps only the domain type.
+// NewPath requires a non-empty opaque location value.
 func NewPath(raw string) (Path, error) {
-	clean, err := paths.CleanPage(raw)
-	if err != nil {
-		return "", fmt.Errorf("%w: path: %w", ErrInvalid, err)
+	if err := requireNonEmpty("path", raw); err != nil {
+		return "", err
 	}
-	return Path(clean), nil
-}
-
-func checkToken(field, raw string) error {
-	if !validate.Token(raw) {
-		return invalid(field, "must be non-empty without whitespace or control characters")
-	}
-	return nil
+	return Path(raw), nil
 }
 
 // Content is an immutable page snapshot: the exact file bytes plus their
@@ -91,38 +87,33 @@ func (c Content) Digest() string { return c.digest }
 // Equal reports whether two snapshots have identical bytes.
 func (c Content) Equal(other Content) bool { return c.digest != "" && c.digest == other.digest }
 
-// SourceLocator identifies where cited material lives: a normalized local path
-// or an external URL. It is only a value; sources have no entity or version in
-// this model.
-type SourceLocator string
+// Source is the cited material locator: a normalized local path or external
+// URL chosen by the interaction layer. Core treats it as an opaque non-empty
+// value; sources have no stored bytes, entity lifecycle, version or drift.
+type Source string
 
-// NewSourceLocator validates a non-empty locator without line breaks.
-func NewSourceLocator(raw string) (SourceLocator, error) {
-	if raw == "" || raw != strings.TrimSpace(raw) {
-		return "", invalid("source locator", "must be non-empty without surrounding whitespace")
+// NewSource requires a non-empty source locator.
+func NewSource(raw string) (Source, error) {
+	if raw == "" {
+		return "", invalid("source", "must not be empty")
 	}
-	for _, r := range raw {
-		if unicode.IsControl(r) {
-			return "", invalid("source locator", "contains a control character")
-		}
-	}
-	return SourceLocator(raw), nil
+	return Source(raw), nil
 }
 
 // Citation is the immutable correspondence between one Revision and one
 // Source. It carries no digest, version, or anchor.
 type Citation struct {
 	revision RevisionID
-	source   SourceLocator
+	source   Source
 }
 
 // NewCitation builds a citation. The revision ID is checked again when the
 // citation is attached to a Revision.
-func NewCitation(revision RevisionID, source SourceLocator) (Citation, error) {
-	if err := checkToken("revision id", string(revision)); err != nil {
+func NewCitation(revision RevisionID, source Source) (Citation, error) {
+	if err := requireNonEmpty("revision id", string(revision)); err != nil {
 		return Citation{}, err
 	}
-	if _, err := NewSourceLocator(string(source)); err != nil {
+	if _, err := NewSource(string(source)); err != nil {
 		return Citation{}, err
 	}
 	return Citation{revision: revision, source: source}, nil
@@ -132,7 +123,52 @@ func NewCitation(revision RevisionID, source SourceLocator) (Citation, error) {
 func (c Citation) Revision() RevisionID { return c.revision }
 
 // Source returns the cited source locator.
-func (c Citation) Source() SourceLocator { return c.source }
+func (c Citation) Source() Source { return c.source }
+
+// Actor identifies who caused a revision.
+type Actor string
+
+// NewActor requires a non-empty actor value.
+func NewActor(raw string) (Actor, error) {
+	if err := requireNonEmpty("actor", raw); err != nil {
+		return "", err
+	}
+	return Actor(raw), nil
+}
+
+// RevisionMeta carries optional revision provenance attributes.
+type RevisionMeta struct {
+	createdAt time.Time
+	actor     Actor
+}
+
+// NewRevisionMeta validates revision provenance metadata.
+func NewRevisionMeta(createdAt time.Time, actor string) (RevisionMeta, error) {
+	if createdAt.IsZero() {
+		return RevisionMeta{}, invalid("created at", "must not be zero")
+	}
+	a, err := NewActor(actor)
+	if err != nil {
+		return RevisionMeta{}, err
+	}
+	return RevisionMeta{createdAt: createdAt, actor: a}, nil
+}
+
+func (m RevisionMeta) validate() error {
+	if m.createdAt.IsZero() {
+		return invalid("created at", "must not be zero")
+	}
+	if _, err := NewActor(string(m.actor)); err != nil {
+		return err
+	}
+	return nil
+}
+
+// CreatedAt returns the revision creation time.
+func (m RevisionMeta) CreatedAt() time.Time { return m.createdAt }
+
+// Actor returns the revision author identity.
+func (m RevisionMeta) Actor() Actor { return m.actor }
 
 // Revision is an immutable page snapshot and the sources it cites.
 type Revision struct {
@@ -140,26 +176,39 @@ type Revision struct {
 	page      PageID
 	content   Content
 	citations []Citation
+	createdAt time.Time
+	actor     Actor
 }
 
 // NewRevision validates and freezes a revision. Citations are deduplicated by
 // source and sorted, so two equal citation sets produce equal revisions.
-func NewRevision(id RevisionID, page PageID, content Content, citations []Citation) (Revision, error) {
-	if err := checkToken("revision id", string(id)); err != nil {
+// Optional provenance metadata is validated when supplied.
+func NewRevision(id RevisionID, page PageID, content Content, citations []Citation, meta ...RevisionMeta) (Revision, error) {
+	if err := requireNonEmpty("revision id", string(id)); err != nil {
 		return Revision{}, err
 	}
-	if err := checkToken("page id", string(page)); err != nil {
+	if err := requireNonEmpty("page id", string(page)); err != nil {
 		return Revision{}, err
 	}
 	if content.digest == "" {
 		return Revision{}, invalid("content", "must be constructed with NewContent")
+	}
+	if len(meta) > 1 {
+		return Revision{}, invalid("revision meta", "at most one metadata value is allowed")
+	}
+	var revisionMeta RevisionMeta
+	if len(meta) == 1 {
+		if err := meta[0].validate(); err != nil {
+			return Revision{}, err
+		}
+		revisionMeta = meta[0]
 	}
 	normalized := make([]Citation, 0, len(citations))
 	for _, c := range citations {
 		if c.revision != id {
 			return Revision{}, invalid("citation", "belongs to another revision")
 		}
-		if _, err := NewSourceLocator(string(c.source)); err != nil {
+		if _, err := NewSource(string(c.source)); err != nil {
 			return Revision{}, err
 		}
 		normalized = append(normalized, c)
@@ -170,7 +219,14 @@ func NewRevision(id RevisionID, page PageID, content Content, citations []Citati
 	normalized = slices.CompactFunc(normalized, func(a, b Citation) bool {
 		return a.source == b.source
 	})
-	return Revision{id: id, page: page, content: content, citations: normalized}, nil
+	return Revision{
+		id:        id,
+		page:      page,
+		content:   content,
+		citations: normalized,
+		createdAt: revisionMeta.createdAt,
+		actor:     revisionMeta.actor,
+	}, nil
 }
 
 // ID returns the revision identity.
@@ -185,6 +241,13 @@ func (r Revision) Content() Content { return r.content }
 // Citations returns a copy of the citation set.
 func (r Revision) Citations() []Citation { return slices.Clone(r.citations) }
 
+// CreatedAt returns the revision creation time, or zero when no metadata was
+// supplied for a legacy revision.
+func (r Revision) CreatedAt() time.Time { return r.createdAt }
+
+// Actor returns the revision author identity, or empty for legacy revisions.
+func (r Revision) Actor() Actor { return r.actor }
+
 // Page is the aggregate root: a stable identity, a mutable current address,
 // and a pointer to its current revision.
 type Page struct {
@@ -195,13 +258,13 @@ type Page struct {
 
 // NewPage validates and builds a page value.
 func NewPage(id PageID, currentPath Path, current RevisionID) (Page, error) {
-	if err := checkToken("page id", string(id)); err != nil {
+	if err := requireNonEmpty("page id", string(id)); err != nil {
 		return Page{}, err
 	}
 	if _, err := NewPath(string(currentPath)); err != nil {
 		return Page{}, err
 	}
-	if err := checkToken("revision id", string(current)); err != nil {
+	if err := requireNonEmpty("revision id", string(current)); err != nil {
 		return Page{}, err
 	}
 	return Page{id: id, path: currentPath, current: current}, nil
@@ -215,6 +278,20 @@ func (p Page) Path() Path { return p.path }
 
 // Current returns the current revision identity.
 func (p Page) Current() RevisionID { return p.current }
+
+// Accepts reports whether base is still the current revision of this page.
+// It is the domain check used before appending a revision or moving a page.
+func (p Page) Accepts(base RevisionID) bool {
+	return p.current != "" && base == p.current
+}
+
+// Move returns the page with a new current address; identity and current revision are unchanged.
+func (p Page) Move(to Path) (Page, error) {
+	if err := requireNonEmpty("path", string(to)); err != nil {
+		return Page{}, err
+	}
+	return Page{id: p.id, path: to, current: p.current}, nil
+}
 
 // RelationKind names the semantic edge between two pages. Only plain links
 // exist today; citation and resource links are not relationships.
@@ -232,10 +309,10 @@ type Relationship struct {
 
 // NewRelationship validates an edge. Self-links are not relationships.
 func NewRelationship(from, to PageID, kind RelationKind) (Relationship, error) {
-	if err := checkToken("from page", string(from)); err != nil {
+	if err := requireNonEmpty("from page", string(from)); err != nil {
 		return Relationship{}, err
 	}
-	if err := checkToken("to page", string(to)); err != nil {
+	if err := requireNonEmpty("to page", string(to)); err != nil {
 		return Relationship{}, err
 	}
 	if from == to {

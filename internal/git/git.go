@@ -5,13 +5,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"os/exec"
 	"strconv"
 	"strings"
 	"time"
 
-	"karo/internal/osfs"
-	"karo/internal/paths"
+	kos "karo/internal/os"
+	"karo/internal/utils"
 )
 
 var (
@@ -73,7 +72,7 @@ func Init(ctx context.Context, dir string) (*Repo, error) {
 	if strings.TrimSpace(dir) == "" {
 		return nil, fmt.Errorf("%w: empty directory", ErrInvalid)
 	}
-	owner, err := osfs.Open(dir)
+	owner, err := kos.Open(dir)
 	if err != nil {
 		return nil, fmt.Errorf("git: prepare directory: %w", err)
 	}
@@ -99,7 +98,7 @@ func Open(ctx context.Context, dir string) (*Repo, error) {
 	if top == "" {
 		return nil, fmt.Errorf("%w: %s", ErrNotRepository, dir)
 	}
-	canonical, err := osfs.CanonicalDir(top)
+	canonical, err := kos.CanonicalDir(top)
 	if err != nil {
 		return nil, fmt.Errorf("git: resolve worktree: %w", err)
 	}
@@ -164,8 +163,7 @@ func (r *Repo) ReadFile(ctx context.Context, rev, rel string) ([]byte, error) {
 		if ctxErr := ctx.Err(); ctxErr != nil {
 			return nil, ctxErr
 		}
-		var cmdErr *commandError
-		if errors.As(err, &cmdErr) && missingObject(cmdErr.stderr) {
+		if missingObject(err) {
 			return nil, fmt.Errorf("%w: %s at %s", ErrNotFound, clean, revision)
 		}
 		return nil, err
@@ -218,9 +216,7 @@ func (r *Repo) Commits(ctx context.Context, limit int) ([]Commit, error) {
 	return commits, nil
 }
 
-// Commit stages exactly the requested paths (adds, modifications, deletions)
-// and creates one commit for them. The caller must have already applied the
-// same changes to the worktree through osfs; this method never writes files.
+// Commit stages the requested worktree paths and creates one commit for them.
 func (r *Repo) Commit(ctx context.Context, req CommitRequest) (CommitID, error) {
 	message := strings.TrimSpace(req.Message)
 	if message == "" {
@@ -246,8 +242,10 @@ func (r *Repo) Commit(ctx context.Context, req CommitRequest) (CommitID, error) 
 	if len(staged) == 0 {
 		return "", ErrNoChanges
 	}
-	commitArgs := append([]string{"commit", "-q", "-m", message, "--"}, paths...)
+	commitArgs := append([]string{"-c", "commit.gpgsign=false", "commit", "-q", "-m", message, "--"}, paths...)
 	if _, err := r.run(ctx, env, commitArgs...); err != nil {
+		resetArgs := append([]string{"reset", "-q", "--"}, paths...)
+		_, _ = r.run(ctx, nil, resetArgs...)
 		return "", err
 	}
 	return r.Head(ctx)
@@ -289,7 +287,7 @@ func normalizePaths(rawPaths []string) ([]string, error) {
 }
 
 func normalizePath(rel string) (string, error) {
-	clean, err := paths.Clean(rel, false)
+	clean, err := utils.CleanPath(rel, false)
 	if err != nil {
 		return "", fmt.Errorf("%w: invalid path %q", ErrInvalid, rel)
 	}
@@ -315,41 +313,32 @@ func (r *Repo) run(ctx context.Context, env []string, args ...string) ([]byte, e
 	return runGit(ctx, r.dir, env, args...)
 }
 
-type commandError struct {
-	args   []string
-	stderr string
-	err    error
-}
-
-func (e *commandError) Error() string {
-	detail := e.stderr
-	if detail == "" {
-		detail = e.err.Error()
-	}
-	return fmt.Sprintf("%s: git %s: %s", ErrGit, strings.Join(e.args, " "), detail)
-}
-
-func (e *commandError) Unwrap() error { return e.err }
-
-func (e *commandError) Is(target error) bool { return target == ErrGit }
-
 func runGit(ctx context.Context, dir string, env []string, args ...string) ([]byte, error) {
 	fullArgs := make([]string, 0, len(args)+4)
 	fullArgs = append(fullArgs, "-C", dir, "-c", "core.quotepath=false")
 	fullArgs = append(fullArgs, args...)
-	cmd := exec.CommandContext(ctx, "git", fullArgs...)
-	cmd.Env = append(osfs.Environ(), "GIT_TERMINAL_PROMPT=0")
-	cmd.Env = append(cmd.Env, env...)
-	var stdout, stderr bytes.Buffer
-	cmd.Stdout = &stdout
-	cmd.Stderr = &stderr
-	if err := cmd.Run(); err != nil {
-		return nil, &commandError{args: args, stderr: strings.TrimSpace(stderr.String()), err: err}
+	mergedEnv := append(kos.Environ(), "GIT_TERMINAL_PROMPT=0")
+	mergedEnv = append(mergedEnv, env...)
+	res, err := kos.Run(ctx, kos.Command{
+		Name: "git",
+		Args: fullArgs,
+		Env:  mergedEnv,
+	})
+	if err != nil {
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return nil, ctxErr
+		}
+		return nil, fmt.Errorf("%w: %w", ErrGit, err)
 	}
-	return stdout.Bytes(), nil
+	return res.Stdout, nil
 }
 
-func missingObject(stderr string) bool {
+func missingObject(err error) bool {
+	var cmdErr *kos.CommandError
+	if !errors.As(err, &cmdErr) {
+		return false
+	}
+	stderr := cmdErr.Stderr
 	return strings.Contains(stderr, "does not exist") ||
 		strings.Contains(stderr, "Not a valid object name") ||
 		strings.Contains(stderr, "invalid object name") ||

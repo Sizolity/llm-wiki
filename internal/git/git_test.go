@@ -3,21 +3,22 @@ package git
 import (
 	"context"
 	"errors"
+	"os/exec"
 	"testing"
 
-	"karo/internal/osfs"
+	kos "karo/internal/os"
 )
 
 var testAuthor = Signature{Name: "Wiki Test", Email: "wiki@example.test"}
 
 func requireGit(t *testing.T) {
 	t.Helper()
-	if _, err := runGit(context.Background(), ".", nil, "version"); err != nil {
+	if _, err := exec.LookPath("git"); err != nil {
 		t.Skipf("git executable unavailable: %v", err)
 	}
 }
 
-func newTestRepo(t *testing.T) (*Repo, *osfs.Root) {
+func newTestRepo(t *testing.T) (*Repo, *kos.Root) {
 	t.Helper()
 	requireGit(t)
 	dir := t.TempDir()
@@ -28,14 +29,14 @@ func newTestRepo(t *testing.T) (*Repo, *osfs.Root) {
 	if _, err := runGit(context.Background(), repo.Dir(), nil, "config", "commit.gpgsign", "false"); err != nil {
 		t.Fatalf("disable gpg signing: %v", err)
 	}
-	root, err := osfs.Open(dir)
+	root, err := kos.Open(dir)
 	if err != nil {
-		t.Fatalf("osfs.Open: %v", err)
+		t.Fatalf("os.Open: %v", err)
 	}
 	return repo, root
 }
 
-func writeWorktree(t *testing.T, root *osfs.Root, rel, content string) {
+func writeWorktree(t *testing.T, root *kos.Root, rel, content string) {
 	t.Helper()
 	if err := root.Write(rel, []byte(content)); err != nil {
 		t.Fatalf("write %s: %v", rel, err)
@@ -185,16 +186,67 @@ func TestInvalidInputs(t *testing.T) {
 		}
 	}
 	if _, err := repo.Commit(ctx, CommitRequest{Message: "m", Author: Signature{Name: "only"}, Paths: []string{"a.md"}}); !errors.Is(err, ErrInvalid) {
-		t.Fatalf("half author err = %v", err)
+		t.Fatalf("half author name err = %v", err)
+	}
+	if _, err := repo.Commit(ctx, CommitRequest{Message: "m", Author: Signature{Email: "only@example.test"}, Paths: []string{"a.md"}}); !errors.Is(err, ErrInvalid) {
+		t.Fatalf("half author email err = %v", err)
 	}
 	if _, err := repo.Tree(ctx, "-bad"); !errors.Is(err, ErrInvalid) {
 		t.Fatalf("bad rev err = %v", err)
+	}
+	for _, badRev := range []string{"bad\x01rev", "bad\x1frev", "bad\x7frev"} {
+		if _, err := repo.Tree(ctx, badRev); !errors.Is(err, ErrInvalid) {
+			t.Errorf("control rev %q err = %v, want ErrInvalid", badRev, err)
+		}
 	}
 	if _, err := repo.Commit(ctx, CommitRequest{Message: "first", Author: testAuthor, Paths: []string{"a.md"}}); err != nil {
 		t.Fatalf("first commit: %v", err)
 	}
 	if _, err := repo.ReadFile(ctx, "", "missing.md"); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("missing file err = %v, want ErrNotFound", err)
+	}
+}
+
+func TestCommandErrorAndRunFailure(t *testing.T) {
+	requireGit(t)
+	_, err := runGit(context.Background(), ".", nil, "definitely-not-a-command")
+	if !errors.Is(err, ErrGit) {
+		t.Fatalf("bad git subcommand err = %v, want ErrGit", err)
+	}
+	var cmdErr *kos.CommandError
+	if !errors.As(err, &cmdErr) || cmdErr.Name != "git" || cmdErr.Stderr == "" {
+		t.Fatalf("command error = %#v", err)
+	}
+	if _, err := runGit(context.Background(), ".", nil, "version"); err != nil {
+		t.Fatalf("git version err = %v", err)
+	}
+}
+
+func TestAuthorEnvAndMissingObjectHelpers(t *testing.T) {
+	env, err := authorEnv(Signature{})
+	if err != nil || env != nil {
+		t.Fatalf("empty author = %v, %v; want nil, nil", env, err)
+	}
+	if _, err := authorEnv(Signature{Email: "only@example.test"}); !errors.Is(err, ErrInvalid) {
+		t.Fatalf("email-only author err = %v", err)
+	}
+	if _, err := authorEnv(Signature{Name: "only"}); !errors.Is(err, ErrInvalid) {
+		t.Fatalf("name-only author err = %v", err)
+	}
+	env, err = authorEnv(testAuthor)
+	if err != nil || len(env) != 4 {
+		t.Fatalf("full author = %v, %v", env, err)
+	}
+	if missingObject(errors.New("plain")) {
+		t.Fatal("plain error must not be a missing object")
+	}
+	for _, stderr := range []string{"fatal: path 'x' does not exist in 'HEAD'", "fatal: Not a valid object name HEAD:x", "fatal: invalid object name 'x'", "error: exists on disk, but not in 'HEAD'"} {
+		if !missingObject(&kos.CommandError{Name: "git", Args: []string{"cat-file"}, Stderr: stderr, Err: errors.New("exit 128")}) {
+			t.Errorf("missingObject(%q) = false, want true", stderr)
+		}
+	}
+	if missingObject(&kos.CommandError{Name: "git", Args: []string{"cat-file"}, Stderr: "fatal: bad object", Err: errors.New("exit 128")}) {
+		t.Fatal("unrelated git error must not be a missing object")
 	}
 }
 
