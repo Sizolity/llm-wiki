@@ -17,15 +17,18 @@
 ├── AGENT.md          # 工作区最高约定：结构、流程、规则、写作规范
 ├── README.md         # 本文件
 ├── LICENSE           # MIT 许可证
-├── docs/             # 设计文档（web-render-design.md）
+├── docs/             # 设计文档（web-render-design.md、pdf-ingest.md）
 ├── web/              # 只读 Web 渲染器（Go + htmx 独立模块）
+├── oxr_src/          # OXR 官方管线与 D-FINE 版面服务代码（PDF 提取工具）
+├── oxr_local/        # OXR 模型本地加载封装（PDF 提取工具）
+├── tools/            # PDF 提取辅助脚本（启动 layout 服务）
 ├── index.md          # 可读视图：页面目录（生成物，不提交）
 ├── log.md            # 可读视图：操作日志（生成物，不提交）
 ├── inbox/            # 待处理素材，处理后清空
 ├── wiki/             # 知识页面
 ├── sources/          # 原始资料，只读
 ├── assets/           # 图片与附件
-├── scripts/          # 初始化、校验、视图脚本
+├── scripts/          # 初始化、校验、视图与 PDF 提取脚本
 └── .githooks/        # git 钩子：pre-commit / commit-msg / post-commit
 ```
 
@@ -72,6 +75,29 @@ go test ./...
 ```
 
 路由：`/` 首页目录、`/wiki/{slug}` 页面阅读（正文 / 目录 / 链入页面）、`/sources/{path}` 来源资料、`/assets/{path}` 附件、`/search?q=` 搜索。仅支持 `GET` / `HEAD`；htmx 用于站内局部导航与实时搜索，禁用 JavaScript 时仍可完整阅读。设计说明见 [`docs/web-render-design.md`](./docs/web-render-design.md)。
+
+## PDF 提取与识别
+
+`scripts/` 内置从 `pdf-ocr-poc` 移植的 PDF 提取工具，用于把 `sources/` 中的 PDF 或单页图片转成 Markdown，再由 Agent 整理为 wiki 页面（只读输入文件）：
+
+- `scripts/pdf_ingest.py`：文本层直抽 + RapidOCR 的逐页分流基础版（只保留文字）；`.venv_doc` 环境运行。
+- `scripts/pdf_ingest_v2.py`：RapidDoc 结构增强版（公式 LaTeX、表格 HTML、插图裁切）；`.venv_doc` 环境运行。
+- `scripts/oxr_pipeline.py`：OXR 统一入口（`--mode oxr|hybrid|v2`、`--engine local|vllm|api`、`--profile paper|math_book|book_scan|notes_thesis|exam_paper|code_tech|form_single`）；`.venv_oxr` 环境运行。
+- `scripts/scan_inventory.py`：只读盘点 PDF 并分类为 `digital_native` / `mixed` / `scanned`，辅助选择提取路线。
+
+模型权重（`models/OXR-1.0/`）、虚拟环境（`.venv_oxr/`、`.venv_doc/`）与输出目录（`out/`）为本地目录，已由 `.gitignore` 排除，不纳入版本控制。安装步骤、不同文档类型的 profile 选择、命令示例与限制见 [`docs/pdf-ingest.md`](./docs/pdf-ingest.md)。
+
+```bash
+# 盘点 PDF 类型
+.venv_doc/Scripts/python.exe scripts/scan_inventory.py sources/ --out out/pdf/inventory.json
+
+# 结构增强提取（单页/指定页）
+.venv_doc/Scripts/python.exe scripts/pdf_ingest_v2.py sources/sample.pdf --pages 1-3 --out out/pdf/sample.md --gpu
+
+# 先启动 layout 服务（local 引擎需要），再跑 OXR 统一入口；无本地 GPU 可用 --engine api
+powershell -ExecutionPolicy Bypass -File tools/start_layout.ps1
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/sample.pdf --out out/pdf/sample-oxr --profile paper --mode oxr --load auto
+```
 
 ## 自动化
 

@@ -1,0 +1,224 @@
+# PDF 提取与识别工具
+
+> 状态：已从 `pdf-ocr-poc` 移植（脚本位于 `scripts/`，OXR 依赖位于 `oxr_local/`、`oxr_src/`、`tools/`）。目标：把 PDF 或单页图片提取为 Markdown，供 Agent 整理成 `wiki/` 页面；所有脚本只读输入文件。
+
+## 1. 工具分工
+
+| 脚本 | 作用 | 运行环境 | 适用场景 |
+|---|---|---|---|
+| `scripts/scan_inventory.py` | 只读盘点 PDF：页数、元数据、抽样 6 页文本层，分类为 `digital_native` / `mixed` / `scanned` | 含 `pymupdf` 的 Python（可用 `.venv_doc`） | 提取前判断走文本层还是 OCR |
+| `scripts/pdf_ingest.py` | 逐页分流：文本层不少于 50 字符的页走 PyMuPDF 直抽，其余页渲染后走 RapidOCR；只保留文字 | `.venv_doc`（`pymupdf` + `rapidocr`） | 纯文字 PDF 的快速提取，公式、表格、插图不保留结构 |
+| `scripts/pdf_ingest_v2.py` | RapidDoc 结构增强：正文 + 公式 LaTeX + 表格 HTML + 插图整图裁切 + 公式异常回退截图 | `.venv_doc`（`rapid-doc`） | 需要公式、表格、插图的单份 PDF 提取 |
+| `scripts/oxr_pipeline.py` | 统一入口：方向 `--mode` × 引擎 `--engine` × 场景 `--profile`，含规则级后处理、混合模式与 API 图片本地化 | `.venv_oxr`（`--mode v2/hybrid` 另需 `.venv_doc`） | 论文、教材、扫描书、试卷、讲义等不同文档类型的高质量识别 |
+| `scripts/gpu_env.py` | 为 onnxruntime 注册 venv 内 pip 安装的 CUDA 13 / cuDNN DLL 目录 | 由 `--gpu` 自动调用 | 加速 v1/v2 的 OCR 与表格/公式模型 |
+| `tools/start_layout.ps1` / `tools/start_layout.sh` | 启动本地 D-FINE 版面服务（端口 `18081`） | `.venv_oxr` + `models/OXR-1.0` | `oxr_pipeline.py` local 引擎的前置服务 |
+
+原 `pdf-ocr-poc/scripts/` 中的 `bench*.py`、`make_showcase*.py`、`unified_*.py`、`oxr_*_eval.py` 等评测脚本绑定原项目的固定测试集与 `Downloads` 目录，不属于通用提取工具，未移植。
+
+## 2. 目录与环境
+
+脚本按仓库根目录定位依赖，本地目录结构如下：
+
+```text
+.
+├── scripts/
+│   ├── pdf_ingest.py          # 基础版（文字层 + RapidOCR）
+│   ├── pdf_ingest_v2.py       # 结构增强版（RapidDoc）
+│   ├── oxr_pipeline.py        # 统一入口（OXR / hybrid / v2）
+│   ├── scan_inventory.py      # PDF 盘点与分类
+│   └── gpu_env.py
+├── oxr_src/                   # 官方 OXR 管线与 D-FINE 版面服务代码（随仓库提交）
+├── oxr_local/                 # OXR 模型本地加载封装（随仓库提交）
+├── tools/                     # 启动 D-FINE layout 服务的脚本
+├── docs/pdf-ingest.md         # 本文件
+├── models/OXR-1.0/            # OXR 模型权重（约 3.0 GB，本地目录，不入库）
+├── .venv_oxr/                 # Python 3.12 环境：oxr_pipeline.py 运行环境（本地，不入库）
+├── .venv_doc/                 # Python 3.12 环境：RapidDoc v2 / v1 运行环境（本地，不入库）
+└── out/                       # 提取输出（本地，不入库，可随时清理）
+```
+
+`.venv*/`、`models/`、`out/` 已写入 `.gitignore`；换机器或新克隆后按以下步骤恢复。
+
+### 2.1 模型权重（约 3.0 GB）
+
+```bash
+modelscope download SoMark/OXR-1.0 --local_dir models/OXR-1.0
+```
+
+或从 ModelScope / Hugging Face 镜像 `https://hf-mirror.com/SoMarkAI/OXR-1.0` 下载全部文件。至少包含 `model.safetensors`、`config.json`、`configuration_oxr.py`、`modeling_oxr.py`、`tokenizer*.json`、`vocab.json`、`merges.txt`、`chat_template.jinja`、`preprocessor_config.json`、`generation_config.json`、`layout_analysis/last.pth` 与 `layout_analysis/metadata.json`。
+
+### 2.2 `.venv_oxr`（Python 3.12，`oxr_pipeline.py` 使用）
+
+```bash
+python -m venv .venv_oxr
+.venv_oxr/Scripts/python.exe -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple \
+  torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu130 --extra-index-url https://pypi.tuna.tsinghua.edu.cn/simple
+.venv_oxr/Scripts/python.exe -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple \
+  transformers==5.13.1 accelerate opencv-python-headless fastapi uvicorn python-multipart openai pydantic-settings pyyaml httpx typer requests sopdf pypdfium2 pillow
+```
+
+Linux/macOS 将 `Scripts/python.exe` 换为 `bin/python`。只使用 `--engine api` 或 `--mode v2` 时不需要 CUDA GPU；`--engine api` 也可不安装 torch（脚本会跳过 CUDA 检测）。
+
+### 2.3 `.venv_doc`（Python 3.12，RapidDoc v2 与基础版使用）
+
+```bash
+python -m venv .venv_doc
+.venv_doc/Scripts/python.exe -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple \
+  rapid-doc==0.9.13 "tokenizers<1.0" onnxruntime-gpu==1.32.0 pymupdf
+# 实测还需 pip 安装 CUDA 运行库（GPU 模式用）：
+#   nvidia-cublas==13.11.0.59 nvidia-cudnn-cu13==9.29.0.40 nvidia-cuda-runtime==13.5.76 nvidia-cuda-nvrtc==13.5.79
+#   nvidia-cublas-cu12==12.9.2.10 nvidia-cudnn-cu12==9.29.0.40 nvidia-cuda-runtime-cu12==12.9.79 nvidia-cuda-nvrtc-cu12==12.9.86
+```
+
+RapidDoc 模型首次使用时从 ModelScope 自动下载到 `site-packages/rapid_doc/.../models/`，之后可离线运行。`--gpu` 会自动设置 `RAPID_DOC_DEVICE_MODE=cuda`。基础版 `pdf_ingest.py` 也可直接在该环境运行（其中包含 `pymupdf` 与 `rapidocr`）。
+
+若 `.venv_doc` 不在仓库根目录，可通过环境变量 `WIKI_V2_PYTHON` 指定其 Python 解释器路径。
+
+### 2.4 验证环境
+
+```bash
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py --recommend
+```
+
+该命令检测 GPU 总显存/空闲显存、内存、D-FINE layout 服务状态，并给出推荐档位与命令模板，不执行推理。
+
+## 3. 如何选择路线
+
+### 3.1 先分类 PDF
+
+```bash
+.venv_doc/Scripts/python.exe scripts/scan_inventory.py sources/ --out out/pdf/inventory.json
+```
+
+`--paths` 可接受多个 PDF 文件或目录，`--recursive` 递归子目录，`--out` 省略时只打印摘要不写文件。分类阈值：抽样页中至少 80% 有文本层为 `digital_native`，至多 20% 为 `scanned`，其余为 `mixed`。
+
+- **`digital_native`**：文字可直接抽取。只要文字用 `pdf_ingest.py` 最快；需要公式/表格/插图结构用 `pdf_ingest_v2.py`；公式或表格密集且质量要求高时用 `oxr_pipeline.py`（`paper` 或 `math_book`）。
+- **`scanned`**：整页无文本层，必须 OCR/视觉识别。纯文字扫描书用 `pdf_ingest.py --gpu` 或 `oxr_pipeline.py --profile book_scan`；数学教材用 `math_book`；试卷用 `exam_paper`。
+- **`mixed`**：部分页有文本层。`pdf_ingest.py` / `pdf_ingest_v2.py` 会逐页自动分流；`oxr_pipeline.py` 的 `hybrid` 模式先用 v2 打底，再只对含公式/表格/图片的页做 OXR 精修。
+
+### 3.2 OXR 场景 profile
+
+`oxr_pipeline.py --profile` 针对不同文档类型预设 DPI、图像像素预算、页眉页脚策略与 tuned 规则：
+
+| profile | 适用文档 | 关键差异 |
+|---|---|---|
+| `paper` | 论文（英文/中文，原生为主） | 0.92 MP 图像预算，页眉剥离 |
+| `math_book` | 数学书、教材（公式密集，原生或扫描） | 0.92 MP，tuned 规则；`auto` 等价于 `math_book` |
+| `book_scan` | 扫描中文书、一般文字书 | 0.92 MP，页眉剥离 |
+| `notes_thesis` | 讲义、学位论文、数学笔记（定理-证明密集） | 0.92 MP，页眉页脚过滤 |
+| `exam_paper` | 试卷、习题、解答（公式密集，常为扫描件） | 0.92 MP，tuned |
+| `code_tech` | 技术书、代码文档 | 0.92 MP，保留代码围栏 |
+| `form_single` | 合同、表单、票据、简历等单页文档 | 220 DPI，保留页眉页脚与标题（模板，尚无真实样本验证） |
+| `default` | 2.4 MP 对照基线 | 仅用于对照，不建议常规使用 |
+
+### 3.3 方向与引擎
+
+方向 `--mode`：
+
+- `oxr`（默认）：每页都走 OXR 管线（D-FINE 版面 → OXR 识别/阅读顺序 → 后处理），输出结构最完整。
+- `hybrid`：先用 RapidDoc v2 全量打底，仅对 v2 标记含公式/表格/图片的页用 OXR 精修；`--hybrid-level block`（默认）按公式/表格/图块原位替换，对不齐时回退为整页 OXR；`page` 为整页替换。
+- `v2`：只用 RapidDoc v2。
+
+引擎 `--engine`：
+
+- `local`（默认）：本地 transformers 直接推理。需要 CUDA GPU 与 D-FINE layout 服务；`--load auto` 按空闲显存选择 `full`（≥4.8 GB）或 `cpu_gpu`（2.6–4.8 GB，ViT 放 CPU、LLM 留 GPU，耗时约 1.7 倍）；空闲显存不足 2.6 GB 直接报错，不自动退回其他引擎。
+- `api`：调用 SoMark 官方 OXR API（`POST /parse/sync`），不占本地 GPU、无需 layout 服务。默认两个免费镜像 `https://free-oxr.somark.ai/api/v1`、`https://free-oxr.somark.cn/api/v1`，`--api-key dummy`；正式 API 用 `--api-url https://somark.ai/api/v1 --api-key sk-***`。返回的远端图片会自动下载到 `<out>/<stem>_api_images/` 并改写为本地引用。免费 API 的线上数据会用于模型迭代，敏感文档请用 `local` 或 `vllm`；免费接口有限流。
+- `vllm`：连接官方 vLLM HTTP 服务（`--vllm-url`，默认 `http://127.0.0.1:8080/v1`）。启动前会检查 `/models` 健康状态，不可达直接报错。
+
+## 4. 命令示例
+
+以下命令均在仓库根目录执行。
+
+### 4.1 盘点 PDF
+
+```bash
+.venv_doc/Scripts/python.exe scripts/scan_inventory.py sources/ --out out/pdf/inventory.json
+```
+
+### 4.2 基础版（文字提取 / OCR）
+
+```bash
+# 数字原生 PDF 的指定页
+.venv_doc/Scripts/python.exe scripts/pdf_ingest.py sources/paper.pdf --pages 2,3 --out out/pdf/paper.md
+
+# 扫描版中文书，走 GPU RapidOCR
+.venv_doc/Scripts/python.exe scripts/pdf_ingest.py sources/book.pdf --pages 31 --out out/pdf/book-p31.md --gpu
+```
+
+`--pages` 为 1-based 逗号分隔页码（不支持区间写法）；`--native-mode md|text` 切换布局 Markdown 或纯文本层；`--dpi` 默认 200。
+
+### 4.3 结构增强版（RapidDoc v2）
+
+```bash
+# 扫描数学书单页，输出公式 LaTeX、表格 HTML、插图
+.venv_doc/Scripts/python.exe scripts/pdf_ingest_v2.py "sources/math.pdf" --pages 81 --out out/pdf/math-p81.md --gpu
+
+# 关闭公式识别（只保留正文与表格）
+.venv_doc/Scripts/python.exe scripts/pdf_ingest_v2.py sources/book.pdf --pages 30,39 --out out/pdf/book-tables.md --no-formula --gpu
+```
+
+`--pages` 支持 `3-5` 区间与逗号组合；`--image-dir` 指定图片目录名（默认 `<输出名>_images`）；`--lang` 默认 `ch`（中英混排）。
+
+### 4.4 OXR 统一入口
+
+local 引擎需先启动 D-FINE layout 服务（另开终端保持运行）：
+
+```powershell
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File tools/start_layout.ps1
+```
+
+```bash
+# Linux / WSL；显存很紧时设 DFINE_DEVICE=cpu
+bash tools/start_layout.sh
+```
+
+随后运行：
+
+```bash
+# 论文：全量 OXR，自动选择 full/cpu_gpu
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/paper.pdf --pages 3 --out out/pdf/paper --profile paper --mode oxr --load auto
+
+# 扫描书：hybrid（v2 打底 + OXR 精修复杂页），v2 阶段走 GPU
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/book.pdf --pages 30-31 --out out/pdf/book-hybrid --mode hybrid --profile book_scan --gpu
+
+# 低显存档：cpu_gpu + 0.8 MP + 1536 token 上限
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/paper.pdf --pages 3 --out out/pdf/paper-low --profile paper --preset low_vram
+
+# 只用官方 API（无本地 GPU、无需 layout 服务）
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/form.pdf --out out/pdf/form --profile form_single --mode oxr --engine api
+
+# 只用 RapidDoc v2
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/book.pdf --out out/pdf/book-v2 --mode v2 --gpu
+
+# 单页图片输入
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py page.png --out out/pdf/page --profile paper --engine api
+```
+
+常用参数：`--pages`（1-based，支持 `3-5,8`）、`--dpi`（默认 profile 的 200；300 DPI 易产生重叠块，不建议）、`--max-pixels` / `--min-pixels`、`--no-tune`、`--keep-header-footer`、`--max-new-tokens`（默认 2048）、`--hybrid-level block|page`、`--layout-score` / `--layout-nms`（默认 0.5 / 0.6，不要上调 score，会漏掉注解小块）、`--overlap-threshold`（默认 0.5）、`--layout-url`。
+
+输出（`<out>` 为 `--out` 指定的目录）：
+
+- `<stem>.md`：合并后的 Markdown，含页注释 `<!-- page N ... -->` 与每页来源标记；
+- `<stem>_images/`（hybrid 为 `<stem>_oxr_images/` 与 `<stem>_v2_images/`；api 为 `<stem>_api_images/`）：插图文件；
+- `<stem>-pN.json`：每页 OXR 原始响应（local/vllm/api 均保留）；
+- `meta.json`：启动检查信息、profile 参数、tuned 规则、逐页耗时/块统计/峰值显存/页面来源；
+- `--mode v2/hybrid` 额外产生 `<stem>_v2.md` 与 `<stem>_v2.log`。
+
+`pdf_ingest.py` / `pdf_ingest_v2.py` 的产物是 `<out>.md`、`<out>.stats.json` 与同级 `<输出名>_images/`；三者的 Markdown 都是提取中间产物，不是 wiki 页面，需由 Agent 按 `AGENT.md` 整理后再写入 `wiki/`。
+
+## 5. 与 wiki 录入流程衔接
+
+1. 把 PDF 原件放入 `sources/<slug>.pdf`（原件只读，不改写；与 `AGENT.md` §5.1 的二进制来源命名一致）。
+2. 运行上述脚本，把提取产物写到 `out/pdf/<slug>/`（`out/` 已被 `.gitignore` 排除，不提交；可随时清理）。
+3. Agent 阅读提取出的 Markdown 与图片，按 `AGENT.md` 写作并整理为 `wiki/<slug>.md` 等页面。若提取文本需要作为长期文本来源保存，可另存为 `sources/<slug>.md`，并在页面 `## 参考` 中用 `c-` 指向它（`c-` 也可以直接指向 `sources/<slug>.pdf`；页内锚点只适用于 `.md` 来源）。
+4. 页面实际引用的插图复制到 `assets/<slug>.<ext>`，按页面规范用 `i-` 引用；未被页面引用的提取产物不进入 `assets/`。
+5. 按普通流程 `git add` / `git commit`（前缀 `ingest:` 或 `chore:` 等）；`out/` 不入库。
+
+## 6. 已知限制与注意事项
+
+- **基础版 `pdf_ingest.py`**：公式会被拆成行文本碎片，表格与插图结构丢失，图内文字也会混入正文；适合只需可读文字的快速摄入。
+- **结构增强版 `pdf_ingest_v2.py`**：逐页耗时约 0.2–12 s（GPU，模型加载约 5.6 s 另计）；复杂交换图/图式仍可能识别错误，检测到异常长 `\quad` 串时回退为页面区域截图并在 Markdown 中注释；原生页行内公式重识别可能引入少量噪声符号；复杂合并单元格与跨页表格未验证。关闭 `--gpu` 会走 CPU，速度显著变慢。
+- **OXR**：本地 8 GB GPU 约 17–40 s/页（RTX 5060 实测）；`--load auto` 的 4.8 GB / 2.6 GB 阈值基于本机实测，其他显卡可能需手动指定 `--load`；扫描密排学位论文可能被版面模型判成单个 Text 块，超长输出受 `--max-new-tokens` 限制，此类页面更适合 `--mode hybrid`；粗体、颜色、字号、居中与框线不还原。
+- **API**：免费 API 的线上数据会被用于模型迭代，敏感文档不要使用；免费接口可能限流或不可达；API 返回的远图会自动下载，若下载失败则保留原 URL。外部 API 请求默认遵循环境变量 `HTTP(S)_PROXY`（设 `WIKI_PDF_TRUST_ENV=0` 可禁用代理）。
+- **许可**：OXR 模型与官方代码采用 OXR Open Source License（Apache 2.0 加额外条款，见 `oxr_src/LICENSE` 与 `oxr_src/NOTICE`）；RapidDoc 为 Apache-2.0；PyMuPDF 为 AGPL-3.0；PaddleOCR 系模型为 Apache-2.0。商用或再分发前请核对相应许可。

@@ -9,6 +9,11 @@
 /inbox/*
 !/inbox/.gitkeep
 
+# PDF 提取工具：本地虚拟环境、模型权重与提取输出不纳入版本控制
+/.venv*/
+/models/
+/out/
+
 # 临时与系统文件
 *.tmp
 __pycache__/
