@@ -45,10 +45,9 @@ GITIGNORE_FALLBACK = """# 可读视图：由 scripts/wiki_views.py 生成，不�
 /inbox/*
 !/inbox/.gitkeep
 
-# PDF 提取工具：本地虚拟环境、模型权重与提取输出不纳入版本控制
-/.venv*/
-/models/
-/out/
+# PDF 提取工具：本地虚拟环境与模型权重（位于 scripts/pdf/），不纳入版本控制
+/scripts/pdf/.venv*/
+/scripts/pdf/models/
 
 # 临时与系统文件
 *.tmp

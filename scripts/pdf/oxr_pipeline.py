@@ -17,13 +17,14 @@ r"""OXR 摄入统一脚本（唯一入口；方向 oxr / hybrid / v2；引擎 lo
   exam_paper（试卷）/ code_tech（技术书/代码）/ form_single（合同/表单）/ default（2.4MP 对照）
   auto（= math_book，0.92MP + tuned 通用）
 
-用法（local 引擎需先启动 D-FINE layout 服务，见 docs/pdf-ingest.md）：
-  .venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py <input.pdf|.png> --out <dir> --profile paper --mode oxr
-  .venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py <input.pdf> --out <dir> --profile math_book --mode hybrid --gpu
-  .venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py <input.pdf> --out <dir> --mode v2 --gpu
+用法（在仓库根目录运行；local 引擎需先启动 D-FINE layout 服务，见 docs/pdf-ingest.md）：
+  scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py <input.pdf|.png> --profile paper --mode oxr
+  scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py <input.pdf> --profile math_book --mode hybrid --gpu
+  scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py <input.pdf> --mode v2 --gpu
   # --load full|cpu_gpu 可显式覆盖自动识别；--engine vllm --vllm-url ... 走官方 vLLM HTTP
   # 第三种 OXR 使用方式：--engine api（官方免费 API：free-oxr.somark.ai/.cn；可用 --api-url/--api-key 换正式 API）
-  .venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py page.png --out out/pdf/page --mode oxr --engine api
+  scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py page.png --mode oxr --engine api
+  # 省略 --out 时输出到系统临时目录的一次性目录（整理完可删除）；需要固定位置时传 --out <dir>
 规则级微调（profile.tune，不改权重）：重叠 Text/Formula 去重、混合公式改文本 prompt 拼 gathered、
 页眉模式剥离 + 跨页重复首尾行清理、(N) 并入 \tag、相邻重复块去重。
 """
@@ -44,7 +45,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "oxr_src"))
 MODEL_DIR = ROOT / "models" / "OXR-1.0"
@@ -224,6 +225,16 @@ def _parse_pages(spec: str, total: int) -> list[int]:
         else:
             out.append(int(part) - 1)
     return [p for p in out if 0 <= p < total]
+
+
+def _default_out_dir(stem: str) -> Path:
+    """未指定 --out 时在系统临时目录下创建一次性输出目录。"""
+    import tempfile
+
+    safe = re.sub(r'[<>:"/\\|?*\x00-\x1f]+', "_", stem).strip(" .")[:60] or "document"
+    base = Path(tempfile.gettempdir()) / "wiki-pdf"
+    base.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=safe + "-", dir=str(base)))
 
 
 class OxrRunner:
@@ -478,7 +489,7 @@ def _run_v2_stage(inp: Path, pages_spec: str, out_dir: Path, profile: dict, gpu:
         tmp_pdf = out_dir / f".{inp.stem}.v2tmp.pdf"
         img.save(tmp_pdf, "PDF", resolution=profile.get("dpi", 200))
         src = tmp_pdf
-    cmd = [str(py), str(ROOT / "scripts" / "_v2" / "pdf_ingest_v2.py"), str(src), "--out", str(md_path)]
+    cmd = [str(py), str(ROOT / "_v2" / "pdf_ingest_v2.py"), str(src), "--out", str(md_path)]
     if pages_spec:
         cmd += ["--pages", pages_spec]
     if gpu:
@@ -773,9 +784,9 @@ def _recommend_print() -> None:
         f"显存账:   {mem}",
         "",
         "命令模板（先启动 D-FINE layout 服务；详见 docs/pdf-ingest.md）：",
-        "  python scripts/oxr_pipeline.py <input.pdf|.png> --out <dir> --mode oxr --profile math_book --load auto",
-        "  python scripts/oxr_pipeline.py <input.pdf> --out <dir> --mode hybrid --profile book_scan --engine local --load auto --gpu",
-        "  python scripts/oxr_pipeline.py <input.pdf> --out <dir> --mode oxr --profile paper --engine api",
+        "  python scripts/pdf/oxr_pipeline.py <input.pdf|.png> --profile math_book --mode oxr --load auto",
+        "  python scripts/pdf/oxr_pipeline.py <input.pdf> --profile book_scan --mode hybrid --engine local --load auto --gpu",
+        "  python scripts/pdf/oxr_pipeline.py <input.pdf> --profile paper --mode oxr --engine api",
         "说明：--load auto 会按空闲显存自动在 full / cpu_gpu 间选择并在启动横幅中【显示】；不做任何自动退回（不足会直接报错）。",
         "=" * 78,
     ]
@@ -858,7 +869,7 @@ def _detect_startup(args, profile: dict, need_oxr: bool) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="OXR 统一摄入试验脚本（分场景 profile；oxr 全量 / hybrid 混合）")
     ap.add_argument("input", nargs="?", default=None, help="PDF 或页面图片（配合 --recommend 可省略）")
-    ap.add_argument("--out", default=None, help="输出目录（md / images / per-page json / meta；运行模式必填）")
+    ap.add_argument("--out", default=None, help="输出目录（md / images / per-page json / meta）；缺省在系统临时目录下创建一次性目录")
     ap.add_argument("--mode", choices=["oxr", "hybrid", "v2"], default="oxr", help="oxr=全量 OXR；hybrid=v2 全量+OXR 精修复杂页；v2=只用 v2")
     ap.add_argument("--profile", choices=list(PROFILES) + ["auto"], default="auto")
     ap.add_argument("--load", choices=["auto", "full", "cpu_gpu"], default="auto", help="local 引擎加载方式；auto 按空闲显存自动识别并显示")
@@ -888,8 +899,6 @@ def main(argv: list[str] | None = None) -> int:
     if args.recommend or not args.input:
         _recommend_print()
         return 0
-    if not args.out:
-        ap.error("运行模式需要 --out <输出目录>（或使用 --recommend 查看推荐搭配）")
     if args.preset == "low_vram":
         args.load = "cpu_gpu"
         if args.max_pixels is None:
@@ -912,8 +921,12 @@ def main(argv: list[str] | None = None) -> int:
         profile["keep_header_footer"] = True
 
     inp = Path(args.input).resolve()
-    out_dir = Path(args.out).resolve()
-    out_dir.mkdir(parents=True, exist_ok=True)
+    if args.out:
+        out_dir = Path(args.out).resolve()
+        out_dir.mkdir(parents=True, exist_ok=True)
+    else:
+        out_dir = _default_out_dir(inp.stem)
+        print(f"[输出] 未指定 --out：中间产物写入临时目录 {out_dir}（整理完成后可删除）", flush=True)
     stem = inp.stem
 
     # ---------- 方向 2/3：v2 / hybrid 的 v2 阶段 ----------

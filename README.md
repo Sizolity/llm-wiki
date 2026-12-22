@@ -19,16 +19,14 @@
 ├── LICENSE           # MIT 许可证
 ├── docs/             # 设计文档（web-render-design.md、pdf-ingest.md）
 ├── web/              # 只读 Web 渲染器（Go + htmx 独立模块）
-├── oxr_src/          # OXR 官方管线与 D-FINE 版面服务代码（PDF 提取工具）
-├── oxr_local/        # OXR 模型本地加载封装（PDF 提取工具）
-├── tools/            # PDF 提取辅助脚本（启动 layout 服务）
 ├── index.md          # 可读视图：页面目录（生成物，不提交）
 ├── log.md            # 可读视图：操作日志（生成物，不提交）
 ├── inbox/            # 待处理素材，处理后清空
 ├── wiki/             # 知识页面
 ├── sources/          # 原始资料，只读
 ├── assets/           # 图片与附件
-├── scripts/          # 初始化、校验、视图与 PDF 提取入口（oxr_pipeline.py / _v2/）
+├── scripts/          # 初始化、校验、视图脚本
+│   └── pdf/          # PDF 提取工具包（oxr_pipeline.py、_v2/、oxr_src/、oxr_local/、tools/，以及本地 models/ 与 .venv_*）
 └── .githooks/        # git 钩子：pre-commit / commit-msg / post-commit
 ```
 
@@ -78,24 +76,24 @@ go test ./...
 
 ## PDF 提取与识别
 
-`scripts/` 内置从 `oxr_toolkit` 移植的 OXR PDF 提取工具包，用于把 `sources/` 中的 PDF 或单页图片转成 Markdown，再由 Agent 整理为 wiki 页面（只读输入文件）。唯一入口为 `scripts/oxr_pipeline.py`；`scripts/_v2/` 中的 RapidDoc v2 实现由入口在 `hybrid` / `v2` 模式自动调用。
+`scripts/pdf/` 是从 `oxr_toolkit` 移植的 OXR PDF 提取工具包，用于把 `sources/` 中的 PDF 或单页图片转成 Markdown，再由 Agent 整理为 wiki 页面（只读输入文件）。唯一入口为 `scripts/pdf/oxr_pipeline.py`；`scripts/pdf/_v2/` 中的 RapidDoc v2 实现由入口在 `hybrid` / `v2` 模式自动调用。`scripts/pdf/oxr_src/` 是官方 OXR 管线与 D-FINE 版面服务代码，`scripts/pdf/oxr_local/` 是 `--engine local` 加载模型权重所需的模型结构封装。
 
 - `--mode oxr|hybrid|v2`：全量 OXR / v2 打底 + OXR 复杂页精修 / 仅 RapidDoc v2。
 - `--engine local|vllm|api`：本地 GPU / 远端 vLLM / 官方 API（默认免费镜像；无本地 GPU 时可用）。
 - `--profile paper|math_book|book_scan|notes_thesis|exam_paper|code_tech|form_single|default`：按文档类型选择参数预设（`auto` = `math_book`）。
 
-模型权重（`models/OXR-1.0/`）、虚拟环境（`.venv_oxr/`、`.venv_doc/`）与输出目录（`out/`）为本地目录，已由 `.gitignore` 排除，不纳入版本控制。安装步骤、路线选择、命令示例与限制见 [`docs/pdf-ingest.md`](./docs/pdf-ingest.md)。
+模型权重（`scripts/pdf/models/OXR-1.0/`）、虚拟环境（`scripts/pdf/.venv_oxr/`、`scripts/pdf/.venv_doc/`）为本地目录，已由 `.gitignore` 排除，不纳入版本控制。提取中间产物默认写入系统临时目录的一次性目录（可用 `--out` 指定），整理完成后删除，不在仓库内保留固定 `out/`。安装步骤、路线选择、命令示例与限制见 [`docs/pdf-ingest.md`](./docs/pdf-ingest.md)。
 
 ```bash
 # 检测硬件并获取推荐搭配
-.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py --recommend
+scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py --recommend
 
 # 先启动 layout 服务（local 引擎需要），再跑全量 OXR；无本地 GPU 可用 --engine api
-powershell -ExecutionPolicy Bypass -File tools/start_layout.ps1
-.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/sample.pdf --pages 1-3 --out out/pdf/sample --profile paper --mode oxr --load auto
+powershell -ExecutionPolicy Bypass -File scripts/pdf/tools/start_layout.ps1
+scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py sources/sample.pdf --pages 1-3 --profile paper --mode oxr --load auto
 
 # 扫描书混合模式（v2 打底 + OXR 精修复杂页）
-.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/sample.pdf --pages 1-3 --out out/pdf/sample-hybrid --mode hybrid --profile book_scan --gpu
+scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py sources/sample.pdf --pages 1-3 --mode hybrid --profile book_scan --gpu
 ```
 
 ## 自动化
