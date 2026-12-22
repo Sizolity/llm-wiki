@@ -91,20 +91,22 @@ DerivaGem 3.00 随书提供，包含 Options Calculator 与 Applications Builder
 
 ## 本地收录
 
-本工作区把原书作为只读来源收录于 `sources/`：原件为 892 页 PDF[2]，完整 Markdown 提取稿为 `sources/options-futures-and-other-derivatives.md`[1]。
+本工作区把原书作为只读来源收录于 `sources/options-futures-and-other-derivatives/`：原件为 892 页 PDF[2]，提取稿按原书目录与内容结构拆分为 43 个文件[3]：`chapters/` 存放前置内容（`00-front-matter.md`，PDF 第 1–23 页）与 36 个正文章节（`01-introduction.md` 至 `36-derivatives-mishaps-and-what-we-can-learn-from-them.md`，PDF 第 24–840 页）；`reference/` 存放术语表（第 841–862 页）、DerivaGem 说明、主要交易所、正态分布表、作者索引与主题索引（第 863–892 页）；全书共享的 198 个插图文件统一放在书籍文件夹根下的 `images/`，由章节与参考稿以 `../images/<file>` 引用[3]。
 
-Markdown 提取稿由 `scripts/oxr_pipeline.py --mode v2`（RapidDoc，GPU）逐页转换而成，按 PDF 页序排列，每页前以 `<!-- page N -->` 注释标记；N 为 PDF 页序，比原书印刷页码大 1。提取稿共 892 页，含正文各章、术语表、DerivaGem 说明、附录表格与索引，公式转为 LaTeX，表格转为 HTML，198 个图片文件存于 `sources/options-futures-and-other-derivatives-images/`。机器提取可能残留少量 OCR 噪声（个别符号、连字符与公式间距），引用原文时宜按页标记对照 PDF 或原书页码。
+提取稿由 `scripts/pdf/oxr_pipeline.py --mode v2`（RapidDoc，GPU）逐页转换后按 PDF 页序与书签目录拆分，每个文件开头标注 PDF 页码范围，正文以 `<!-- page N -->` 注释标记（N 为 PDF 页序，比原书印刷页码大 1）；公式转为 LaTeX，表格转为 HTML[3]。另用 OXR API 对全书 892 页按页面内容类型选择对应提取规则做了交叉校验，校验结论与差异页记录见 [3]。机器提取仍可能残留少量 OCR 噪声（个别符号、连字符与公式间距），引用原文时宜按页标记对照 PDF 或原书页码。
 
 ## 参考
 
-1. [全书 Markdown 提取稿][c-hull-md]（PDF 第 1–892 页；版权页与目录见 PDF 第 5–17 页，前言见第 20–22 页）
+1. [书籍前置内容：版权页、目录与前言][c-hull-front]（PDF 第 1–23 页；版权页见第 5 页，目录见第 7–17 页，前言见第 20–22 页）
 2. [原书 PDF][c-hull-pdf]（第 9 版全球版，892 页）
+3. [提取与校验说明][c-hull-extraction]（书籍目录结构、提取方式与全书 OXR API 交叉校验记录）
 
 ## 外部链接
 
 - [Pearson 的 Hull 教材配套网站（原书前言所列）][u-pearson-hull]
 
-[c-hull-md]: ../sources/options-futures-and-other-derivatives.md
-[c-hull-pdf]: ../sources/options-futures-and-other-derivatives.pdf
+[c-hull-front]: ../sources/options-futures-and-other-derivatives/chapters/00-front-matter.md
+[c-hull-pdf]: ../sources/options-futures-and-other-derivatives/options-futures-and-other-derivatives.pdf
+[c-hull-extraction]: ../sources/options-futures-and-other-derivatives/extraction.md
 
 [u-pearson-hull]: https://www.pearsonhighered.com/hull
