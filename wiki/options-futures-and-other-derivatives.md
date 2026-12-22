@@ -91,15 +91,15 @@ DerivaGem 3.00 随书提供，包含 Options Calculator 与 Applications Builder
 
 ## 本地收录
 
-本工作区把原书作为只读来源收录于 `sources/options-futures-and-other-derivatives/`：原件为 892 页 PDF[2]，提取稿按原书目录与内容结构拆分为 43 个文件[3]：`chapters/` 存放前置内容（`00-front-matter.md`，PDF 第 1–23 页）与 36 个正文章节（`01-introduction.md` 至 `36-derivatives-mishaps-and-what-we-can-learn-from-them.md`，PDF 第 24–840 页）；`reference/` 存放术语表（第 841–862 页）、DerivaGem 说明、主要交易所、正态分布表、作者索引与主题索引（第 863–892 页）；全书共享的 198 个插图文件统一放在书籍文件夹根下的 `images/`，由章节与参考稿以 `../images/<file>` 引用[3]。
+本工作区把原书作为只读来源收录于 `sources/options-futures-and-other-derivatives/`：原件为 892 页 PDF[2]，提取稿按原书目录与内容结构拆分为 43 个文件[3]：`chapters/` 存放前置内容（`00-front-matter.md`，PDF 第 1–23 页）与 36 个正文章节（`01-introduction.md` 至 `36-derivatives-mishaps-and-what-we-can-learn-from-them.md`，PDF 第 24–840 页）；`reference/` 存放术语表（第 841–862 页）、DerivaGem 说明、主要交易所、正态分布表、作者索引与主题索引（第 863–892 页）；全书共享的 243 个插图文件统一放在书籍文件夹根下的 `images/`，由章节与参考稿以 `../images/<file>` 引用[3]。
 
-上述为 RapidDoc v2 提取稿（`scripts/pdf/oxr_pipeline.py --mode v2` 逐页转换后按 PDF 页序与书签目录拆分，每个文件开头标注页码范围，正文以 `<!-- page N -->` 注释标记页序，公式转 LaTeX、表格转 HTML）[3]。同一结构下另有 OXR API 完整提取稿 `oxr/`（43 个 md、244 张图片，覆盖 PDF 第 1–892 页）[3]。对照表明 v2 的公式与复杂排版页普遍有乱码与坏标签（如 `\tag{ð21:27Þ}`、`ffiffi` 粘连词），只适合纯文本简单页面；正文、公式与框内文本的准确率以 `oxr/` 稿为准，主要交易所页与主题索引目前仍以 v2 稿更完整，详见 [3]。引用原文时宜按页标记对照 PDF 或原书页码。
+提取稿以 OXR 按页面内容类型分批提取（公式转 LaTeX、表格转 HTML），按 PDF 页序与书签目录拆分为章节与参考文件；每个文件开头标注来源与页码范围，正文以 `<!-- page N -->` 注释标记页序（N 为 PDF 页序，比原书印刷页码大 1）。主题索引（第 875–892 页）与主要交易所页（第 868 页）采用 RapidDoc v2 的纯文本/表格整理结果[3]。引用原文时宜按页标记对照 PDF 或原书页码。
 
 ## 参考
 
 1. [书籍前置内容：版权页、目录与前言][c-hull-front]（PDF 第 1–23 页；版权页见第 5 页，目录见第 7–17 页，前言见第 20–22 页）
 2. [原书 PDF][c-hull-pdf]（第 9 版全球版，892 页）
-3. [提取与校验说明][c-hull-extraction]（书籍目录结构、v2 与 OXR 两套提取稿说明及准确性对照）
+3. [提取与校验说明][c-hull-extraction]（书籍目录结构、提取方式与已知留白）
 
 ## 外部链接
 

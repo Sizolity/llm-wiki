@@ -1,86 +1,153 @@
-<!-- 来源: options-futures-and-other-derivatives.pdf | PDF 页: 871-874 | Author Index -->
+<!-- 来源: options-futures-and-other-derivatives.pdf | PDF 页: 871-874 | Author Index | engine: OXR API -->
 
 <!-- page 871 -->
 
-![](../images/4147205878ea0c97dafa396e9b5b5d80b252beeeb56b08b13d218a966a8fda5a.png)
+![](../images/f1458b5113d46aa61a8c9677.png)
 
 # Author Index
 
-Adam, T., 92  
-Ahmad, R., 735, 757  
-Aitchison, J., 345  
-Alexandridis, A. K., 811  
-Allayannis, G., 92  
-Alm, J., 203  
-Altman, E. I., 569, 589  
-Amato, J. D., 575  
-Amran, M., 825  
-Andersen, L. B. G., 614, 615, 616, 654, 658,  
-671, 672, 673, 771, 774, 775, 780  
-Andreasen, J., 771, 774, 775, 780  
-Ang, A., 615  
-Antikarov, V., 826  
-Areal, N., 366  
-Artzner, P., 518, 539  
-Bakshi, G., 465  
-Bartolini, L., 101  
-Bartter, B., 316, 511, 730  
-Basak, S., 539  
-Basu, S., 614, 616  
-Bates, D. S., 465  
-Baxter, M., 692  
-Beaglehole, D. R., 810, 812  
-Bharadwaj, A., 293  
-Bianchetti, M., 775  
-Biger, N., 401  
-Black, F., 266, 343, 368, 369, 414, 418, 712,  
-740, 757  
-Blattberg, R., 369  
-Bodie, Z., 402  
-Bodurtha, J. N., 673  
-Bollerslev, T., 547, 562  
-Boudoukh, J., 540  
-Box, G. E. P., 554  
-Boyd, M. E., 48  
+Adam, T., 92
+
+Ahmad, R., 735, 757
+
+Aitchison, J., 345
+
+Alexandridis, A. K., 811
+
+Allayannis, G., 92
+
+Alm, J., 203
+
+Altman, E. I., 569, 589
+
+Amato, J. D., 575
+
+Amran, M., 825
+
+Andersen, L. B. G., 614, 615, 616, 654, 658, 671, 672, 673, 771, 774, 775, 780
+
+Andreasen, J., 771, 774, 775, 780
+
+Ang, A., 615
+
+Antikarov, V., 826
+
+Areal, N., 366
+
+Artzner, P., 518, 539
+
+Bakshi, G., 465
+
+Bartolini, L., 101
+
+Bartter, B., 316, 511, 730
+
+Basak, S., 539
+
+Basu, S., 614, 616
+
+Bates, D. S., 465
+
+Baxter, M., 692
+
+Beaglehole, D. R., 810, 812
+
+Bianchetti, M., 775
+
+Biger, N., 401
+
+Black, F., 266, 343, 368, 369, 414, 418, 712, 740, 757
+
+Blattberg, R., 369
+
+Bodie, Z., 402
+
+Bodurtha, J. N., 673
+
+Bollerslev, T., 547, 562
+
+Boudoukh, J., 540
+
+Box, G. E. P., 554
+
+Boyd, M. E., 48
+
 Boyle, P. P., 511, 662, 673
 
-Brace, A., 765, 771, 780  
-Brady, B., 569, 589  
-Brealey, R. A., 338  
-Breeden, D. T., 469  
-Brigo, D., 757  
-Broadie, M., 253, 512, 628, 631, 672  
-Brotherton-Ratcliffe, R., 500, 654, 673, 724  
-Brown, G. W., 93  
-Brown, J. A. C., 345  
-Buffum, D., 658  
-Burghardt, G., 170  
-Campbell, J. Y., 93  
-Campello, M., 93  
-Canter, M. S., 93, 812  
-Cao, C., 465  
-Cao, M., 811  
-Carpenter, J., 387  
-Carr, P., 636, 641, 650, 673  
-Chance, D., 795  
-Chancellor, E., 41  
-Chang, E. C., 650, 673  
-Chaput, J. S., 293  
-Chen, J., 615  
-Chen, R.-R., 417  
-Chen, Z., 465  
-Chesney, M., 628  
-Chicago Board Options Exchange, 231  
-Clewlow, L., 511, 641, 811  
-Cole, J. B., 812  
-Collin-Dufresne, P., 185  
-Cootner, P. H., 338  
-Copeland, T., 826  
-Corb, H., 203  
-Core, J. D., 387  
-Cornwall, J., 628  
-Cotter, J., 93  
+Brace, A., 765, 771, 780
+
+Brady, B., 569, 589
+
+Brealey, R. A., 338
+
+Breeden, D. T., 469
+
+Brigo, D., 757
+
+Broadie, M., 253, 512, 628, 631, 672
+
+Brotherton-Ratcliffe, R., 500, 654, 673, 724
+
+Brown, G. W., 93
+
+Brown, J. A. C., 345
+
+Buffum, D., 658
+
+Burghardt, G., 170
+
+Campbell, J. Y., 93
+
+Campello, M., 93
+
+Canter, M. S., 93, 812
+
+Cao, C., 465
+
+Cao, M., 811
+
+Carpenter, J., 387
+
+Carr, P., 636, 641, 650, 673
+
+Chance, D., 795
+
+Chancellor, E., 41
+
+Chang, E. C., 650, 673
+
+Chaput, J. S., 293
+
+Chen, J., 615
+
+Chen, R.-R., 417
+
+Chen, Z., 465
+
+Chesney, M., 628
+
+Chicago Board Options Exchange, 231
+
+Clewlow, L., 511, 641, 811
+
+Cole, J. B., 812
+
+Collin-Dufresne, P., 185
+
+Cootner, P. H., 338
+
+Copeland, T., 826
+
+Corb, H., 203
+
+Core, J. D., 387
+
+Cornwall, J., 628
+
+Cotter, J., 93
+
 Coval, J. E., 316
+
 <!-- page 872 -->
 
 Cox, D. R., 338
@@ -143,7 +210,7 @@ Fabozzi, F. J., 121
 
 Fama, E. F., 351, 369
 
-Feldhu¨tter, P., 574
+Feldhütter, P., 574
 
 Feller, W., 338
 
@@ -193,7 +260,7 @@ Goedhardt, M., 826
 
 Goldman, B., 629, 641
 
-Gonedes, N., 369
+Gonedes. N.. 369
 
 Gorton, G., 219
 
@@ -205,7 +272,7 @@ Gregory, J., 589, 617
 
 Grinblatt, M., 121, 170
 
-Guan, W., 465
+Guan, W.. 465
 
 Guay, W. R., 387
 
@@ -233,24 +300,21 @@ Hoskins, W., 170
 
 Huddart, S., 387
 
-Hull, J. C., 67, 97, 216, 218, 219, 229, 232,  
-233, 379, 380, 383, 387, 401, 438, 439, 456,  
-462, 465, 485, 498, 509, 511, 512, 518, 535,  
-540, 571, 573, 587, 589, 603, 614, 615, 616,  
-617, 653, 655, 658, 666, 667, 673, 712, 738,  
+Hull, J. C., 67, 97, 216, 218, 219, 229, 232,
+
 741, 745, 750, 752, 758, 769, 771, 774, 780
 
 Iben, B., 724
 
 Ingersoll, J. E., 150, 655, 692, 732, 750, 757
 
-Itoˆ , K., 335
+Itô, K., 335
 
 Jackson, P., 540
 
 Jackwerth, J. C., 465
 
-Jain, G., 512
+Jain. G.. 512
 
 Jamshidian, F., 534, 540, 724, 765, 780
 
@@ -262,7 +326,7 @@ Jegadeesh, N., 170
 
 Jermakyan, M., 673
 
-Jin, Y., 93
+Jin, Y.. 93
 
 Jorion, P., 67, 93, 121, 540, 839
 
@@ -288,26 +352,27 @@ Keynes, J. M., 146
 
 Keys, B. J., 213, 219
 
-Klein, P., 203
+Klein, P.. 203
 
 Kleinman, G., 67
 
 Kluppelberg, C., 540
+
 <!-- page 873 -->
 
 Kohlhagen, S. W., 402
 
 Koller, T., 826
 
-Kon, S. J., 369
+Kon. S. J.. 369
 
-Kou, S. G., 628, 631
+Kou, S.G., 628, 631
 
-Kreps, D. M., 692
+Kreps. D. M., 692
 
 Krinsman, A. N., 219
 
-Kulatilaka, N., 825
+Kulatilaka, N.. 825
 
 Kwok, Y. K., 629
 
@@ -325,11 +390,11 @@ Lee, S.-B., 165, 737, 757
 
 Li, D. X., 589, 617
 
-Lie, E., 385, 387
+Lie. E., 385. 387
 
 Lieu, D., 417
 
-Lin, C., 93
+Lin. C.. 93
 
 Lindskog, F., 203
 
@@ -343,7 +408,7 @@ Longstaff, F. A., 121, 668, 673, 733, 757, 775, 825
 
 Lowenstein, R., 67
 
-Ma, Y., 93
+Ma. Y.. 93
 
 MacCaulay, F., 114
 
@@ -367,11 +432,13 @@ Memmel, C., 203
 
 Mercurio, F., 757, 777, 780
 
-Merton, R. C., 41, 253, 266, 343, 369, 395, 402, 575, 589, 648, 673
+Merton, R. C., 41, 253, 266, 343, 369, 395,
+
+402, 575, 589, 648, 673
 
 Mezrich, J., 551, 559, 562
 
-Mian, A., 219
+Mian. A.. 219
 
 Mikosch, T., 540
 
@@ -389,11 +456,11 @@ Morton, A., 762, 780
 
 Mukherjee, T., 213, 219
 
-Mun, J., 826
+Mun. J.. 826
 
 Musiela, M., 765, 771, 780
 
-Neftci, S., 540
+Neftci. S.. 540
 
 Nelson, D., 547
 
@@ -401,27 +468,27 @@ Neuberger, A. J., 93
 
 Newsome, J. E., 48
 
-Ng, V., 547, 562
+Ng. V.. 547. 562
 
-Noh, J., 562
+Noh. J.. 562
 
 Oldfield, G. S., 150
 
-Pan, J., 540
+Pan. J.. 540
 
 Panaretou, A., 67
 
 Parsons, J. E., 93
 
-Passarelli, D., 448
+Passarelli. D.. 448
 
-Perraudin, W., 540
+Perraudin. W.. 540
 
 Persaud, A. D., 839
 
 Petersen, M. A., 93
 
-Piterbarg, V., 780
+Piterbarg. V.. 780
 
 Pliska, S. R., 692
 
@@ -443,7 +510,7 @@ Reiswich, D., 465
 
 Remolona, E. M., 575
 
-Renault, O., 615
+Renault. O.. 615
 
 Rendleman, R. J., 93, 168, 293, 316, 511, 730
 
@@ -489,13 +556,13 @@ Schofield, N. C., 811
 
 Scholes, M., 266, 343, 369
 
-Scho¨nbucher, P. J., 617
+Schönbucher, P. J., 617
 
 Schwartz, E. S., 668, 673, 733, 757, 775, 806, 811, 819, 825, 826
 
 Seppi, D. J., 150
 
-Serfaty–de Medeiros, K., 93
+Serfaty-de Medeiros, K., 93
 
 Seru, A., 213, 219
 
@@ -504,9 +571,10 @@ Sevigny, A., 615
 Shackleton, M. B., 67
 
 Shapiro, A., 539
+
 <!-- page 874 -->
 
-Shreve, S. E, 316, 338
+Shreve, S. E., 316, 338
 
 Shumway, T., 316
 
@@ -608,7 +676,8 @@ Wessels, D., 826
 
 Weston, J., 92
 
-Whaley, R., 368  
+Whaley, R., 368
+
 White, A., 216, 219, 229, 232, 233, 379, 380, 383, 387, 438, 439, 456, 485, 498, 509, 511, 512, 535, 540, 571, 573, 589, 603, 614, 615, 616, 617, 653, 658, 666, 667, 673, 712, 738, 741, 745, 750, 752, 758, 769, 771, 774, 780
 
 Whitelaw, R., 540

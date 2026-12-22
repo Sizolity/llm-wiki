@@ -1,10 +1,12 @@
-<!-- 来源: options-futures-and-other-derivatives.pdf | PDF 页: 863-867 | DerivaGem Software -->
+<!-- 来源: options-futures-and-other-derivatives.pdf | PDF 页: 863-867 | DerivaGem Software | engine: OXR API -->
 
 <!-- page 863 -->
 
+![](../images/ddf56fe315993ccbff74a623.png)
+
 # DerivaGem Software
 
-DerivaGem 3.00 incorporates a number of new features for readers of Options, Futures, and Other Derivatives, 9th edition. European options can be valued using the CEV, Merton mixed jump–diffusion, and variance-gamma models, which are discussed in Chapter 27. Monte Carlo experiments can be run. LIBOR and OIS zero curves can be calculated from market data. Swaps and bonds can be valued. When swaps, caps, and swaptions are valued, either OIS or LIBOR discounting can be used.
+DerivaGem 3.00 incorporates a number of new features for readers of Options, Futures, and Other Derivatives, 9th edition. European options can be valued using the CEV, Merton mixed jump-diffusion, and variance-gamma models, which are discussed in Chapter 27. Monte Carlo experiments can be run. LIBOR and OIS zero curves can be calculated from market data. Swaps and bonds can be valued. When swaps, caps, and swaptions are valued, either OIS or LIBOR discounting can be used.
 
 # Getting Started
 
@@ -18,22 +20,21 @@ The most difficult part of using any software is getting started. Here is a step
 
 4. Choose Currency as the Underlying Type and Binomial American as the Option Type. Click on the Put button. Leave Imply Volatility unchecked.
 
-5. You are now all set to value an American put option on a currency. There are seven inputs: exchange rate, volatility, domestic risk-free rate, foreign risk-free rate rate, time to expiration (years), exercise price, and time steps. Input these in cells D5, D6, D7, D8, D13, D14, and D15 as 1.61, 12%, 8%, 9%, 1.0, 1.60, and 4, respectively.
+5. You are now all set to value an American put option on a currency. There are seven inputs: exchange rate, volatility, domestic risk-free rate, foreign risk-free rate rate, time to expiration (years), exercise price, and time steps. Input these in cells D5, D6, D7, D8, D13, D14, and D15 as 1.61, 12%, 8%, 9%, 1.0, 1.60, and 4%, respectively.
 
 6. Hit Enter on your keyboard and click on Calculate. You will see the price of the option in cell D20 as 0.07099 and the Greek letters in cells D21 to D25. The screen you should have produced is shown on the following page.
 
 7. Click on Display Tree. You will see the binomial tree used to calculate the option. This is Figure 21.6 in Chapter 21.
+
 <!-- page 864 -->
 
-![](../images/5e40855de8f781d98ff11c8040f8e0778804747981561f2518434b15ac4846bd.png)
+![](../images/9ad982ec907265aa076bbbaf.png)
 
 # Next Steps
 
 You should now have no difficulty valuing other types of option on other underlyings with this worksheet. To imply a volatility, check the Imply Volatility box and input the option price in cell D20. Hit Enter and click on Calculate. The implied volatility is displayed in cell D6.
 
-Many different charts can be displayed in the next worksheet. To display a chart, you must first choose the variable you require on the vertical axis, the variable you require on the horizontal axis, and the range of values to be considered on the horizontal axis. Following that, you should hit Enter on your keyboard and click on Draw Graph.
-
-Other points to note about the Equity_FX_Indx_Fut_Opts_Calc worksheet are:
+Many different charts can be displayed in the next worksheet. To display a chart, you must first choose the variable you require on the vertical axis, the variable you require on the horizontal axis, and the range of values to be considered on the horizontal axis. Following that, you should hit Enter on your keyboard and click on Draw Graph. Other points to note about the Equity_FX_Indx_Fut_Opts_Calc worksheet are:
 
 1. For European and American equity options, up to 7 dividends on the underlying stock can be input in a table that pops up. Enter the time of each dividend (measured in years from today) in the first column and the amount of the dividend in the second column.
 
@@ -42,17 +43,18 @@ Other points to note about the Equity_FX_Indx_Fut_Opts_Calc worksheet are:
 3. Greek letters for all options other than standard calls and puts are calculated by perturbing the inputs, not by using analytic formulas.
 
 4. For an Asian option the Current Average is the average price since inception. For a new deal (with zero time to inception), the current average is irrelevant.
+
 <!-- page 865 -->
 
 5. In the case of a lookback option, Minimum to Date is used when a call is valued and Maximum to Date is used when a put is valued. For a new deal, these should be set equal to the current price of the underlying asset.
 
 6. Interest rates are continuously compounded with an Actual/Actual day count.
 
-The Alternative Models worksheet operates like the Equity_FX_Indx_Fut_Opts_Calc worksheet. Options can be valued using CEV, Merton mixed jump–diffusion model, and the variance-gamma model. Charts are shown on the same worksheet. Implied volatility can be chosen for the y-axis and strike price for the x-axis, so that volatility smiles are displayed.
+The Alternative Models worksheet operates like the Equity_FX_Indx_Fut_Opts_Calc worksheet. Options can be valued using CEV, Merton mixed jump-diffusion model, and the variance-gamma model. Charts are shown on the same worksheet. Implied volatility can be chosen for the $y$-axis and strike price for the $x$-axis, so that volatility smiles are displayed.
 
 # Monte Carlo Simulation
 
-In the Monte Carlo worksheet, users can see how a number of different types of options are valued using the lognormal, Merton mixed jump–diffusion, and variance-gamma models. Full results from ten simulation trials are displayed. When the Do AntiThetic box is checked, these are averaged in pairs to produce five sample values. When it is not checked, there are ten sample values. Standard errors from both the full simulation and the ten displayed trials are shown.
+In the Monte Carlo worksheet, users can see how a number of different types of options are valued using the lognormal, Merton mixed jump-diffusion, and variance-gamma models. Full results from ten simulation trials are displayed. When the Do AntiThetic box is checked, these are averaged in pairs to produce five sample values. When it is not checked, there are ten sample values. Standard errors from both the full simulation and the ten displayed trials are shown.
 
 # Zero Curve
 
@@ -65,6 +67,7 @@ The Bond_and_Swap_Price worksheet works similarly to earlier worksheets. Swaps c
 # Bond Options
 
 The general operation of the Bond_Options worksheet is similar to that of earlier worksheets. The alternative models are Black’s model (see Section 29.1), the normal model of the short rate (see equation (31.13)), and the lognormal model of the short rate (see equation (31.18)). The first model can be applied only to European options. The other two can be applied to European or American options. The coupon is the rate paid per year and the frequency of payments can be selected as Quarterly, Semi-Annual or Annual. The zero-coupon yield curve is entered in the table labeled Term Structure. Enter maturities (measured in years) in the first column and the corresponding continuously compounded rates in the second column. DerivaGem assumes a piecewise
+
 <!-- page 866 -->
 
 linear zero curve similar to that in Figure 4.1. The strike price can be quoted (clean) or cash (dirty) (see Section 29.1). The quoted bond price, which is calculated by the software, and the strike price, which is input, are per $100 of principal.
@@ -82,10 +85,11 @@ The CDS worksheet is used to calculate hazard rates from CDS spreads and vice ve
 The CDO worksheet calculates quotes for the tranches of CDOs from tranche correlations input by the user. The attachment points and detachment points for tranches are input by the user. The quotes can be in basis points or involve an upfront payment. In the latter case, the spread in basis points is fixed and the upfront payment, as a percent of the tranche principal, is either input or implied. (For example, the fixed spread for the equity tranche of iTraxx Europe or CDX NA IG is 500 basis points.) The number of integration points (see equation (25.12)) defines the accuracy of calculations and can be left as 10 for most purposes (the maximum is 30). The software displays the expected loss as a percent of the tranche principal (ExpLoss) and the present value of expected payments (PVPmts) at the rate of 10,000 basis points per year. The spread and upfront payment are
 
 $$
-\mathrm{ExpLoss*10,000/PVPmts} \quad  and  \quad \mathrm{ExpLoss-(Spread*PVPmts/10,000)}
+ExpLoss*10,000/PVPmtsandExpLoss-(Spread*PVPmts/10,000)
 $$
 
 respectively. The worksheet can be used to imply either tranche (compound) correlations or base correlations from quotes input by the user. For base correlations to be calculated, it is necessary for the first attachment point to be 0% and the detachment point for one tranche to be the attachment point for the next tranche.
+
 <!-- page 867 -->
 
 # How Greek Letters Are Defined

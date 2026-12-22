@@ -1,6 +1,8 @@
-<!-- 来源: options-futures-and-other-derivatives.pdf | PDF 页: 841-862 | Glossary of Terms -->
+<!-- 来源: options-futures-and-other-derivatives.pdf | PDF 页: 841-862 | Glossary of Terms | engine: OXR API -->
 
 <!-- page 841 -->
+
+![](../images/68b5b08e448e61c9afdb417d.png)
 
 # Glossary of Terms
 
@@ -12,7 +14,7 @@ Accrual Swap An interest rate swap where interest on one side accrues only when 
 
 Accrued Interest The interest earned on a bond since the last coupon payment date.
 
-Adaptive Mesh Model A model developed by Figlewski and Gao that grafts a highresolution tree on to a low-resolution tree so that there is more detailed modeling of the asset price in critical regions.
+Adaptive Mesh Model A model developed by Figlewski and Gao that grafts a high-resolution tree on to a low-resolution tree so that there is more detailed modeling of the asset price in critical regions.
 
 Agency Costs Costs arising from a situation where the agent (e.g., manager) is not motivated to act in the best interests of the principal (e.g., shareholder).
 
@@ -39,6 +41,7 @@ Asset-or-Nothing Call Option An option that provides a payoff equal to the asset
 Asset-or-Nothing Put Option An option that provides a payoff equal to the asset price if the asset price is below the strike price and zero otherwise.
 
 Asset Swap Exchanges the coupon on a bond for LIBOR plus a spread.
+
 <!-- page 842 -->
 
 As-You-Like-It Option See Chooser Option.
@@ -65,7 +68,7 @@ Basel Committee Committee responsible for regulation of banks internationally.
 
 Basis The difference between the spot price and the futures price of a commodity.
 
-Basis Point When used to describe an interest rate, a basis point is one hundredth of one percent (¼ 0:01%)
+Basis Point When used to describe an interest rate, a basis point is one hundredth of one percent (= 0.01%)
 
 Basis Risk The risk to a hedger arising from uncertainty about the basis at a future time.
 
@@ -75,64 +78,46 @@ Basket Credit Default Swap Credit default swap where there are several reference
 
 Basket Option An option that provides a payoff dependent on the value of a portfolio of assets.
 
-Bear Spread A short position in a put option with strike price $K _ { 1 }$ combined with a long position in a put option with strike price $K _ { 2 }$ where $K _ { 2 } > K _ { 1 } .$ . (A bear spread can also be created with call options.)
+Bear Spread A short position in a put option with strike price $K_{1}$ combined with a long position in a put option with strike price $K_{2}$ where $K_{2}>K_{1}$. (A bear spread can also be created with call options.)
 
 Bermudan Option An option that can be exercised on specified dates during its life.
 
 Beta A measure of the systematic risk of an asset.
 
-Bid–Ask Spread The amount by which the ask price exceeds the bid price.
+Bid-Ask Spread The amount by which the ask price exceeds the bid price.
 
-Bid–Offer Spread See Bid–Ask Spread.
+Bid-Offer Spread See Bid-Ask Spread.
 
 Bid Price The price that a dealer is prepared to pay for an asset.
 
 Bilateral Clearing Arrangement between two parties to handle transactions in the OTC market, often involving an ISDA Master Agreement.
 
 Binary Credit Default Swap Instrument where there is a fixed dollar payoff in the event of a default by a particular company.
+
 <!-- page 843 -->
 
 Binary Option Option with a discontinuous payoff, e.g., a cash-or-nothing option or an asset-or-nothing option.
-
 Binomial Model A model where the price of an asset is monitored over successive short periods of time. In each short period it is assumed that only two price movements are possible.
-
 Binomial Tree A tree that represents how an asset price can evolve under the binomial model.
-
 Bivariate Normal Distribution A distribution for two correlated variables, each of which is normal.
-
-Black’s Approximation An approximate procedure developed by Fischer Black for valuing a call option on a dividend-paying stock.
-
-Black’s Model An extension of the Black–Scholes model for valuing European options on futures contracts. As described in Chapter 26, it is used extensively in practice to value European options when the distribution of the asset price at maturity is assumed to be lognormal.
-
+Black's Approximation An approximate procedure developed by Fischer Black for valuing a call option on a dividend-paying stock.
+Black's Model An extension of the Black–Scholes model for valuing European options on futures contracts. As described in Chapter 26, it is used extensively in practice to value European options when the distribution of the asset price at maturity is assumed to be lognormal.
 Black–Scholes–Merton Model A model for pricing European options on stocks, developed by Fischer Black, Myron Scholes, and Robert Merton.
-
 Bond Option An option where a bond is the underlying asset.
-
-Bond Yield Discount rate which, when applied to all the cash flows of a bond, causes the present value of the cash flows to equal the bond’s market price.
-
+Bond Yield Discount rate which, when applied to all the cash flows of a bond, causes the present value of the cash flows to equal the bond's market price.
 Bootstrap Method A procedure for calculating the zero-coupon yield curve from market data. It involves using progressively longer maturity instruments.
-
 Boston Option See Deferred Payment Option.
-
 Box Spread A combination of a bull spread created from calls and a bear spread created from puts.
-
 Break Forward See Deferred Payment Option.
-
 Brownian Motion See Wiener Process.
-
-Bull Spread A long position in a call with strike price $K _ { 1 }$ combined with a short position in a call with strike price $K _ { 2 } ,$ where $K _ { 2 } > K _ { 1 }$ . (A bull spread can also be created with put options.)
-
-Butterfly Spread A position that is created by taking a long position in a call with strike price $K _ { 1 } ,$ , a long position in a call with strike price $K _ { 3 } ,$ , and a short position in two calls with strike price $K _ { 2 } ,$ , where $K _ { 3 } > K _ { 2 } > K _ { 1 }$ and $K _ { 2 } = 0 . 5 ( K _ { 1 } + K _ { 3 } )$ . (A butterfly spread can also be created with put options.)
-
+Bull Spread A long position in a call with strike price $K_{1}$ combined with a short position in a call with strike price $K_{2}$, where $K_{2}>K_{1}$. (A bull spread can also be created with put options.)
+Butterfly Spread A position that is created by taking a long position in a call with strike price $K_{1}$, a long position in a call with strike price $K_{3}$, and a short position in two calls with strike price $K_{2}$, where $K_{3}>K_{2}>K_{1}$ and $K_{2}=0.5(K_{1}+K_{3})$. (A butterfly spread can also be created with put options.)
 Calendar Spread A position that is created by taking a long position in a call option that matures at one time and a short position in a similar call option that matures at a different time. (A calendar spread can also be created using put options.)
-
-Calibration Method for implying a model’s parameters from the prices of actively traded options.
-
+Calibration Method for implying a model's parameters from the prices of actively traded options.
 Callable Bond A bond containing provisions that allow the issuer to buy it back at a predetermined price at certain times during its life.
-
 Call Option An option to buy an asset at a certain price by a certain date.
-
 Cancelable Swap Swap that can be canceled by one side on prespecified dates.
+
 <!-- page 844 -->
 
 Cap See Interest Rate Cap.
@@ -143,7 +128,7 @@ Capital Asset Pricing Model A model relating the expected return on an asset to 
 
 Caplet One component of an interest rate cap.
 
-Case–Shiller Index Index of house prices in the United States.
+Case-Shiller Index Index of house prices in the United States.
 
 Cash Flow Mapping A procedure for representing an instrument as a portfolio of zero-coupon bonds for the purpose of calculating value at risk.
 
@@ -153,11 +138,11 @@ Cash-or-Nothing Put Option An option that provides a fixed predetermined payoff 
 
 Cash Settlement Procedure for settling a futures contract in cash rather than by delivering the underlying asset.
 
-CAT Bond Bond where the interest and, possibly, the principal paid are reduced if a particular category of ‘‘catastrophic’’ insurance claims exceed a certain amount.
+CAT Bond Bond where the interest and, possibly, the principal paid are reduced if a particular category of “catastrophic” insurance claims exceed a certain amount.
 
 CCP See Central Clearing Party.
 
-CDD Cooling degree days. The maximum of zero and the amount by which the daily average temperature is greater than 65° Fahrenheit. The average temperature is the average of the highest and lowest temperatures (midnight to midnight).
+CDD Cooling degree days. The maximum of zero and the amount by which the daily average temperature is greater than $65^{\circ}$ Fahrenheit. The average temperature is the average of the highest and lowest temperatures (midnight to midnight).
 
 CDO See Collateralized Debt Obligation.
 
@@ -188,6 +173,7 @@ Clean Price of Bond The quoted price of a bond. The cash price paid for the bond
 Clearing House A firm that guarantees the performance of the parties in a derivatives transaction (also referred to as a clearing corporation).
 
 Clearing Margin A margin posted by a member of a clearinghouse.
+
 <!-- page 845 -->
 
 Cliquet Option A series of call or put options with rules for determining strike prices. Typically, one option starts when the previous one terminates.
@@ -216,7 +202,7 @@ Compounding Frequency This defines how an interest rate is measured.
 
 Compounding Swap Swap where interest compounds instead of being paid.
 
-Conditional Value at Risk (C-VaR) Expected loss during N days conditional on being in the ð100 一 XÞ% tail of the distribution of profits/losses. The variable N is the time horizon and X% is the confidence level.
+Conditional Value at Risk (C-VaR) Expected loss during $N$ days conditional on being in the $(100-X)\%$ tail of the distribution of profits/losses. The variable $N$ is the time horizon and $X\%$ is the confidence level.
 
 Confirmation Contract confirming verbal agreement between two parties to a trade in the over-the-counter market.
 
@@ -235,15 +221,16 @@ Continuous Compounding A way of quoting interest rates. It is the limit as the a
 Control Variate Technique A technique that can sometimes be used for improving the accuracy of a numerical procedure.
 
 Convenience Yield A measure of the benefits from ownership of an asset that are not obtained by the holder of a long futures contract on the asset.
+
 <!-- page 846 -->
 
 Conversion Factor A factor used to determine the number of bonds that must be delivered in the CME Group bond futures contract.
 
-Convertible Bond A corporate bond that can be converted into a predetermined amount of the company’s equity at certain times during its life.
+Convertible Bond A corporate bond that can be converted into a predetermined amount of the company's equity at certain times during its life.
 
 Convexity A measure of the curvature in the relationship between bond prices and bond yields.
 
-Convexity Adjustment An overworked term. For example, it can refer to the adjustment necessary to convert a futures interest rate to a forward interest rate. It can also refer to the adjustment to a forward rate that is sometimes necessary when Black’s model is used.
+Convexity Adjustment An overworked term. For example, it can refer to the adjustment necessary to convert a futures interest rate to a forward interest rate. It can also refer to the adjustment to a forward rate that is sometimes necessary when Black's model is used.
 
 Copula A way of defining the correlation between variables with known distributions.
 
@@ -256,7 +243,6 @@ Counterparty The opposite side in a financial transaction.
 Coupon Interest payment made on a bond.
 
 Covariance Measure of the linear relationship between two variables (equals the correlation between the variables times the product of their standard deviations).
-
 Covariance Matrix See Variance–Covariance Matrix.
 
 Covered Call A short position in a call option on an asset combined with a long position in the asset.
@@ -280,110 +266,64 @@ Credit Rating A measure of the creditworthiness of a bond issue.
 Credit Ratings Transition Matrix A table showing the probability that a company will move from one credit rating to another during a certain period of time.
 
 Credit Risk The risk that a loss will be experienced because of a default by the counterparty in a derivatives transaction.
+
 <!-- page 847 -->
 
 Credit Spread Option Option whose payoff depends on the spread between the yields earned on two assets.
-
 Credit Support Annex (CSA) Part of ISDA Master Agreement dealing with collateral requirements.
-
 Credit Value Adjustment Adjustment to value of derivatives outstanding with a counterparty to reflect the counterparty’s default risk.
-
 Credit Value at Risk The credit loss that will not be exceeded at some specified confidence level.
-
 CreditMetrics A procedure for calculating credit value at risk.
-
 Cross Hedging Hedging an exposure to the price of one asset with a contract on another asset.
-
-Cumulative Distribution Function The probability that a variable will be less than x as a function of x.
-
+Cumulative Distribution Function The probability that a variable will be less than $x$ as a function of $x$.
 Currency Swap A swap where interest and principal in one currency are exchanged for interest and principal in another currency.
-
 CVA See Credit Value Adjustment.
-
 Day Count A convention for quoting interest rates.
-
 Day Trade A trade that is entered into and closed out on the same day.
-
 Debt (or Debit) Value Adjustment Value to a company of the fact that it might default on outstanding derivatives transactions.
-
 Default Correlation Measures the tendency of two companies to default at about the same time.
-
 Default Intensity See Hazard Rate.
-
 Default Probability Density Measures the unconditional probability of default in a future short period of time.
-
 Deferred Payment Option An option where the price paid is deferred until the end of the option’s life.
-
 Deferred Swap An agreement to enter into a swap at some time in the future (also called a forward swap).
-
 Delivery Price Price agreed to (possibly some time in the past) in a forward contract.
-
 Delta The rate of change of the price of a derivative with the price of the underlying asset.
-
 Delta Hedging A hedging scheme that is designed to make the price of a portfolio of derivatives insensitive to small changes in the price of the underlying asset.
-
 Delta-Neutral Portfolio A portfolio with a delta of zero so that there is no sensitivity to small changes in the price of the underlying asset.
-
 DerivaGem The software accompanying this book.
-
 Derivative An instrument whose price depends on, or is derived from, the price of another asset.
-
 Deterministic Variable A variable whose future value is known.
-
 Diagonal Spread A position in two calls where both the strike prices and times to maturity are different. (A diagonal spread can also be created with put options.)
+
 <!-- page 848 -->
 
 Differential Swap A swap where a floating rate in one currency is exchanged for a floating rate in another currency and both rates are applied to the same principal.
-
 Diffusion Process Model where value of asset changes continuously (no jumps).
-
 Dirty Price of Bond Cash price of bond.
-
 Discount Bond See Zero-Coupon Bond.
-
 Discount Instrument An instrument, such as a Treasury bill, that provides no coupons.
-
 Diversification Reducing risk by dividing a portfolio between many different assets.
-
 Dividend A cash payment made to the owner of a stock.
-
 Dividend Yield The dividend as a percentage of the stock price.
-
 Dodd–Frank Act An act introduced in the United States in 2010 designed to protect consumers and investors, avoid future bailouts, and monitor the functioning of the financial system more carefully.
-
 Dollar Duration The product of a bond’s modified duration and the bond price.
-
 DOOM Option Deep-out-of-the-money put option.
-
 Down-and-In Option An option that comes into existence when the price of the underlying asset declines to a prespecified level.
-
 Down-and-Out Option An option that ceases to exist when the price of the underlying asset declines to a prespecified level.
-
 Downgrade Trigger A clause in a contract that states that the contract will be terminated with a cash settlement if the credit rating of one side falls below a certain level.
-
 Drift Rate The average increase per unit of time in a stochastic variable.
-
 Duration A measure of the average life a bond. It is also an approximation to the ratio of the proportional change in the bond price to the absolute change in its yield.
-
 Duration Matching A procedure for matching the durations of assets and liabilities in a financial institution.
-
 DV01 The dollar value of a 1-basis-point increase in all interest rates.
-
 DVA See Debt (or Debit) Value Adjustment.
-
 Dynamic Hedging A procedure for hedging an option position by periodically changing the position held in the underlying asset. The objective is usually to maintain a delta-neutral position.
-
 Early Exercise Exercise prior to the maturity date.
-
 Effective Federal Funds Rate Weighted average federal funds rate for brokered transactions.
-
 Efficient Market Hypothesis A hypothesis that asset prices reflect relevant information.
-
 Electronic Trading System of trading where a computer is used to match buyers and sellers.
-
 Embedded Option An option that is an inseparable part of another instrument.
-
 Empirical Research Research based on historical market data.
+
 <!-- page 849 -->
 
 Employee Stock Option A stock option issued by company on its own stock and given to its employees as part of their remuneration.
@@ -398,7 +338,7 @@ Equivalent Annual Interest Rate Interest rate with annual compounding.
 
 Euribor Rate in the interbank market between banks in the Eurozone.
 
-Eurocurrency A currency that is outside the formal control of the issuing country’s monetary authorities.
+Eurocurrency A currency that is outside the formal control of the issuing country's monetary authorities.
 
 Eurodollar A dollar held in a bank outside the United States.
 
@@ -432,12 +372,13 @@ Expected Value of a Variable The average value of the variable obtained by weigh
 
 Expiration Date The end of life of a contract.
 
-Explicit Finite Difference Method A method for valuing a derivative by solving the underlying differential equation. The value of the derivative at time t is related to three values at time t þ ∆t. It is essentially the same as the trinomial tree method.
+Explicit Finite Difference Method A method for valuing a derivative by solving the underlying differential equation. The value of the derivative at time $t$ is related to three values at time $t+\Delta t$. It is essentially the same as the trinomial tree method.
 
 Exponentially Weighted Moving Average Model A model where exponential weighting is used to provide forecasts for a variable from historical data. It is sometimes applied to variances and covariances in value at risk calculations.
+
 <!-- page 850 -->
 
-Exponential Weighting A weighting scheme where the weight given to an observation depends on how recent it is. The weight given to an observation i time periods ago is λ times the weight given to an observation i 一 1 time periods ago where λ < 1.
+Exponential Weighting A weighting scheme where the weight given to an observation depends on how recent it is. The weight given to an observation $i$ time periods ago is $\lambda$ times the weight given to an observation $i-1$ time periods ago where $\lambda<1$.
 
 Exposure The maximum loss from default by a counterparty.
 
@@ -471,7 +412,7 @@ Flexi Cap Interest rate cap where there is a limit on the total number of caplet
 
 Floor See Interest Rate Floor.
 
-Floor–Ceiling Agreement See Collar.
+Floor-Ceiling Agreement See Collar.
 
 Floorlet One component of a floor.
 
@@ -487,7 +428,8 @@ Forward Interest Rate The interest rate for a future period of time implied by t
 
 Forward Price The delivery price in a forward contract that causes the contract to be worth zero.
 
-Forward Rate Rate of interest for a period of time in the future implied by today’s zero rates.
+Forward Rate Rate of interest for a period of time in the future implied by today's zero rates.
+
 <!-- page 851 -->
 
 Forward Rate Agreement (FRA) Agreement that a certain interest rate will apply to a certain principal amount for a certain time period in the future.
@@ -524,9 +466,9 @@ Gaussian Copula Model A model for defining a correlation structure between two o
 
 Gaussian Quadrature Procedure for integrating over a normal distribution.
 
-Generalized Wiener Process A stochastic process where the change in a variable in time t has a normal distribution with mean and variance both proportional to t.
+Generalized Wiener Process A stochastic process where the change in a variable in time $t$ has a normal distribution with mean and variance both proportional to $t$.
 
-Geometric Average The nth root of the product of n numbers.
+Geometric Average The $n$th root of the product of $n$ numbers.
 
 Geometric Brownian Motion A stochastic process often assumed for asset prices where the logarithm of the underlying variable follows a generalized Wiener process.
 
@@ -539,9 +481,10 @@ Guaranty Fund Fund to which members of an exchange or CCP contribute. It may be 
 Haircut Discount applied to the value of an asset for collateral purposes.
 
 Hazard Rate Measures probability of default in a short period of time conditional on no earlier default.
+
 <!-- page 852 -->
 
-HDD Heating degree days. The maximum of zero and the amount by which the daily average temperature is less than $6 5 ^ { \circ }$ Fahrenheit. The average temperature is the average of the highest and lowest temperatures (midnight to midnight).
+HDD Heating degree days. The maximum of zero and the amount by which the daily average temperature is less than $65^{\circ}$ Fahrenheit. The average temperature is the average of the highest and lowest temperatures (midnight to midnight).
 
 Hedge A trade designed to reduce risk.
 
@@ -559,7 +502,7 @@ Holiday Calendar Calendar defining which days are holidays for the purposes of d
 
 IMM Dates Third Wednesday in March, June, September, and December.
 
-Implicit Finite Difference Method A method for valuing a derivative by solving the underlying differential equation. The value of the derivative at time t þ ∆t is related to three values at time t.
+Implicit Finite Difference Method A method for valuing a derivative by solving the underlying differential equation. The value of the derivative at time $t+\Delta t$ is related to three values at time $t$.
 
 Implied Correlation Correlation number implied from the price of a credit derivative using the Gaussian copula or similar model.
 
@@ -588,58 +531,38 @@ Indexed Principal Swap A swap where the principal declines over time. The reduct
 Initial Margin The cash required from a futures trader at the time of the trade.
 
 Instantaneous Forward Rate Forward rate for a very short period of time in the future.
+
 <!-- page 853 -->
 
 Interest Rate Cap An option that provides a payoff when a specified interest rate is above a certain level. The interest rate is a floating rate that is reset periodically.
-
 Interest Rate Collar A combination of an interest-rate cap and an interest rate floor.
-
 Interest Rate Derivative A derivative whose payoffs are dependent on future interest rates.
-
 Interest Rate Floor An option that provides a payoff when an interest rate is below a certain level. The interest rate is a floating rate that is reset periodically.
-
 Interest Rate Option An option where the payoff is dependent on the level of interest rates.
-
 Interest Rate Swap An exchange of a fixed rate of interest on a certain notional principal for a floating rate of interest on the same notional principal.
-
 International Swaps and Derivatives Association Trade Association for over-the-counter derivatives and developer of master agreements used in over-the-counter contracts.
-
 In-the-Money Option Either (a) a call option where the asset price is greater than the strike price or (b) a put option where the asset price is less than the strike price.
-
 Intrinsic Value For a call option, this is the greater of the excess of the asset price over the strike price and zero. For a put option, it is the greater of the excess of the strike price over the asset price and zero.
-
 Inverted Market A market where futures prices decrease with maturity.
-
 Investment Asset An asset held by at least some individuals for investment purposes.
-
 IO Interest Only. A mortgage-backed security where the holder receives only interest cash flows on the underlying mortgage pool.
-
 ISDA See International Swaps and Derivatives Association.
-
-Itoˆ Process A stochastic process where the change in a variable during each short period of time of length ∆t has a normal distribution. The mean and variance of the distribution are proportional to ∆t and are not necessarily constant.
-
-Itoˆ’s Lemma A result that enables the stochastic process for a function of a variable to be calculated from the stochastic process for the variable itself.
-
+Itô Process A stochastic process where the change in a variable during each short period of time of length $\Delta t$ has a normal distribution. The mean and variance of the distribution are proportional to $\Delta t$ and are not necessarily constant.
+Itô's Lemma A result that enables the stochastic process for a function of a variable to be calculated from the stochastic process for the variable itself.
 ITraxx Europe Portfolio of 125 investment-grade European companies.
-
-Jump–Diffusion Model Model where asset price has jumps superimposed on to a diffusion process such as geometric Brownian motion.
-
+Jump-Diffusion Model Model where asset price has jumps superimposed on to a diffusion process such as geometric Brownian motion.
 Jump Process Stochastic process for a variable involving jumps in the value of the variable.
-
 Kurtosis A measure of the fatness of the tails of a distribution.
-
 LEAPS Long-term equity anticipation securities. These are relatively long-term options on individual stocks or stock indices.
-
 LIBID London interbank bid rate. The rate bid by banks on Eurocurrency deposits (i.e., the rate at which a bank is willing to borrow from other banks).
-
 LIBOR London interbank offered rate. The rate offered by banks on Eurocurrency deposits (i.e., the rate at which a bank is willing to lend to other banks).
-
 LIBOR Curve LIBOR zero-coupon interest rates as a function of maturity.
+
 <!-- page 854 -->
 
 LIBOR-in-Arrears Swap Swap where the interest paid on a date is determined by the interest rate observed on that date (not by the interest rate observed on the previous payment date).
 
-LIBOR–OIS Spread Difference between LIBOR rate and OIS rate for a certain maturity.
+LIBOR-OIS Spread Difference between LIBOR rate and OIS rate for a certain maturity.
 
 Limit Move The maximum price move permitted by the exchange in a single trading session.
 
@@ -663,7 +586,7 @@ Lookback Option An option whose payoff is dependent on the maximum or minimum of
 
 Low Discrepancy Sequence See Quasi-random Sequence.
 
-Maintenance Margin When the balance in a trader’s margin account falls below the maintenance margin level, the trader receives a margin call requiring the account to be topped up to the initial margin level.
+Maintenance Margin When the balance in a trader's margin account falls below the maintenance margin level, the trader receives a margin call requiring the account to be topped up to the initial margin level.
 
 Margin The cash balance (or security deposit) required from a futures or options trader.
 
@@ -680,6 +603,7 @@ Market Price of Risk A measure of the trade-offs investors make between risk and
 Market Segmentation Theory A theory that short interest rates are determined independently of long interest rates by the market.
 
 Marking to Market The practice of revaluing an instrument to reflect the current values of the relevant market variables.
+
 <!-- page 855 -->
 
 Markov Process A stochastic process where the behavior of the variable over a short period of time depends solely on the value of the variable at the beginning of the period, not on its past history.
@@ -698,7 +622,7 @@ Mezzanine Tranche Tranche which experiences losses after equity tranche but befo
 
 Modified Duration A modification to the standard duration measure so that it more accurately describes the relationship between proportional changes in a bond price and actual changes in its yield. The modification takes account of the compounding frequency with which the yield is quoted.
 
-Money Market Account An investment that is initially equal to $1 and, at time t, increases at the very short-term risk-free interest rate prevailing at that time.
+Money Market Account An investment that is initially equal to $1 and, at time $t$, increases at the very short-term risk-free interest rate prevailing at that time.
 
 Monte Carlo Simulation A procedure for randomly sampling changes in market variables in order to value a derivative.
 
@@ -726,7 +650,8 @@ Normal Distribution The standard bell-shaped distribution of statistics.
 
 Normal Market A market where futures prices increase with maturity.
 
-Notional Principal The principal used to calculate payments in an interest rate swap. The principal is ‘‘notional’’ because it is neither paid nor received.
+Notional Principal The principal used to calculate payments in an interest rate swap. The principal is “notional” because it is neither paid nor received.
+
 <!-- page 856 -->
 
 Numeraire Defines the units in which security prices are measured. For example, if the price of IBM is the numeraire, all security prices are measured relative to IBM. If IBM is $80 and a particular security price is $50, the security price is 0.625 when IBM is the numeraire.
@@ -741,7 +666,9 @@ OIS See Overnight Indexed Swap.
 
 Open Interest The total number of long positions outstanding in a futures contract (equals the total number of short positions).
 
-Open Outcry System of trading where traders meet on the floor of the exchange Option The right to buy or sell an asset.
+Open Outcry System of trading where traders meet on the floor of the exchange
+
+Option The right to buy or sell an asset.
 
 Option-Adjusted Spread The spread over the Treasury curve that makes the theoretical price of an interest rate derivative equal to the market price.
 
@@ -776,11 +703,12 @@ Perpetual Derivative A derivative that lasts forever.
 Plain Vanilla A term used to describe a standard deal.
 
 P-Measure Real-world measure.
+
 <!-- page 857 -->
 
 PO Principal Only. A mortgage-backed security where the holder receives only principal cash flows on the underlying mortgage pool.
 
-Poisson Process A process describing a situation where events happen at random. The probability of an event in time ∆t is λ ∆t, where λ is the intensity of the process.
+Poisson Process A process describing a situation where events happen at random. The probability of an event in time $\Delta t$ is $\lambda\Delta t$, where $\lambda$ is the intensity of the process.
 
 Portfolio Immunization Making a portfolio relatively insensitive to interest rates.
 
@@ -796,15 +724,15 @@ Principal The par or face value of a debt instrument.
 
 Principal Components Analysis An analysis aimed at finding a small number of factors that describe most of the variation in a large number of correlated variables (similar to a factor analysis).
 
-Principal Protected Note A product where the return earned depends on the performance of a risky asset but is guaranteed to be nonnegative, so that the investor’s principal is preserved.
+Principal Protected Note A product where the return earned depends on the performance of a risky asset but is guaranteed to be nonnegative, so that the investor's principal is preserved.
 
 Program Trading A procedure where trades are automatically generated by a computer and transmitted to the trading floor of an exchange.
 
 Protective Put A put option combined with a long position in the underlying asset.
 
-Pull-to-Par The reversion of a bond’s price to its par value at maturity.
+Pull-to-Par The reversion of a bond's price to its par value at maturity.
 
-Put–Call Parity The relationship between the price of a European call option and the price of a European put option when they have the same strike price and maturity date.
+Put-Call Parity The relationship between the price of a European call option and the price of a European put option when they have the same strike price and maturity date.
 
 Put Option An option to sell an asset for a certain price by a certain date.
 
@@ -823,57 +751,35 @@ Rainbow Option An option whose payoff is dependent on two or more underlying var
 Range Forward Contract The combination of a long call and short put or the combination of a short call and long put.
 
 Ratchet Cap Interest rate cap where the cap rate applicable to an accrual period equals the rate for the previous accrual period plus a spread.
+
 <!-- page 858 -->
 
 Real Option Option involving real (as opposed to financial) assets. Real assets include land, plant, and machinery.
-
 Rebalancing The process of adjusting a trading position periodically. Usually the purpose is to maintain delta neutrality.
-
 Recovery Rate Amount recovered in the event of a default as a percent of the face value.
-
 Reference Entity Company for which default protection is bought in a credit default swap.
-
 Repo Repurchase agreement. A procedure for borrowing money by selling securities to a counterparty and agreeing to buy them back later at a slightly higher price.
-
 Repo Rate The rate of interest in a repo transaction.
-
 Reset Date The date in a swap or cap or floor when the floating rate for the next period is set.
-
 Restricted Stock Unit (RSU) A unit entitling the holder to receive one share of a stock at a future time.
-
 Reversion Level The level to which the value of a market variable (e.g., an interest rate) tends to revert.
-
 Rho Rate of change of the price of a derivative with the interest rate.
-
 Rights Issue An issue to existing shareholders of a security giving them the right to buy new shares at a certain price.
-
 Risk-Free Rate The rate of interest that can be earned without assuming any risks.
-
 Risk-Neutral Valuation The valuation of an option or other derivative assuming the world is risk neutral. Risk-neutral valuation gives the correct price for a derivative in all worlds, not just in a risk-neutral world.
-
 Risk-Neutral World A world where investors are assumed to require no extra return on average for bearing risks.
-
 Roll Back See Backwards Induction.
-
 Scalper A trader who holds positions for a very short period of time.
-
 Scenario Analysis An analysis of the effects of possible alternative future movements in market variables on the value of a portfolio.
-
 SEC Securities and Exchange Commission.
-
 Securitization Procedure for distributing the risks in a portfolio of assets.
-
 SEF See Swap Execution Facility.
-
 Settlement Price The average of the prices that a contract trades for immediately before the bell signaling the close of trading for a day. It is used in mark-to-market calculations.
-
 Sharpe Ratio Ratio of excess return over risk-free rate to standard deviation of the excess return.
-
 Short Hedge A hedge where a short futures position is taken.
-
 Short Position A position assumed when traders sell shares they do not own.
-
 Short Rate The interest rate applying for a very short period of time.
+
 <!-- page 859 -->
 
 Short Selling Selling in the market shares that have been borrowed from another investor.
@@ -931,57 +837,35 @@ Straddle A long position in a call and a put with the same strike price.
 Strangle A long position in a call and a put with different strike prices.
 
 Strap A long position in two call options and one put option with the same strike price.
+
 <!-- page 860 -->
 
 Stressed VaR Value at risk calculated using historical simulation from a period of stressed market conditions.
-
 Stress Testing Testing of the impact of extreme market moves on the value of a portfolio.
-
 Strike Price The price at which the asset may be bought or sold in an option contract (also called the exercise price).
-
 Strip A long position in one call option and two put options with the same strike price.
-
 Strip Bonds Zero-coupon bonds created by selling the coupons on Treasury bonds separately from the principal.
-
 Subprime Mortgage Mortgage granted to borrower with a poor credit history or no credit history.
-
 Swap An agreement to exchange cash flows in the future according to a prearranged formula.
-
 Swap Execution Facility Electronic platform for trading over-the-counter derivatives.
-
 Swap Rate The fixed rate in an interest rate swap that causes the swap to have a value of zero.
-
 Swaption An option to enter into an interest rate swap where a specified fixed rate is exchanged for floating.
-
 Swing Option Energy option in which the rate of consumption must be between a minimum and maximum level. There is usually a limit on the number of times the option holder can change the rate at which the energy is consumed.
-
 Synthetic CDO A CDO created by selling credit default swaps.
-
 Synthetic Option An option created by trading the underlying asset.
-
 Systematic Risk Risk that cannot be diversified away.
-
-Systemic Risk Risk that a default by one financial institution will lead to defaults by other financial instutions.
-
+Systemic Risk Risk that a default by one financial institution will lead to defaults by other financial institutions.
 Tailing the Hedge A procedure for adjusting the number of futures contracts used for hedging to reflect daily settlement.
-
 Tail Loss See Conditional Value at Risk.
-
 Take-and-Pay Option See Swing Option.
-
 TED Spread The difference between 3-month LIBOR and the 3-month T-Bill rate.
-
 Tenor Frequency of payments.
-
 Term Structure of Interest Rates The relationship between interest rates and their maturities.
-
 Terminal Value The value at maturity.
-
 Theta The rate of change of the price of an option or other derivative with the passage of time.
-
 Time Decay See Theta.
-
 Time Value The value of an option arising from the time left to maturity (equals an option’s price minus its intrinsic value).
+
 <!-- page 861 -->
 
 Timing Adjustment Adjustment made to the forward value of a variable to allow for the timing of a payoff from a derivative.
@@ -990,7 +874,7 @@ Total Return Swap A swap where the return on an asset such as a bond is exchange
 
 Tranche One of several securities that have different risk attributes. Examples are the tranches of a CDO or CMO.
 
-Transaction Costs The cost of carrying out a trade (commissions plus the difference between the price obtained and the midpoint of the bid–offer spread).
+Transaction Costs The cost of carrying out a trade (commissions plus the difference between the price obtained and the midpoint of the bid—offer spread).
 
 Treasury Bill A short-term non-coupon-bearing instrument issued by the government to finance its debt.
 
@@ -1029,6 +913,7 @@ Variance Rate The square of volatility.
 Variance Reduction Procedures Procedures for reducing the error in a Monte Carlo simulation.
 
 Variance Swap Swap where the realized variance rate during a period is exchanged for a fixed variance rate. Both are applied to a notional principal.
+
 <!-- page 862 -->
 
 Variation Margin An extra margin required to bring the balance in a margin account up to the initial margin when there is a margin call.
@@ -1063,7 +948,7 @@ Weather Derivative Derivative where the payoff depends on the weather.
 
 Weeklys Option created on a Thursday that expires on Friday of the following week.
 
-Wiener Process A stochastic process where the change in a variable during each short period of time of length ∆t has a normal distribution with a mean equal to zero and a variance equal to ∆t.
+Wiener Process A stochastic process where the change in a variable during each short period of time of length $\Delta t$ has a normal distribution with a mean equal to zero and a variance equal to $\Delta t$.
 
 Wild Card Play The right to deliver on a futures contract at the closing price for a period of time after the close of trading.
 
