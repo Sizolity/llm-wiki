@@ -65,6 +65,7 @@ class PipelineConfig(BaseModel):
     full_overlap_dedupe: bool = False
     table_image_placeholders: bool = False
     table_image_min_score: float = Field(default=0.5, ge=0.0, le=1.0)
+    picture_crop_padding: int = Field(default=8, ge=0)
 
 
 class Settings(BaseSettings):

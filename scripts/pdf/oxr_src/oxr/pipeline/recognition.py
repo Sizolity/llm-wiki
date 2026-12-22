@@ -88,6 +88,20 @@ async def _request_block(
         return await model_client.recognize_text(crop_img, model_options)
 
 
+def _pad_picture_bbox(bbox: List[float], image: np.ndarray, padding: int) -> List[float]:
+    """Expand a Picture block bbox slightly so tight layout boxes do not clip captions or edges."""
+    if padding <= 0:
+        return bbox
+    height, width = image.shape[:2]
+    x1, y1, x2, y2 = bbox
+    return [
+        max(0.0, x1 - padding),
+        max(0.0, y1 - padding),
+        min(float(width), x2 + padding),
+        min(float(height), y2 + padding),
+    ]
+
+
 async def recognize_block(
     block: Block,
     page_image: np.ndarray,
@@ -98,7 +112,10 @@ async def recognize_block(
     element_formats: Optional[Dict[str, str]] = None,
     table_images: Optional[List[Block]] = None,
 ) -> Block:
-    crop_img = crop_image(page_image, block.bbox)
+    crop_bbox = block.bbox
+    if block.type == BlockType.PICTURE:
+        crop_bbox = _pad_picture_bbox(block.bbox, page_image, settings.pipeline.picture_crop_padding)
+    crop_img = crop_image(page_image, crop_bbox)
     element_formats = element_formats or {}
 
     if block.type == BlockType.PICTURE:
