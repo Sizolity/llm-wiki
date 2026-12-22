@@ -139,7 +139,7 @@ Dividing by the face value gives a conversion factor of 1.4623.
 As a second example of the rules, consider an 8% coupon bond with 18 years and 4 months to maturity. For the purposes of calculating the conversion factor, the bond is assumed to have exactly 18 years and 3 months to maturity. Discounting all the payments back to a point in time 3 months from today at 6% per annum (compounded semi-annually) gives a value of
 
 $$
-$4+\sum_{i=1}^{36}\frac{4}{1.03^{i}}+\frac{100}{1.03^{36}}=$125.83
+\$4+\sum_{i=1}^{36}\frac{4}{1.03^{i}}+\frac{100}{1.03^{36}}=\$125.83
 $$
 
 The interest rate for a 3-month period is $\sqrt{1.03}-1$, or 1.4889%. Hence, discounting back to the present gives the bond's value as 125.83/1.014889 = $123.99. Subtracting the accrued interest of 2.0, this becomes $121.99. The conversion factor is therefore 1.2199.
@@ -171,7 +171,7 @@ The party with the short position has decided to deliver and is trying to choose
 The cost of delivering each of the bonds is as follows:
 
 $$
-$Bond1:99.50-(93.25\times1.0382)=$2.69
+\$Bond1:99.50-(93.25\times1.0382)=\$2.69
 $$
 
 Bond 2: $143.50-(93.25\times1.5188)= $1.87

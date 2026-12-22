@@ -195,25 +195,25 @@ The variance-gamma model has three parameters: $v$, $\sigma$, and $\theta$. [^6]
 
 Suppose that we are interested in using Excel to obtain 10,000 random samples of the change in an asset price between time $0$ and time $T$ using the variance-gamma model. As a preliminary, we could set cells E1, E2, E3, E4, E5, E6, and E7 equal to $T$, $v$, $\theta$, $\sigma$, $r$, $q$, and $S_{0}$, respectively. We could also set E8 equal to $\omega$ by defining it as
 
-$$
-$= $E$1 * LN(1 - $E$3 * $E$2 - $E$4 * $E$4 * $E$2/2)/$E$2
-$$
+```text
+=$E$1*LN(1-$E$3*$E$2-$E$4*$E$4*$E$2/2)/$E$2
+```
 
 We could then proceed as follows:
 
 1. Sample values for $g$ using the GAMMAINV function. Set the contents of cells A1, A2, . . . , A10000 as
-$= GAMMAINV(RAND(), $E1/$E2, $E2)
+`= GAMMAINV(RAND(), $E$1/$E$2, $E$2)`
 
-$$
-=GAMMAINV(RAND(), \$E$1/\$E$2, \$E$2)
-$$
+```text
+=GAMMAINV(RAND(),$E$1/$E$2,$E$2)
+```
 
 2. For each value of $g$ we sample a value $z$ for a variable that is normally distributed with mean $\theta g$ and standard deviation $\sigma\sqrt{g}$. This can be done by defining cell B1 as
-$= A1 * E$3 + SQRT(A1) * E$4 * NORMSINV(RAND())
+`=A1*$E$3+SQRT(A1)*$E$4*NORMSINV(RAND())`
 
-$$
-$=A1*$E$3+SQRT(A1)*$E$4*NORMSINV(RAND())
-$$
+```text
+=A1*$E$3+SQRT(A1)*$E$4*NORMSINV(RAND())
+```
 
 and cells B2, B3, . . ., B10000 similarly.
 

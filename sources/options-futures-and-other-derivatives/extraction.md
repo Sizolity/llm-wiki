@@ -39,3 +39,4 @@ sources/options-futures-and-other-derivatives/
 - OXR 的表格/图片块不还原原书字体、框线与排版样式；第 699 页图下方的分式被输出为普通文字行而非 LaTeX。
 - 公式密集页与长词仍可能有个别符号或空格误差，引用原文时宜按页标记对照原 PDF 或原书页码。
 - `reference/subject-index.md` 采用 v2 输出，子条目与主条目排在同一行；`reference/major-exchanges.md` 保留两列 HTML 表格。
+- 公式后处理：按网页渲染校验修正了源稿中 51 处公式内未转义的货币 `$` 与 HTML 实体；Excel 单元格指令（第 21、27 章）改为代码块并按原 PDF 规范写法（如 `=$C$2*EXP(...)`），另修正第 32 章式 (32.3) 缺失的括号与第 33 章 `\text{5-year CMT\%}` 的转义。全书 10489 个公式片段经 KaTeX 渲染复核，错误数为 0。

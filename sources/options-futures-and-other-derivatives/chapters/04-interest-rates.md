@@ -387,8 +387,8 @@ $$
 R_{F}=-\frac{\partial}{\partial T}\ln P(0,T)
 $$
 
-If a large financial institution can borrow or lend at the rates in Table 4.5, it can lock in the forward rates. For example, it can borrow $100 at 3% for 1 year and invest the money at 4% for 2 years, the result is a cash outflow of $100e^{0.03\times1}= $103.05 at the end of year 1 and an inflow of $100e^{0.04\times2}= $108.33 at the end of year 2. Since $108.33=103.05e^{0.05}$, a return equal to the forward rate (5%) is earned on $103.05 during the second year. Alternatively, it can borrow $100 for four years at 5% and invest it for three years at 4.6%. The result is a cash inflow of $100e^{0.046\times3}= $114.80 at the end of the third year and a cash outflow of $100e^{0.05\times4}= $122.14 at the end of the fourth year. Since $122.14=114.80e^{0.062}$, money is being borrowed for the fourth year at the forward rate of 6.2%.
-我们 know所以把$e^{0.046\times2}= $114.80$
+If a large financial institution can borrow or lend at the rates in Table 4.5, it can lock in the forward rates. For example, it can borrow $100 at 3% for 1 year and invest the money at 4% for 2 years, the result is a cash outflow of $100e^{0.03\times1}= \$103.05 at the end of year 1 and an inflow of \$100e^{0.04\times2}= \$108.33 at the end of year 2. Since \$108.33=103.05e^{0.05}$, a return equal to the forward rate (5%) is earned on $103.05 during the second year. Alternatively, it can borrow $100 for four years at 5% and invest it for three years at 4.6%. The result is a cash inflow of $100e^{0.046\times3}= \$114.80 at the end of the third year and a cash outflow of \$100e^{0.05\times4}= \$122.14 at the end of the fourth year. Since \$122.14=114.80e^{0.062}$, money is being borrowed for the fourth year at the forward rate of 6.2%.
+我们 know所以把$e^{0.046\times2}= \$114.80$
 
 If a large investor thinks that rates in the future will be different from today’s forward rates, there are many trading strategies that the investor will find attractive (see Business Snapshot 4.1). One of these involves entering into a contract known as a forward rate agreement. We will now discuss how this contract works and how it is valued.
 
@@ -409,7 +409,7 @@ $$
 at the 3.25-year point. This is equivalent to a cash flow of
 
 $$
-$-\frac{125,000}{1+0.045\times0.25}=-\$123,609
+\$-\frac{125,000}{1+0.045\times0.25}=-\$123,609
 $$
 
 at the 3-year point. The cash flow to the party on the opposite side of the trans-

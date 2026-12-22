@@ -29,13 +29,13 @@ Suppose it is August 15 and an investor has one September futures call option co
 contract is on 25,000 pounds of copper. Suppose that the futures price of copper for delivery in September is currently 331 cents, and at the close of trading on August 14 (the last settlement) it was 330 cents. If the option is exercised, the investor receives a cash amount of
 
 $$
-25,000\times(330-320)cents=$2,500
+25,000\times(330-320)cents=\$2,500
 $$
 
 plus a long position in a futures contract to buy 25,000 pounds of copper in September. If desired, the position in the futures contract can be closed out immediately. This would leave the investor with the $2,500 cash payoff plus an amount
 
 $$
-$25,000\times(331-330)cents=$250
+\$25,000\times(331-330)cents=\$250
 $$
 
 reflecting the change in the futures price since the last settlement. The total payoff from exercising the option on August 15 is $2,750, which equals $25,000(F-K)$, where $F$ is the futures price at the time of exercise and $K$ is the strike price.
@@ -45,7 +45,7 @@ reflecting the change in the futures price since the last settlement. The total 
 An investor has one December futures put option on corn with a strike price of 600 cents per bushel. One futures contract is on 5,000 bushels of corn. Suppose that the current futures price of corn for delivery in December is 580, and the most recent settlement price is 579 cents. If the option is exercised, the investor receives a cash amount of
 
 $$
-5,000\times(600-579)cents=$1,050
+5,000\times(600-579)cents=\$1,050
 $$
 
 plus a short position in a futures contract to sell 5,000 bushels of corn in December. If desired, the position in the futures contract can be closed out. This would leave the investor with the $1,050 cash payoff minus an amount

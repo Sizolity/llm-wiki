@@ -25,7 +25,7 @@ The risk-free short rate, $r$, at time $t$ is the rate that applies to an infini
 From equation (28.19), the value at time $t$ of an interest rate derivative that provides a payoff of $f_{T}$ at time $T$ is
 
 $$
-\hat{E}[e^{-\bar{r}(T-t)}f_{T}]$(31.1)
+\hat{E}[e^{-\bar{r}(T-t)}f_{T}]\$(31.1)
 $$
 
 where $\bar{r}$ is the average value of $r$ in the time interval between $t$ and $T$, and $\hat{E}$ denotes expected value in the traditional risk-neutral world.

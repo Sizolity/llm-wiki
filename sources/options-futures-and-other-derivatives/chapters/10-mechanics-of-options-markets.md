@@ -152,7 +152,7 @@ Stock options in the United States are on a January, February, or March cycle. T
 
 # Strike Prices
 
-The exchange normally chooses the strike prices at which options can be written so that they are spaced $2.50, $5, or $10 apart. Typically the spacing is $2.50 when the stock price is between $5 and $25, $5 when the stock price is between $25 and $200, and $10 for stock prices above $200. As will be explained shortly, stock splits and stock dividends can lead to nonstandard strike prices.
+The exchange normally chooses the strike prices at which options can be written so that they are spaced $2.50, \$5, or $10 apart. Typically the spacing is $2.50 when the stock price is between $5 and $25, \$5 when the stock price is between $25 and $200, and $10 for stock prices above $200. As will be explained shortly, stock splits and stock dividends can lead to nonstandard strike prices.
 
 When a new expiration date is introduced, the two or three strike prices closest to the current stock price are usually selected by the exchange. If the stock price moves outside the range defined by the highest and lowest strike price, trading is usually introduced in an option with a new strike price. To illustrate these rules, suppose that the stock price is $84 when trading begins in the October options. Call and put options would probably first be offered with strike prices of $80, $85, and $90. If the stock price rose above $90, it is likely that a strike price of $95 would be offered; if it fell below $80, it is likely that a strike price of $75 would be offered; and so on.
 
@@ -262,13 +262,13 @@ If an option position is closed out by entering into an offsetting trade, the co
 Consider an investor who buys one call contract with a strike price of $50 when the stock price is $49. We suppose the option price is $4.50, so that the cost of the contract is $450. Under the schedule in Table 10.1, the purchase or sale of one contract always costs $30 (both the maximum and minimum commission is $30 for the first contract). Suppose that the stock price rises and the option is exercised when the stock reaches $60. Assuming that the investor pays 0.75% commission to exercise the option and a further 0.75% commission to sell the stock, there is an additional cost of
 
 $$
-$2\times0.0075\times$60$\times100=$90
+\$2\times0.0075\times\$60\$\times100=\$90
 $$
 
 The total commission paid is therefore $120, and the net profit to the investor is
 
 $$
-$1,000-$450-$120=$430
+\$1,000-\$450-\$120=\$430
 $$
 
 Note that selling the option for $10 instead of exercising it would save the investor $60 in commissions. (The commission payable when an option is sold is only $30 in our example.) As this example indicates, the commission system can push retail investors in the direction of selling options rather than exercising them.
@@ -306,7 +306,7 @@ The 20% in the preceding calculations is replaced by 15% for options on a broadl
 An investor writes four naked call option contracts on a stock. The option price is $5, the strike price is $40, and the stock price is $38. Because the option is $2 out of the money, the first calculation gives
 
 $$
-400\times(5+0.2\times38-2)= $4,240
+400\times(5+0.2\times38-2)= \$4,240
 $$
 
 The second calculation gives
@@ -318,7 +318,7 @@ $$
 The initial margin requirement is therefore $4,240. Note that, if the option had been a put, it would be $2 in the money and the margin requirement would be
 
 $$
-400\times(5+0.2\times38)= $5,040
+400\times(5+0.2\times38)= \$5,040
 $$
 
 In both cases, the proceeds of the sale can be used to form part of the margin account.
@@ -413,7 +413,7 @@ The instruments traded in the over-the-counter market are often structured by fi
 
 There are two types of options: calls and puts. A call option gives the holder the right to buy the underlying asset for a certain price by a certain date. A put option gives the holder the right to sell the underlying asset by a certain date for a certain price. There are four possible positions in options markets: a long position in a call, a short position in a call, a long position in a put, and a short position in a put. Taking a short position in an option is known as writing it. Options are currently traded on stocks, stock indices, foreign currencies, futures contracts, and other assets.
 
-An exchange must specify the terms of the option contracts it trades. In particular, it must specify the size of the contract, the precise expiration time, and the strike price. In the United States one stock option contract gives the holder the right to buy or sell 100 shares. The expiration of a stock option contract is 10:59 p.m. Central Time on the Saturday immediately following the third Friday of the expiration month. Options with several different expiration months trade at any given time. Strike prices are at $2 1/2$, $5$, or $10 intervals, depending on the stock price. The strike price is generally fairly close to the stock price when trading in an option begins.
+An exchange must specify the terms of the option contracts it trades. In particular, it must specify the size of the contract, the precise expiration time, and the strike price. In the United States one stock option contract gives the holder the right to buy or sell 100 shares. The expiration of a stock option contract is 10:59 p.m. Central Time on the Saturday immediately following the third Friday of the expiration month. Options with several different expiration months trade at any given time. Strike prices are at $2 1/2$, \$5$, or $10 intervals, depending on the stock price. The strike price is generally fairly close to the stock price when trading in an option begins.
 
 The terms of a stock option are not normally adjusted for cash dividends. However, they are adjusted for stock dividends, stock splits, and rights issues. The aim of the adjustment is to keep the positions of both the writer and the buyer of a contract unchanged.
 

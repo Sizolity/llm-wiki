@@ -358,13 +358,13 @@ Accounting standards require changes in the market value of a futures contract t
 Consider a company with a December year end. In September 2014 it buys a March 2015 corn futures contract and closes out the position at the end of February 2015. Suppose that the futures prices are 650 cents per bushel when the contract is entered into, 670 cents per bushel at the end of 2014, and 680 cents per bushel when the contract is closed out. The contract is for the delivery of 5,000 bushels. If the contract does not qualify as a hedge, the gains for accounting purposes are
 
 $$
-5,000\times(6.70-6.50)= $1,000
+5,000\times(6.70-6.50)= \$1,000
 $$
 
 in 2014 and
 
 $$
-5,000\times(6.80-6.70)=$500
+5,000\times(6.80-6.70)=\$500
 $$
 
 in 2015. If the company is hedging the purchase of 5,000 bushels of corn in February 2015 so that the contract qualifies for hedge accounting, the entire gain of $1,500 is realized in 2015 for accounting purposes.

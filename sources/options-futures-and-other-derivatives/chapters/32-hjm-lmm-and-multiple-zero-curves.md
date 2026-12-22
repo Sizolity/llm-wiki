@@ -77,7 +77,7 @@ $$
 so that from equation (32.2)
 
 $$
-df(t,T_{1},T_{2})=\frac{v(t,T_{2},\Omega_{t})^{2}-v(t,T_{1},\Omega_{t})^{2}}{2(T_{2}-T_{1})dt+\frac{v(t,T_{1},\Omega_{t})-v(t,T_{2},\Omega_{t})}{T_{2}-T_{1}}dz(t)\tag{32.3}
+df(t,T_{1},T_{2})=\frac{v(t,T_{2},\Omega_{t})^{2}-v(t,T_{1},\Omega_{t})^{2}}{2(T_{2}-T_{1})dt+\frac{v(t,T_{1},\Omega_{t})-v(t,T_{2},\Omega_{t})}{T_{2}-T_{1}}dz(t)}\tag{32.3}
 $$
 
 Equation (32.3) shows that the risk-neutral process for $f$ depends solely on the $v$'s. It depends on $r$ and the $P$'s only to the extent that the $v$'s themselves depend on these variables.

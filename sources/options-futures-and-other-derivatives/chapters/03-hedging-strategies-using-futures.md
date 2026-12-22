@@ -37,7 +37,7 @@ per barrel, or $4 million in total from the short futures position. The total am
 For an alternative outcome, suppose that the price of oil on August 15 proves to be $85 per barrel. The company realizes $85 per barrel for the oil and loses approximately
 
 $$
-$85-$79=$6
+\$85-\$79=\$6
 $$
 
 per barrel on the short futures position. Again, the total amount realized is approximately $79 million. It is easy to see that in all cases the company ends up with approximately $79 million.
@@ -53,13 +53,13 @@ Suppose that it is now January 15. A copper fabricator knows it will require 100
 Suppose that the spot price of copper on May 15 proves to be 325 cents per pound. Because May is the delivery month for the futures contract, this should be very close to the futures price. The fabricator therefore gains approximately
 
 $$
-100,000\times($3.25-$3.20)=$5,000
+100,000\times(\$3.25-\$3.20)=\$5,000
 $$
 
 on the futures contracts. It pays $100,000\times\$3.25=\$325,000$ for the copper, making the net cost approximately $325,000-\$5,000=\$320,000$. For an alternative outcome, suppose that the spot price is 305 cents per pound on May 15. The fabricator then loses approximately
 
 $$
-$100,000\times($3.20-$3.05)=$15,000
+\$100,000\times(\$3.20-\$3.05)=\$15,000
 $$
 
 on the futures contract and pays $100,000\times\$3.05=\$305,000$ for the copper. Again, the net cost is approximately $320,000, or 320 cents per pound.
@@ -486,7 +486,7 @@ $$
 Suppose the index turns out to be $900$ in $3$ months and the futures price is $902$. The gain from the short futures position is then
 
 $$
-$30\times(1010-902)\times250=$810,000
+\$30\times(1010-902)\times250=\$810,000
 $$
 
 The loss on the index is 10%. The index pays a dividend of 1% per annum, or 0.25% per 3 months. When dividends are taken into account, an investor in the index would therefore earn -9.75% over the 3-month period. Because the portfolio has a $\beta$ of 1.5, the capital asset pricing model gives
@@ -512,7 +512,7 @@ $$
 The expected value of the portfolio (inclusive of dividends) at the end of the 3 months is therefore
 
 $$
-$\$5,050,000\times(1-0.15125)=$4,286,187
+\$\$5,050,000\times(1-0.15125)=\$4,286,187
 $$
 
 It follows that the expected value of the hedger's position, including the gain on the hedge, is

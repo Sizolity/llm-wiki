@@ -383,7 +383,7 @@ This is symmetrical with the process we started with for $S$. The paradox is res
 The variables $g_{X}(t)$ and $g_{Y}(t)$ have a stochastic drift but zero volatility as explained in Section 28.4. From Itô's lemma it follows that the volatility of the numeraire ratio is $\sigma_{S}$. The change of numeraire therefore involves increasing the expected growth rate of $V$ by
 
 $$
-$\rho\sigma_{V}\sigma_{S}$ (30.7)
+\$\rho\sigma_{V}\sigma_{S}\$ (30.7)
 $$
 
 The market price of risk changes from zero to $\rho\sigma_{S}$. This result enables what is known as Siegel's paradox to be understood (see Business Snapshot 30.1).

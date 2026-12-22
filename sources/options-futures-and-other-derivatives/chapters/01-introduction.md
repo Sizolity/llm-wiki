@@ -309,7 +309,7 @@ What then is the difference between the two alternatives? The first alternative 
 Options can also be used for speculation. Suppose that it is October and a speculator considers that a stock is likely to increase in value over the next 2 months. The stock price is currently $20, and a 2-month call option with a $22.50 strike price is currently selling for $1. Table 1.5 illustrates two possible alternatives, assuming that the speculator is willing to invest $2,000. One alternative is to purchase 100 shares; the other involves the purchase of 2,000 call options (i.e., 20 call option contracts). Suppose that the speculator’s hunch is correct and the price of the stock rises to $27 by December. The first alternative of buying the stock yields a profit of
 
 $$
-100\times($27-$20)=$700
+100\times(\$27-\$20)=\$700
 $$
 
 However, the second alternative is far more profitable. A call option on the stock with a strike price of $22.50 gives a payoff of $4.50, because it enables something worth $27 to be bought for $22.50. The total payoff from the 2,000 options that are purchased under the second alternative is
@@ -321,13 +321,13 @@ $$
 Subtracting the original cost of the options yields a net profit of
 
 $$
-$9,000-$2,000=$7,000
+\$9,000-\$2,000=\$7,000
 $$
 
 The options strategy is, therefore, 10 times more profitable than directly buying the stock. Options also give rise to a greater potential loss. Suppose the stock price falls to $15 by December. The first alternative of buying stock yields a loss of
 
 $$
-100\times($20-$15)=$500
+100\times(\$20-\$15)=\$500
 $$
 
 *Table 1.5 Comparison of profits from two alternative strategies for using $2,000 to speculate on a stock worth $20 in October.*

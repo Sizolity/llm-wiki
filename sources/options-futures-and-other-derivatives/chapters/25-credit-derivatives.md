@@ -162,7 +162,7 @@ Suppose we change the example in Tables 25.2, 25.3, and 25.4 so that we do not k
 
 # Binary Credit Default Swaps
 
-A binary credit default swap is structured similarly to a regular credit default swap except that the payoff is a fixed dollar amount. Suppose that, in the example we considered in Tables 25.1 to 25.4, the payoff is $1 instead of $1-R dollars and the swap spread is $s$. Tables 25.1, 25.2 and 25.4 are the same, but Table 25.3 is replaced by Table 25.5. The CDS spread for a new binary CDS is given by $4.1150s=0.0844$, so that the CDS spread $s$ is 0.0205, or 205 basis points.
+A binary credit default swap is structured similarly to a regular credit default swap except that the payoff is a fixed dollar amount. Suppose that, in the example we considered in Tables 25.1 to 25.4, the payoff is $1 instead of $1-R dollars and the swap spread is \$s$. Tables 25.1, 25.2 and 25.4 are the same, but Table 25.3 is replaced by Table 25.5. The CDS spread for a new binary CDS is given by $4.1150s=0.0844$, so that the CDS spread $s$ is 0.0205, or 205 basis points.
 
 *Table 25.5 Calculation of the present value of expected payoff from a binary credit default swap. Principal = $1.*
 
@@ -215,7 +215,7 @@ $$
 100-100\times4.447\times(0.00345-0.00406)=100.27
 $$
 
-Consider a contract where protection is $1 million per name. Initially, the seller of protection would pay the buyer $1,000,000 \times 125 \times 0.0027. Thereafter, the buyer of protection would make quarterly payments in arrears at an annual rate of $1,000,000 \times 0.00406 \times n$, where $n$ is the number of companies that have not defaulted. When a company defaults, the payoff is calculated in the usual way and there is an accrual payment from the buyer to the seller calculated at the rate of 0.406% per year on $1 million.
+Consider a contract where protection is $1 million per name. Initially, the seller of protection would pay the buyer $1,000,000 \times 125 \times 0.0027. Thereafter, the buyer of protection would make quarterly payments in arrears at an annual rate of $1,000,000 \times 0.00406 \times n$, where \$n$ is the number of companies that have not defaulted. When a company defaults, the payoff is calculated in the usual way and there is an accrual payment from the buyer to the seller calculated at the rate of 0.406% per year on $1 million.
 
 [^7]: This use of the term “duration” is different from that in Chapter 4.
 

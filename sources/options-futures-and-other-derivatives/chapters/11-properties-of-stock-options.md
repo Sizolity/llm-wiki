@@ -205,13 +205,13 @@ $$
 or $3.71. Consider the situation where the European call price is $3.00, which is less than the theoretical minimum of $3.71. An arbitrageur can short the stock and buy the call to provide a cash inflow of $20.00 - $3.00 = $17.00. If invested for 1 year at 10% per annum, the $17.00 grows to $17e^{0.1} = $18.79. At the end of the year, the option expires. If the stock price is greater than $18.00, the arbitrageur exercises the option for $18.00, closes out the short position, and makes a profit of
 
 $$
-$18.79-$18.00=$0.79
+\$18.79-\$18.00=\$0.79
 $$
 
 If the stock price is less than $18.00, the stock is bought in the market and the short position is closed out. The arbitrageur then makes an even greater profit. For example, if the stock price is $17.00, the arbitrageur's profit is
 
 $$
-$18.79-$17.00=$1.79
+\$18.79-\$17.00=\$1.79
 $$
 
 For a more formal argument, we consider the following two portfolios:
@@ -272,13 +272,13 @@ $$
 Consider the situation where the European put price is $1.00, which is less than the theoretical minimum of $2.01. An arbitrageur can borrow $38.00 for 6 months to buy both the put and the stock. At the end of the 6 months, the arbitrageur will be required to repay $38e^{0.05\times0.5}=\$38.96$. If the stock price is below $40.00, the arbitrageur exercises the option to sell the stock for $40.00, repays the loan, and makes a profit of
 
 $$
-$40.00-$38.96=$1.04
+\$40.00-\$38.96=\$1.04
 $$
 
 If the stock price is greater than $40.00, the arbitrageur discards the option, sells the stock, and repays the loan for an even greater profit. For example, if the stock price is $42.00, the arbitrageur's profit is
 
 $$
-$42.00-$38.96=$3.04
+\$42.00-\$38.96=\$3.04
 $$
 
 <!-- page 264 -->
@@ -406,7 +406,7 @@ $$
 When the investment is financed at the risk-free interest rate, a repayment of $29e^{0.1\times0.25}=\$29.73$ is required at the end of the three months. As in the previous case, either the call or the put will be exercised. The short call and long put option position therefore leads to the stock being sold for \$30.00. The net profit is therefore
 
 $$
-\$$30.00-\$29.73=\$0.27
+\$30.00-\$29.73=\$0.27
 $$
 
 These examples are illustrated in Table 11.3. Business Snapshot 11.1 shows how options

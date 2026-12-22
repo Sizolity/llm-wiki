@@ -222,7 +222,7 @@ $$
 Assuming the change is normally distributed, the 1-day 99% VaR is
 
 $$
-50,000\times2.326=$116,300
+50,000\times2.326=\$116,300
 $$
 
 and the 10-day 99% VaR is
@@ -270,7 +270,7 @@ In the example we have just considered:
 The amount
 
 $$
-$(1,471,300+367,800)-1,620,100=$219,000
+\$(1,471,300+367,800)-1,620,100=\$219,000
 $$
 
 <!-- page 527 -->

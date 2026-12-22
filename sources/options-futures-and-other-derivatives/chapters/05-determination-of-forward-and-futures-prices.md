@@ -29,7 +29,7 @@ Suppose an investor instructs a broker to short 500 shares of company X. The bro
 An investor with a short position must pay to the broker any income, such as dividends or interest, that would normally be received on the securities that have been shorted. The broker will transfer this income to the account of the client from whom the securities have been borrowed. Consider the position of an investor who shorts 500 shares in April when the price per share is $120 and closes out the position by buying them back in July when the price per share is $100. Suppose that a dividend of $1 per share is paid in May. The investor receives $500\times\$120=\$60,000$ in April when the short position is initiated. The dividend leads to a payment by the investor of $500\times\$1=\$500$ in May. The investor also pays $500\times\$100=\$50,000$ for shares when the position is closed out in July. The net gain, therefore, is
 
 $$
-$60,000-$500-$50,000=$9,500
+\$60,000-\$500-\$50,000=\$9,500
 $$
 
 assuming there is no fee for borrowing the shares. Table 5.1 illustrates this example and shows that the cash flows from the short sale are the mirror image of the cash flows from purchasing the shares in April and selling them in July. (Again, this assumes no borrowing fee.)
@@ -183,7 +183,7 @@ Consider a long forward contract to purchase a coupon-bearing bond whose current
 Suppose first that the forward price is relatively high at $910. An arbitrageur can borrow $900 to buy the bond and short a forward contract. The coupon payment has a present value of $40e^{-0.03\times4/12} = $39.60. Of the $900, $39.60 is therefore borrowed at 3% per annum for 4 months so that it can be repaid with the coupon payment. The remaining $860.40 is borrowed at 4% per annum for 9 months. The amount owing at the end of the 9-month period is $860.40e^{0.04\times0.75} = $886.60. A sum of $910 is received for the bond under the terms of the forward contract. The arbitrageur therefore makes a net profit of
 
 $$
-910.00-886.60=$23.40
+910.00-886.60=\$23.40
 $$
 
 Suppose next that the forward price is relatively low at $870. An investor can short the bond and enter into a long forward contract. Of the 900 realized from shorting the bond, 39.60 is invested for 4 months at 3% per annum so that it grows into an amount sufficient to pay the coupon on the bond. The remaining 860.40 is invested for 9 months at 4% per annum and grows to 886.60. Under the terms of the forward contract, 870 is paid to buy the bond and the short position is closed out. The investor therefore gains

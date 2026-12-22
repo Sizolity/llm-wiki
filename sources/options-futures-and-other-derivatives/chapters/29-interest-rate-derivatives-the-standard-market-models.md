@@ -161,13 +161,13 @@ An interest rate cap is designed to provide insurance against the rate of intere
 For the moment we ignore day count issues and assume that there is exactly 0.25 year between each payment date. (We will cover day count issues at the end of this section.) Suppose that on a particular reset date the 3-month LIBOR interest rate is $5\%$. The floating rate note would require
 
 $$
-$0.25\times0.05\times$10,000,000=$125,000
+\$0.25\times0.05\times\$10,000,000=\$125,000
 $$
 
 of interest to be paid 3 months later. With a 3-month LIBOR rate of 4% the interest payment would be
 
 $$
-$0.25\times0.04\times$10,000,000=$100,000
+\$0.25\times0.04\times\$10,000,000=\$100,000
 $$
 
 The cap therefore provides a payoff of \$25,000. The payoff does not occur on the reset date when the 5% is observed: it occurs 3 months later. This reflects the usual time lag between an interest rate being observed and the corresponding payment being required.

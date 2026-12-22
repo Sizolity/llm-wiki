@@ -753,15 +753,15 @@ The Black–Scholes–Merton formula for a European call option can be checked b
 
 NORMSINV is the inverse cumulative function for the standard normal distribution. It follows that NORMSINV(RAND())gives a random sample from a standard normal distribution. We set cell A1 as
 
-$$
-=\$C\2*\EXP((\$E\2-\$F\2*\$F\2/2)*\$G\2+\$F\2*NORMSINV(RAND( ))*SQRT($G\2))
-$$
+```text
+=$C$2*EXP(($E$2-$F$2*$F$2/2)*$G$2+$F$2*NORMSINV(RAND())*SQRT($G$2))
+```
 
 This corresponds to equation (21.17) and is a random sample from the set of all stock prices at time $T$. We set cell B1 as
 
-$$
+```text
 =EXP(-$E$2*$G$2)*MAX(A1-$D$2,0)
-$$
+```
 
 This is the present value of the payoff from a call option. We define the next 999 rows of the spreadsheet similarly to the first one. (This is a “select and drag” operation in Excel.) Define B1002 as AVERAGE(B1:B1000), which is 4.98 in the sample spreadsheet. This is an estimate of the value of the option and should be not too far from the Black–Scholes–Merton price. B1003 is defined as STDEV(B1:B1000). As we shall see in Example 21.8, it can be used to assess the accuracy of the estimate.
 
@@ -1112,7 +1112,7 @@ The control variate technique can be used in conjunction with finite difference 
 Table 21.4 shows the result of using the implicit finite difference method as just described for pricing the American put option in Example 21.1. Values of 20, 10, and 5 were chosen for $M$, $N$, and $\Delta S$, respectively. Thus, the option price is evaluated at $5 stock price intervals between $0 and $100 and at half-month time intervals throughout the life of the option. The option price given by the grid is $4.07. The same grid gives the price of the corresponding European option as $3.91. The true European price given by the Black–Scholes–Merton formula is $4.08. The control variate estimate of the American price is therefore
 
 $$
-4.07+(4.08-3.91)=$4.24
+4.07+(4.08-3.91)=\$4.24
 $$
 
 # Explicit Finite Difference Method

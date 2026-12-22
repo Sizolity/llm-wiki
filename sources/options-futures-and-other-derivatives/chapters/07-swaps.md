@@ -187,7 +187,7 @@ We discussed day count conventions in Section 6.1. The day count conventions aff
 is quoted on an actual/360 basis. The first floating payment in Table 7.1, based on the LIBOR rate of 4.2%, is shown as $2.10 million. Because there are 184 days between March 5, 2014, and September 5, 2014, it should be
 
 $$
-$100\times0.042\times\frac{184}{360}=$2.1467 million
+\$100\times0.042\times\frac{184}{360}=\$2.1467 million
 $$
 
 In general, a LIBOR-based floating-rate cash flow on a swap payment date is calculated as $LRn/360$, where $L$ is the principal, $R$ is the relevant LIBOR rate, and $n$ is the number of days since the last payment date.

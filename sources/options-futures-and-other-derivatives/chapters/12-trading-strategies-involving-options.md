@@ -40,7 +40,7 @@ There are many variations on the product we have described. An investor who thin
 
 Is a principal-protected note a good deal from the retail investor’s perspective? A bank will always build in a profit for itself when it creates a principal-protected note. This means that, in Example 12.1, the zero-coupon bond plus the call option will always cost the bank less than $1,000. In addition, investors are taking the risk that the bank will not be in a position to make the payoff on the principal-protected note at maturity. (Some retail investors lost money on principal-protected notes created by Lehman Brothers when it failed in 2008.) In some situations, therefore, an investor will be better off if he or she buys the underlying option in the usual way and invests the remaining principal in a risk-free investment. However, this is not always the case. The investor is likely to face wider bid—offer spreads on the option than the bank and is likely to earn lower interest rates than the bank. It is therefore possible that the bank can add value for the investor while making a profit itself.
 
-Now let us look at the principal-protected notes from the perspective of the bank. The economic viability of the structure in Example 12.1 depends critically on the level of interest rates and the volatility of the portfolio. If the interest rate is $3\%$ instead of $6\%$, the bank has only $1,000-1,000e^{-0.03\times3}=$86.07 with which to buy the call option. If interest rates are $6\%$, but the volatility is $25\%$ instead of $15\%$, the price of the option would be about $221. In either of these circumstances, the product described in Example 12.1 cannot be profitably created by the bank. However, there are a number
+Now let us look at the principal-protected notes from the perspective of the bank. The economic viability of the structure in Example 12.1 depends critically on the level of interest rates and the volatility of the portfolio. If the interest rate is $3\%$ instead of $6\%$, the bank has only $1,000-1,000e^{-0.03\times3}=\$86.07 with which to buy the call option. If interest rates are \$6\%$, but the volatility is $25\%$ instead of $15\%$, the price of the option would be about $221. In either of these circumstances, the product described in Example 12.1 cannot be profitably created by the bank. However, there are a number
 
 <!-- page 279 -->
 
@@ -118,7 +118,7 @@ Suppose that $K_{1}$ is the strike price of the call option bought, $K_{2}$ is t
 
 *Table 12.1 Payoff from a bull spread created using calls.*
 
-<table><tr><td>Stock price range</td><td>Payoff from long call option</td><td>Payoff from short call option</td><td>Total payoff</td></tr><tr><td>$S_{T}\leqslant K_{1}$</td><td>0</td><td>0</td><td>0</td></tr><tr><td>$K_{1}&lt;S_{T}&lt;K_{2}$</td><td>$S_{T}-K_{1}$</td><td>0</td><td>$S_{T}-K_{1}$</td></tr><tr><td>$S_{T}\geqslant K_{2}$</td><td>$S_{T}-K_{1}$</td><td>$-(S_{T}-K_{2})$</td><td>$K_{2}-K_{1}$</td></tr></table>
+<table><tr><td>Stock price range</td><td>Payoff from long call option</td><td>Payoff from short call option</td><td>Total payoff</td></tr><tr><td>$S_{T}\leqslant K_{1}$</td><td>0</td><td>0</td><td>0</td></tr><tr><td>$K_{1}<S_{T}<K_{2}$</td><td>$S_{T}-K_{1}$</td><td>0</td><td>$S_{T}-K_{1}$</td></tr><tr><td>$S_{T}\geqslant K_{2}$</td><td>$S_{T}-K_{1}$</td><td>$-(S_{T}-K_{2})$</td><td>$K_{2}-K_{1}$</td></tr></table>
 
 the call option sold, and $S_{T}$ is the stock price on the expiration date of the options. Table 12.1 shows the total payoff that will be realized from a bull spread in different circumstances. If the stock price does well and is greater than the higher strike price, the payoff is the difference between the two strike prices, or $K_{2}-K_{1}$. If the stock price on the expiration date lies between the two strike prices, the payoff is $S_{T}-K_{1}$. If the stock price on the expiration date is below the lower strike price, the payoff is zero. The profit in Figure 12.2 is calculated by subtracting the initial investment from the payoff.
 
@@ -136,7 +136,7 @@ The most aggressive bull spreads are those of type 1. They cost very little to s
 
 An investor buys for $3 a 3-month European call with a strike price of $30 and sells for $1 a 3-month European call with a strike price of $35. The payoff from this bull spread strategy is $5 if the stock price is above $35, and zero if it is below $30. If the stock price is between $30 and $35, the payoff is the amount by which the stock price exceeds $30. The cost of the strategy is $3 - $1 = $2. So the profit is:
 
-<table><tr><td>Stock price range</td><td>Profit</td></tr><tr><td>$S_{T}\leqslant30$</td><td>-2</td></tr><tr><td>$30<S_{T}&lt;35$</td><td>$S_{T}-32$</td></tr><tr><td>$S_{T}\geqslant35$</td><td>3</td></tr></table>
+<table><tr><td>Stock price range</td><td>Profit</td></tr><tr><td>$S_{T}\leqslant30$</td><td>-2</td></tr><tr><td>$30<S_{T}<35$</td><td>$S_{T}-32$</td></tr><tr><td>$S_{T}\geqslant35$</td><td>3</td></tr></table>
 
 Bull spreads can also be created by buying a European put with a low strike price and selling a European put with a high strike price, as illustrated in Figure 12.3. Unlike bull spreads created from calls, those created from puts involve a positive up-front cash flow to the investor (ignoring margin requirements) and a payoff that is either negative or zero.
 
@@ -160,7 +160,7 @@ Assume that the strike prices are $K_{1}$ and $K_{2}$, with $K_{1}<K_{2}$. Table
 
 *Table 12.2 Payoff from a bear spread created with put options.*
 
-<table><tr><td>Stock price range</td><td>Payoff from long put option</td><td>Payoff from short put option</td><td>Total payoff</td></tr><tr><td>$S_{T}\leqslant K_{1}$</td><td>$K_{2}-S_{T}$</td><td>$-(K_{1}-S_{T})$</td><td>$K_{2}-K_{1}$</td></tr><tr><td>$K_{1}&lt;S_{T}&lt;K_{2}$</td><td>$K_{2}-S_{T}$</td><td>0</td><td>$K_{2}-S_{T}$</td></tr><tr><td>$S_{T}\geqslant K_{2}$</td><td>0</td><td>0</td><td>0</td></tr></table>
+<table><tr><td>Stock price range</td><td>Payoff from long put option</td><td>Payoff from short put option</td><td>Total payoff</td></tr><tr><td>$S_{T}\leqslant K_{1}$</td><td>$K_{2}-S_{T}$</td><td>$-(K_{1}-S_{T})$</td><td>$K_{2}-K_{1}$</td></tr><tr><td>$K_{1}<S_{T}<K_{2}$</td><td>$K_{2}-S_{T}$</td><td>0</td><td>$K_{2}-S_{T}$</td></tr><tr><td>$S_{T}\geqslant K_{2}$</td><td>0</td><td>0</td><td>0</td></tr></table>
 
 price is greater than $K_{2}$, the payoff is zero. If the stock price is less than $K_{1}$, the payoff is $K_{2}-K_{1}$. If the stock price is between $K_{1}$ and $K_{2}$, the payoff is $K_{2}-S_{T}$. The profit is calculated by subtracting the initial cost from the payoff.
 
@@ -168,7 +168,7 @@ price is greater than $K_{2}$, the payoff is zero. If the stock price is less th
 
 An investor buys for $3 a 3-month European put with a strike price of $35 and sells for $1 a 3-month European put with a strike price of $30. The payoff from this bear spread strategy is zero if the stock price is above $35, and $5 if it is below $30. If the stock price is between $30 and $35, the payoff is $35-S_{T}$. The options cost $3-$1=$2 up front. So the profit is:
 
-<table><tr><td>Stock price range</td><td>Profit</td></tr><tr><td>$S_{T}\leqslant30$</td><td>+3</td></tr><tr><td>$30<S_{T}&lt;35$</td><td>$33-S_{T}$</td></tr><tr><td>$S_{T}\geqslant35$</td><td>-2</td></tr></table>
+<table><tr><td>Stock price range</td><td>Profit</td></tr><tr><td>$S_{T}\leqslant30$</td><td>+3</td></tr><tr><td>$30<S_{T}<35$</td><td>$33-S_{T}$</td></tr><tr><td>$S_{T}\geqslant35$</td><td>-2</td></tr></table>
 
 Like bull spreads, bear spreads limit both the upside profit potential and the downside risk. Bear spreads can be created using calls instead of puts. The investor buys a call with a high strike price and sells a call with a low strike price, as illustrated in Figure 12.5. Bear spreads created with calls involve an initial cash inflow (ignoring margin requirements).
 
@@ -180,7 +180,7 @@ Like bull spreads, bear spreads limit both the upside profit potential and the d
 
 *Table 12.3 Payoff from a box spread.*
 
-<table><tr><td>Stock price range</td><td>Payoff from bull call spread</td><td>Payoff from bear put spread</td><td>Total payoff</td></tr><tr><td>$S_{T}\leqslant K_{1}$</td><td>0</td><td>$K_{2}-K_{1}$</td><td>$K_{2}-K_{1}$</td></tr><tr><td>$K_{1}&lt;S_{T}&lt;K_{2}$</td><td>$S_{T}-K_{1}$</td><td>$K_{2}-S_{T}$</td><td>$K_{2}-K_{1}$</td></tr><tr><td>$S_{T}\geqslant K_{2}$</td><td>$K_{2}-K_{1}$</td><td>0</td><td>$K_{2}-K_{1}$</td></tr></table>
+<table><tr><td>Stock price range</td><td>Payoff from bull call spread</td><td>Payoff from bear put spread</td><td>Total payoff</td></tr><tr><td>$S_{T}\leqslant K_{1}$</td><td>0</td><td>$K_{2}-K_{1}$</td><td>$K_{2}-K_{1}$</td></tr><tr><td>$K_{1}<S_{T}<K_{2}$</td><td>$S_{T}-K_{1}$</td><td>$K_{2}-S_{T}$</td><td>$K_{2}-K_{1}$</td></tr><tr><td>$S_{T}\geqslant K_{2}$</td><td>$K_{2}-K_{1}$</td><td>0</td><td>$K_{2}-K_{1}$</td></tr></table>
 
 # Box Spreads
 
@@ -200,7 +200,7 @@ A butterfly spread involves positions in options with three different strike pri
 
 # Business Snapshot 12.1 Losing Money with Box Spreads
 
-Suppose that a stock has a price of $50 and a volatility of $30\%. No dividends are expected and the risk-free rate is $8\%$. A trader offers you the chance to sell on the CBOE a 2-month box spread where the strike prices are $55 and $60 for $5.10. Should you do the trade?
+Suppose that a stock has a price of $50 and a volatility of $30\%. No dividends are expected and the risk-free rate is \$8\%$. A trader offers you the chance to sell on the CBOE a 2-month box spread where the strike prices are $55 and $60 for $5.10. Should you do the trade?
 
 The trade certainly sounds attractive. In this case $K_{1}=55$, $K_{2}=60$, and the payoff is certain to be $5 in 2 months. By selling the box spread for $5.10 and investing the funds for 2 months you would have more than enough funds to meet the $5 payoff in 2 months. The theoretical value of the box spread today is $5\times e^{-0.08\times2/12}=$4.93.
 
@@ -210,7 +210,7 @@ Unfortunately there is a snag. CBOE stock options are American and the $5 payoff
 
 *Table 12.4 Payoff from a butterfly spread.*
 
-<table><tr><td>Stock price range</td><td>Payoff from first long call</td><td>Payoff from second long call</td><td>Payoff from short calls</td><td>Total payoff*</td></tr><tr><td>$S_{T}\leqslant K_{1}$</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>$K_{1}&lt;S_{T}\leqslant K_{2}$</td><td>$S_{T}-K_{1}$</td><td>0</td><td>0</td><td>$S_{T}-K_{1}$</td></tr><tr><td>$K_{2}&lt;S_{T}&lt;K_{3}$</td><td>$S_{T}-K_{1}$</td><td>0</td><td>$-2(S_{T}-K_{2})$</td><td>$K_{3}-S_{T}$</td></tr><tr><td>$S_{T}\geqslant K_{3}$</td><td>$S_{T}-K_{1}$</td><td>$S_{T}-K_{3}$</td><td>$-2(S_{T}-K_{2})$</td><td>0</td></tr></table>
+<table><tr><td>Stock price range</td><td>Payoff from first long call</td><td>Payoff from second long call</td><td>Payoff from short calls</td><td>Total payoff*</td></tr><tr><td>$S_{T}\leqslant K_{1}$</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>$K_{1}<S_{T}\leqslant K_{2}$</td><td>$S_{T}-K_{1}$</td><td>0</td><td>0</td><td>$S_{T}-K_{1}$</td></tr><tr><td>$K_{2}<S_{T}<K_{3}$</td><td>$S_{T}-K_{1}$</td><td>0</td><td>$-2(S_{T}-K_{2})$</td><td>$K_{3}-S_{T}$</td></tr><tr><td>$S_{T}\geqslant K_{3}$</td><td>$S_{T}-K_{1}$</td><td>$S_{T}-K_{3}$</td><td>$-2(S_{T}-K_{2})$</td><td>0</td></tr></table>
 
 * These payoffs are calculated using the relationship $K_{2}=0.5(K_{1}+K_{3})$.
 
@@ -222,7 +222,7 @@ Suppose that a certain stock is currently worth $61. Consider an investor who fe
 
 <table><tr><td>Strike price ($)</td><td>Call price ($)</td></tr><tr><td>55</td><td>10</td></tr><tr><td>60</td><td>7</td></tr><tr><td>65</td><td>5</td></tr></table>
 
-The investor could create a butterfly spread by buying one call with a $55 strike price, buying one call with a $65 strike price, and selling two calls with a $60 strike price. It costs $10 + $5 - (2 \times $7) = $1$ to create the spread. If the stock price in 6 months is greater than $65$ or less than $55, the total payoff is zero, and the investor incurs a net loss of $1. If the stock price is between $56$ and $64, a profit is made. The maximum profit, $4, occurs when the stock price in 6 months is $60.
+The investor could create a butterfly spread by buying one call with a $55 strike price, buying one call with a $65 strike price, and selling two calls with a $60 strike price. It costs $10 + $5 - (2 \times $7) = \$1$ to create the spread. If the stock price in 6 months is greater than $65$ or less than $55, the total payoff is zero, and the investor incurs a net loss of $1. If the stock price is between $56$ and $64, a profit is made. The maximum profit, $4, occurs when the stock price in 6 months is $60.
 
 Butterfly spreads can be created using put options. The investor buys two European puts, one with a low strike price and one with a high strike price, and sells two European puts with an intermediate strike price, as illustrated in Figure 12.7. The butterfly spread in the example considered above would be created by buying one put with a strike price of $55, another with a strike price of $65, and selling two puts with a strike price of $60. The use of put options results in exactly the same spread as the use of call options. Put-call parity can be used to show that the initial investment is the same in both cases.
 
@@ -330,7 +330,7 @@ This chapter has demonstrated just a few of the ways in which options can be use
 
 *Table 12.6 Payoff from a strangle.*
 
-<table><tr><td>Range of stock price</td><td>Payoff from call</td><td>Payoff from put</td><td>Total payoff</td></tr><tr><td>$ S_{T}\leqslant K_{1} $</td><td>0</td><td>$ K_{1}-S_{T} $</td><td>$ K_{1}-S_{T} $</td></tr><tr><td>$ K_{1}&lt;S_{T}&lt;K_{2} $</td><td>0</td><td>0</td><td>0</td></tr><tr><td>$ S_{T}\geqslant K_{2} $</td><td>$ S_{T}-K_{2} $</td><td>0</td><td>$ S_{T}-K_{2} $</td></tr></table>
+<table><tr><td>Range of stock price</td><td>Payoff from call</td><td>Payoff from put</td><td>Total payoff</td></tr><tr><td>$ S_{T}\leqslant K_{1} $</td><td>0</td><td>$ K_{1}-S_{T} $</td><td>$ K_{1}-S_{T} $</td></tr><tr><td>$ K_{1}<S_{T}<K_{2} $</td><td>0</td><td>0</td><td>0</td></tr><tr><td>$ S_{T}\geqslant K_{2} $</td><td>$ S_{T}-K_{2} $</td><td>0</td><td>$ S_{T}-K_{2} $</td></tr></table>
 
 <!-- page 293 -->
 

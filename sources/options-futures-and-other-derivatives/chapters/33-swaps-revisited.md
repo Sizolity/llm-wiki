@@ -49,7 +49,7 @@ The “assume forward rates are realized” approach can be used at least approx
 
 A compounding swap with annual resets has a life of 3 years. A fixed rate is paid and a floating rate is received. The fixed interest rate is 4% and the floating interest rate is 12-month LIBOR. The fixed side compounds at 3.9% and the floating side compounds at 12-month LIBOR minus 20 basis points. The LIBOR/swap zero curve is used for discounting. It is flat at 5% with annual compounding and the notional principal is $100 million.
 
-On the fixed side, interest of $4 million is earned at the end of the first year. This compounds to $4\times1.039=\$4.156 million$ at the end of the second year. A second interest amount of $4 million$ is added at the end of the second year bringing the total compounded forward amount to $8.156 million$. This compounds to $8.156\times1.039=\$8.474 million$ by the end of the third year when there is the third interest amount of $4 million$. The cash flow at the end of the third year on the fixed side of the swap is therefore $12.474 million$.
+On the fixed side, interest of $4 million is earned at the end of the first year. This compounds to $4\times1.039=\$4.156 million$ at the end of the second year. A second interest amount of $4 million$ is added at the end of the second year bringing the total compounded forward amount to $8.156 million$. This compounds to \$8.156\times1.039=\$8.474 million$ by the end of the third year when there is the third interest amount of $4 million$. The cash flow at the end of the third year on the fixed side of the swap is therefore \$12.474 million$.
 
 On the floating side we assume all future interest rates equal the corresponding forward LIBOR rates. Because we are assuming LIBOR discounting, this means that all future interest rates are assumed to be 5% with annual compounding. The interest calculated at the end of the first year is $5 million. Compounding this forward at 4.8% (forward LIBOR minus 20 basis points) gives $5\times1.048=$5.24 million at the end of the second year. Adding in the interest, the compounded forward amount is $10.24 million. Compounding forward to the end of the third year, we get $10.24\times1.048=$10.731 million. Adding in the final interest gives $15.731 million.
 
@@ -118,7 +118,7 @@ $$
 $$
 
 $$
-$or-$144,514.
+\$or-\$144,514.
 $$
 
 # CMS and CMT Swaps
@@ -304,7 +304,7 @@ A particularly bizarre swap is the so-called “5/30” swap entered into betwee
 The spread was zero for the first payment date (May 2, 1994). For the remaining nine payment dates, it was
 
 $$
-\max\left[0,\frac{98.5\left(\frac{5\text{-year CMT%}}{5.78\%}\right)-(30\text{-year TSY price})}{100}\right]
+\max\left[0,\frac{98.5\left(\frac{\text{5-year CMT\%}}{5.78\%}\right)-(30\text{-year TSY price})}{100}\right]
 $$
 
 In this, 5-year CMT is the constant maturity Treasury yield (i.e., the yield on a 5-year Treasury note, as reported by the US Federal Reserve). The 30-year TSY price is the midpoint of the bid and offer cash bond prices for the 6.25% Treasury bond maturing on August 2023. Note that the spread calculated from the formula is a decimal interest rate. It is not measured in basis points. If the formula gives 0.1 and the CP rate is 6%, the rate paid by P&G is 15.25%.
