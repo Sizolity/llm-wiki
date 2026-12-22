@@ -132,7 +132,11 @@ func prepareMath(md []byte) ([]byte, []mathItem) {
 			if j := strings.Index(s[i+2:], "$$"); j >= 0 {
 				end := i + 2 + j
 				tex := strings.TrimSpace(s[i+2 : end])
-				if tex != "" {
+				// A real display formula is short and contains no prose/page
+				// markers. Unbalanced currency "$" can create a long fake span.
+				if tex != "" && len(tex) < 1000 && !strings.Contains(tex, "\n\n") &&
+					!strings.Contains(tex, "<!--") && !strings.Contains(tex, "\n#") &&
+					!strings.Contains(tex, "[^") {
 					out.WriteString(mathPlaceholder(len(items)))
 					items = append(items, mathItem{tex: tex, display: true})
 					i = end + 2
@@ -195,7 +199,8 @@ func scanInlineMath(s string, start int) (string, int, bool) {
 				continue
 			}
 			tex := strings.TrimSpace(s[start+1 : k])
-			if tex == "" {
+			if tex == "" || len(tex) > 400 || strings.Contains(tex, "<!--") ||
+				strings.Contains(tex, "\n#") || strings.Contains(tex, "[^") {
 				return "", 0, false
 			}
 			return tex, k + 1, true

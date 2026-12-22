@@ -238,3 +238,17 @@ func TestRenderMarkdownRawTablesSanitized(t *testing.T) {
 		t.Errorf("table placeholder leaked:/n%s", html)
 	}
 }
+
+func TestRenderMarkdownIgnoresPseudoMathSpan(t *testing.T) {
+	md := []byte("$$\\text{ok}\n\n这是一段正文，不应被当成公式。$$\n")
+	_, html, err := RenderMarkdown("sources/book/ch.md", md)
+	if err != nil {
+		t.Fatalf("RenderMarkdown: %v", err)
+	}
+	if strings.Contains(html, "data-math-tex") {
+		t.Errorf("blank-line span should not be parsed as math:/n%s", html)
+	}
+	if !strings.Contains(html, "不应被当成公式") {
+		t.Errorf("prose missing from html:/n%s", html)
+	}
+}
