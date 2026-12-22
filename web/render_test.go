@@ -208,3 +208,33 @@ func TestRenderMarkdownFootnotes(t *testing.T) {
 		}
 	}
 }
+
+func TestRenderMarkdownRawTablesSanitized(t *testing.T) {
+	md := []byte("# 表\n\n*Table 21.1 Sample.*\n\n<table><tr><td rowspan=\"2\">A &amp; B</td><td>1 &lt; 2</td></tr><tr><td>$x_1$</td><td onclick=\"alert(1)\">ok</td></tr></table>\n\n<script>alert(1)</script>\n\n<table><tr><td><img src=x onerror=alert(1)>文字</td></tr></table>\n")
+	_, html, err := RenderMarkdown("sources/book/ch01.md", md)
+	if err != nil {
+		t.Fatalf("RenderMarkdown: %v", err)
+	}
+	wants := []string{
+		"<table>",
+		`rowspan="2"`,
+		"A &amp; B",
+		"1 &lt; 2",
+		`data-math-tex="x_1"`,
+		"<td>ok</td>",
+		"文字",
+	}
+	for _, want := range wants {
+		if !strings.Contains(html, want) {
+			t.Errorf("html missing %q\n%s", want, html)
+		}
+	}
+	for _, bad := range []string{"<script", "onerror", "onclick", "<img"} {
+		if strings.Contains(html, bad) {
+			t.Errorf("unsafe markup leaked %q:/n%s", bad, html)
+		}
+	}
+	if strings.Contains(html, "WXTABLEPH") {
+		t.Errorf("table placeholder leaked:/n%s", html)
+	}
+}

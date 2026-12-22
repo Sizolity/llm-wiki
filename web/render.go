@@ -21,18 +21,30 @@ import (
 var mdParser = goldmark.New(goldmark.WithExtensions(extension.Table, extension.Footnote)).Parser()
 
 var (
-	schemeRe          = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*:`)
-	citationRe        = regexp.MustCompile(`\[\d+\]`)
-	h1Re              = regexp.MustCompile(`^#\s+(.+?)\s*#*\s*$`)
-	fenceStartRe      = regexp.MustCompile("^\\s*(`{3,}|~{3,})")
-	slugRe            = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
-	mathPlaceholderRe = regexp.MustCompile(`WXMATHPH(\d{6})X`)
+	schemeRe           = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*:`)
+	citationRe         = regexp.MustCompile(`\[\d+\]`)
+	h1Re               = regexp.MustCompile(`^#\s+(.+?)\s*#*\s*$`)
+	fenceStartRe       = regexp.MustCompile("^\\s*(`{3,}|~{3,})")
+	slugRe             = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
+	mathPlaceholderRe  = regexp.MustCompile(`WXMATHPH(\d{6})X`)
+	rawTableRe         = regexp.MustCompile(`(?is)<table\b[^>]*>.*?</table>`)
+	tablePlaceholderRe = regexp.MustCompile(`WXTABLEPH(\d{6})X`)
+	tableBlockRe       = regexp.MustCompile(`(?s)<p>\s*WXTABLEPH(\d{6})X\s*</p>`)
+	tableTagRe         = regexp.MustCompile(`(?is)<\s*(/?)\s*([a-z][a-z0-9]*)\b([^>]*)>`)
+	tableAttrRe        = regexp.MustCompile(`(?i)\b(colspan|rowspan)\s*=\s*["']?\s*(\d+)\s*["']?`)
 )
 
 const (
-	mathPlaceholderPrefix = "WXMATHPH"
-	mathPlaceholderSuffix = "X"
+	mathPlaceholderPrefix  = "WXMATHPH"
+	mathPlaceholderSuffix  = "X"
+	tablePlaceholderPrefix = "WXTABLEPH"
+	tablePlaceholderSuffix = "X"
 )
+
+var allowedTableTags = map[string]bool{
+	"table": true, "thead": true, "tbody": true, "tfoot": true,
+	"tr": true, "td": true, "th": true,
+}
 
 // mathItem is a LaTeX span protected from Markdown parsing before rendering.
 type mathItem struct {
@@ -226,6 +238,94 @@ func injectMath(html string, items []mathItem) string {
 	})
 }
 
+// prepareTables replaces raw HTML table blocks (as emitted by PDF extractors)
+// with placeholders so they can be sanitized and re-inserted after Markdown
+// parsing. All other raw HTML stays blocked by goldmark.
+func prepareTables(md string) (string, []string, []string) {
+	var tables []string
+	var plains []string
+	out := rawTableRe.ReplaceAllStringFunc(md, func(raw string) string {
+		idx := len(tables)
+		tables = append(tables, sanitizeTableHTML(raw))
+		plains = append(plains, tablePlainText(raw))
+		return fmt.Sprintf("%s%06d%s", tablePlaceholderPrefix, idx, tablePlaceholderSuffix)
+	})
+	return out, tables, plains
+}
+
+func sanitizeTableHTML(raw string) string {
+	var b strings.Builder
+	last := 0
+	for _, loc := range tableTagRe.FindAllStringSubmatchIndex(raw, -1) {
+		b.WriteString(stdhtml.EscapeString(stdhtml.UnescapeString(raw[last:loc[0]])))
+		last = loc[1]
+		closing := raw[loc[2]:loc[3]] == "/"
+		name := strings.ToLower(raw[loc[4]:loc[5]])
+		if !allowedTableTags[name] {
+			continue
+		}
+		b.WriteByte('<')
+		if closing {
+			b.WriteByte('/')
+		}
+		b.WriteString(name)
+		if !closing {
+			for _, attr := range tableAttrRe.FindAllStringSubmatch(raw[loc[6]:loc[7]], -1) {
+				b.WriteByte(' ')
+				b.WriteString(strings.ToLower(attr[1]))
+				b.WriteString(`="`)
+				b.WriteString(attr[2])
+				b.WriteByte('"')
+			}
+		}
+		b.WriteByte('>')
+	}
+	b.WriteString(stdhtml.EscapeString(stdhtml.UnescapeString(raw[last:])))
+	return b.String()
+}
+
+func tablePlainText(raw string) string {
+	text := tableTagRe.ReplaceAllString(raw, " ")
+	return strings.Join(strings.Fields(stdhtml.UnescapeString(text)), " ")
+}
+
+func expandTablePlaceholders(s string, plains []string) string {
+	if len(plains) == 0 || !strings.Contains(s, tablePlaceholderPrefix) {
+		return s
+	}
+	return tablePlaceholderRe.ReplaceAllStringFunc(s, func(m string) string {
+		idx, err := strconv.Atoi(m[len(tablePlaceholderPrefix) : len(m)-len(tablePlaceholderSuffix)])
+		if err != nil || idx < 0 || idx >= len(plains) {
+			return m
+		}
+		return " " + plains[idx] + " "
+	})
+}
+
+func injectTables(html string, tables []string) string {
+	if len(tables) == 0 || !strings.Contains(html, tablePlaceholderPrefix) {
+		return html
+	}
+	html = tableBlockRe.ReplaceAllStringFunc(html, func(m string) string {
+		sm := tablePlaceholderRe.FindString(m)
+		if sm == "" {
+			return m
+		}
+		idx, err := strconv.Atoi(sm[len(tablePlaceholderPrefix) : len(sm)-len(tablePlaceholderSuffix)])
+		if err != nil || idx < 0 || idx >= len(tables) {
+			return m
+		}
+		return tables[idx]
+	})
+	return tablePlaceholderRe.ReplaceAllStringFunc(html, func(m string) string {
+		idx, err := strconv.Atoi(m[len(tablePlaceholderPrefix) : len(m)-len(tablePlaceholderSuffix)])
+		if err != nil || idx < 0 || idx >= len(tables) {
+			return m
+		}
+		return tables[idx]
+	})
+}
+
 // DocInfo is metadata extracted from a single Markdown document.
 type DocInfo struct {
 	Title     string
@@ -246,6 +346,8 @@ type resolvedLink struct {
 // AnalyzeMarkdown parses Markdown and extracts metadata without rendering HTML.
 func AnalyzeMarkdown(sourcePath string, md []byte) DocInfo {
 	processed, math := prepareMath(md)
+	processedStr, _, tables := prepareTables(string(processed))
+	processed = []byte(processedStr)
 	doc := mdParser.Parse(text.NewReader(processed))
 	prep := prepareDocument(doc, processed, sourcePath, math)
 
@@ -258,7 +360,7 @@ func AnalyzeMarkdown(sourcePath string, md []byte) DocInfo {
 	}
 
 	summary := extractSummary(md)
-	plain := strings.Join(strings.Fields(extractPlainText(doc, processed, math)), " ")
+	plain := strings.Join(strings.Fields(extractPlainText(doc, processed, math, tables)), " ")
 
 	return DocInfo{
 		Title:     title,
@@ -272,6 +374,8 @@ func AnalyzeMarkdown(sourcePath string, md []byte) DocInfo {
 // RenderMarkdown converts Markdown to HTML using the wiki rendering rules.
 func RenderMarkdown(sourcePath string, md []byte) (DocInfo, string, error) {
 	processed, math := prepareMath(md)
+	processedStr, tables, tablesPlain := prepareTables(string(processed))
+	processed = []byte(processedStr)
 	doc := mdParser.Parse(text.NewReader(processed))
 	prep := prepareDocument(doc, processed, sourcePath, math)
 
@@ -280,7 +384,7 @@ func RenderMarkdown(sourcePath string, md []byte) (DocInfo, string, error) {
 		Headings:  prep.headings,
 		OutPages:  prep.outPages,
 		Summary:   extractSummary(md),
-		PlainText: strings.Join(strings.Fields(extractPlainText(doc, processed, math)), " "),
+		PlainText: strings.Join(strings.Fields(extractPlainText(doc, processed, math, tablesPlain)), " "),
 	}
 	if len(prep.headings) > 0 && prep.headings[0].Level == 1 {
 		info.Title = prep.headings[0].Text
@@ -303,7 +407,10 @@ func RenderMarkdown(sourcePath string, md []byte) (DocInfo, string, error) {
 	if err := g.Renderer().Render(&buf, processed, doc); err != nil {
 		return info, "", fmt.Errorf("render markdown: %w", err)
 	}
-	return info, injectMath(addCitationMarks(buf.String()), math), nil
+	html := injectTables(buf.String(), tables)
+	html = addCitationMarks(html)
+	html = injectMath(html, math)
+	return info, html, nil
 }
 
 type preparedDoc struct {
@@ -449,7 +556,7 @@ func plainText(n ast.Node, source []byte) string {
 	return strings.TrimSpace(b.String())
 }
 
-func extractPlainText(doc ast.Node, source []byte, math []mathItem) string {
+func extractPlainText(doc ast.Node, source []byte, math []mathItem, tables []string) string {
 	var b strings.Builder
 	_ = ast.Walk(doc, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
@@ -466,7 +573,8 @@ func extractPlainText(doc ast.Node, source []byte, math []mathItem) string {
 		}
 		return ast.WalkContinue, nil
 	})
-	return expandMathPlaceholders(b.String(), math)
+	text := expandMathPlaceholders(b.String(), math)
+	return expandTablePlaceholders(text, tables)
 }
 
 func extractSummary(md []byte) string {

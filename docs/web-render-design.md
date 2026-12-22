@@ -99,6 +99,11 @@ web/
 
 - 启用 goldmark `extension.Footnote`：正文 `[^n]` 渲染为带 `footnote-ref` 类的上标链接（`#fn:n`），文末定义渲染为 `<div class="footnotes" role="doc-endnotes">` 脚注列表并带回链；样式见 `static/app.css` 的 Footnotes 段。来源文件中的脚注定义需与正文引用使用同一编号。
 
+### 4.7 原始 HTML 表格
+
+- PDF 提取稿（如 OXR 输出）中的表格是原始 HTML `<table>...</table>` 块；渲染器保持关闭 goldmark 原始 HTML，但在解析前把这些表格替换为占位符，按白名单净化后在正文中重新注入：仅保留 `table` / `thead` / `tbody` / `tfoot` / `tr` / `td` / `th` 标签与数字型 `colspan` / `rowspan` 属性，文本做实体转义，其他标签（`script`、`img`、事件属性等）全部丢弃。
+- 表格单元格内的 `$...$` 公式仍在净化后由 KaTeX 渲染；`AnalyzeMarkdown` 的纯文本（目录/搜索）用表格文本替代占位符。其他原始 HTML 仍被阻断，不开放 `html.WithUnsafe`。
+
 ## 5. 前端与 htmx 交互
 
 ### 5.1 布局
