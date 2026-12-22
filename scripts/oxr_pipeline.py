@@ -1,4 +1,4 @@
-r"""OXR 摄入统一脚本（分场景 profile；方向 oxr / hybrid / v2；引擎 local / vllm / api）。
+r"""OXR 摄入统一脚本（唯一入口；方向 oxr / hybrid / v2；引擎 local / vllm / api）。
 
 启动时自动识别环境并**显示**启动计划（GPU 空闲显存 → 选择 full 或 cpu_gpu；检查 layout/vLLM 是否就绪）；
 不做任何自动退回：OXR 不可用直接报错终止，需要 v2 时显式 `--mode v2` / `--mode hybrid`。
@@ -478,7 +478,7 @@ def _run_v2_stage(inp: Path, pages_spec: str, out_dir: Path, profile: dict, gpu:
         tmp_pdf = out_dir / f".{inp.stem}.v2tmp.pdf"
         img.save(tmp_pdf, "PDF", resolution=profile.get("dpi", 200))
         src = tmp_pdf
-    cmd = [str(py), str(ROOT / "scripts" / "pdf_ingest_v2.py"), str(src), "--out", str(md_path)]
+    cmd = [str(py), str(ROOT / "scripts" / "_v2" / "pdf_ingest_v2.py"), str(src), "--out", str(md_path)]
     if pages_spec:
         cmd += ["--pages", pages_spec]
     if gpu:

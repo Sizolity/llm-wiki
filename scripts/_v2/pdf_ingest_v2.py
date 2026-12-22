@@ -1,6 +1,6 @@
 """pdf_ingest_v2: 结构感知的 PDF -> Markdown 摄入（v2，结构增强版）。
 
-针对 v1（pdf_ingest.py）的三处缺陷做改进：
+针对纯文字抽取的三处缺陷做改进：
 1. 公式：版面分析定位公式区域 -> PP-FormulaNet_plus-M 识别为 LaTeX（行内 $...$，行间 $$...$$）；
 2. 表格：定位表格区域 -> RapidTable(SLANeXt) 还原为 HTML <table>，不再散成逐行文本；
 3. 图片：插图/图表区域按整块裁切为 PNG 落盘，Markdown 里用 ![](xxx_images/<hash>.png) 引用，
@@ -11,6 +11,7 @@
 扫描页走 OCR。逐页调用，输出 Markdown + 图片目录 + 每页统计 .stats.json。
 
 只读源 PDF，不修改任何源文件。运行环境与用法见 docs/pdf-ingest.md（使用项目 .venv_doc 环境）。
+本文件由 scripts/oxr_pipeline.py 在 --mode hybrid / v2 时内部调用，不单独作为入口。
 """
 from __future__ import annotations
 

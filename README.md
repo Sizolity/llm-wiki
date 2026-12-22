@@ -28,7 +28,7 @@
 ├── wiki/             # 知识页面
 ├── sources/          # 原始资料，只读
 ├── assets/           # 图片与附件
-├── scripts/          # 初始化、校验、视图与 PDF 提取脚本
+├── scripts/          # 初始化、校验、视图与 PDF 提取入口（oxr_pipeline.py / _v2/）
 └── .githooks/        # git 钩子：pre-commit / commit-msg / post-commit
 ```
 
@@ -78,25 +78,24 @@ go test ./...
 
 ## PDF 提取与识别
 
-`scripts/` 内置从 `pdf-ocr-poc` 移植的 PDF 提取工具，用于把 `sources/` 中的 PDF 或单页图片转成 Markdown，再由 Agent 整理为 wiki 页面（只读输入文件）：
+`scripts/` 内置从 `oxr_toolkit` 移植的 OXR PDF 提取工具包，用于把 `sources/` 中的 PDF 或单页图片转成 Markdown，再由 Agent 整理为 wiki 页面（只读输入文件）。唯一入口为 `scripts/oxr_pipeline.py`；`scripts/_v2/` 中的 RapidDoc v2 实现由入口在 `hybrid` / `v2` 模式自动调用。
 
-- `scripts/pdf_ingest.py`：文本层直抽 + RapidOCR 的逐页分流基础版（只保留文字）；`.venv_doc` 环境运行。
-- `scripts/pdf_ingest_v2.py`：RapidDoc 结构增强版（公式 LaTeX、表格 HTML、插图裁切）；`.venv_doc` 环境运行。
-- `scripts/oxr_pipeline.py`：OXR 统一入口（`--mode oxr|hybrid|v2`、`--engine local|vllm|api`、`--profile paper|math_book|book_scan|notes_thesis|exam_paper|code_tech|form_single`）；`.venv_oxr` 环境运行。
-- `scripts/scan_inventory.py`：只读盘点 PDF 并分类为 `digital_native` / `mixed` / `scanned`，辅助选择提取路线。
+- `--mode oxr|hybrid|v2`：全量 OXR / v2 打底 + OXR 复杂页精修 / 仅 RapidDoc v2。
+- `--engine local|vllm|api`：本地 GPU / 远端 vLLM / 官方 API（默认免费镜像；无本地 GPU 时可用）。
+- `--profile paper|math_book|book_scan|notes_thesis|exam_paper|code_tech|form_single|default`：按文档类型选择参数预设（`auto` = `math_book`）。
 
-模型权重（`models/OXR-1.0/`）、虚拟环境（`.venv_oxr/`、`.venv_doc/`）与输出目录（`out/`）为本地目录，已由 `.gitignore` 排除，不纳入版本控制。安装步骤、不同文档类型的 profile 选择、命令示例与限制见 [`docs/pdf-ingest.md`](./docs/pdf-ingest.md)。
+模型权重（`models/OXR-1.0/`）、虚拟环境（`.venv_oxr/`、`.venv_doc/`）与输出目录（`out/`）为本地目录，已由 `.gitignore` 排除，不纳入版本控制。安装步骤、路线选择、命令示例与限制见 [`docs/pdf-ingest.md`](./docs/pdf-ingest.md)。
 
 ```bash
-# 盘点 PDF 类型
-.venv_doc/Scripts/python.exe scripts/scan_inventory.py sources/ --out out/pdf/inventory.json
+# 检测硬件并获取推荐搭配
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py --recommend
 
-# 结构增强提取（单页/指定页）
-.venv_doc/Scripts/python.exe scripts/pdf_ingest_v2.py sources/sample.pdf --pages 1-3 --out out/pdf/sample.md --gpu
-
-# 先启动 layout 服务（local 引擎需要），再跑 OXR 统一入口；无本地 GPU 可用 --engine api
+# 先启动 layout 服务（local 引擎需要），再跑全量 OXR；无本地 GPU 可用 --engine api
 powershell -ExecutionPolicy Bypass -File tools/start_layout.ps1
-.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/sample.pdf --out out/pdf/sample-oxr --profile paper --mode oxr --load auto
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/sample.pdf --pages 1-3 --out out/pdf/sample --profile paper --mode oxr --load auto
+
+# 扫描书混合模式（v2 打底 + OXR 精修复杂页）
+.venv_oxr/Scripts/python.exe scripts/oxr_pipeline.py sources/sample.pdf --pages 1-3 --out out/pdf/sample-hybrid --mode hybrid --profile book_scan --gpu
 ```
 
 ## 自动化
