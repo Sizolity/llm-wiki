@@ -78,8 +78,9 @@ go test ./...
 
 `scripts/pdf/` 是从 `oxr_toolkit` 移植的 OXR PDF 提取工具包，用于把 `sources/` 中的 PDF 或单页图片转成 Markdown，再由 Agent 整理为 wiki 页面（只读输入文件）。唯一入口为 `scripts/pdf/oxr_pipeline.py`；`scripts/pdf/_v2/` 中的 RapidDoc v2 实现由入口在 `hybrid` / `v2` 模式自动调用。`scripts/pdf/oxr_src/` 是官方 OXR 管线与 D-FINE 版面服务代码，`scripts/pdf/oxr_local/` 是 `--engine local` 加载模型权重所需的模型结构封装。
 
+- 工具选择：默认 OXR（`--mode oxr`，一般用 `--engine api` 完成任务）；v2 仅在内容简单、无公式/表格/图示或需要提速的场景使用，混合文档可用 `hybrid`；本地运行按 `--recommend` 的硬件检测结果选择 `--load full` / `--load cpu_gpu` / `--preset low_vram` / `--engine vllm`（完整约定见 `AGENT.md` §5.8）。
 - `--mode oxr|hybrid|v2`：全量 OXR / v2 打底 + OXR 复杂页精修 / 仅 RapidDoc v2。
-- `--engine local|vllm|api`：本地 GPU / 远端 vLLM / 官方 API（默认免费镜像；无本地 GPU 时可用）。
+- `--engine local|vllm|api`：本地 GPU / 远端 vLLM / 官方 API（默认免费镜像；一般用 API，敏感文档用 local/vllm）。
 - `--profile paper|math_book|book_scan|notes_thesis|exam_paper|code_tech|form_single|default`：按文档类型选择参数预设（`auto` = `math_book`）。
 
 书籍类来源按整本书建立 `sources/<book-slug>/` 文件夹：原件放根目录，提取稿按目录与章节结构拆分为多份 md（`chapters/` 与 `reference/`），全书共享图片统一放在根下的 `images/`；不要把整本书写成单个 md 或散放在 `sources/` 根目录（完整规则见 `AGENT.md` §5.7）。
@@ -87,14 +88,15 @@ go test ./...
 模型权重（`scripts/pdf/models/OXR-1.0/`）、虚拟环境（`scripts/pdf/.venv_oxr/`、`scripts/pdf/.venv_doc/`）为本地目录，已由 `.gitignore` 排除，不纳入版本控制。提取中间产物默认写入系统临时目录的一次性目录（可用 `--out` 指定），整理完成后删除，不在仓库内保留固定 `out/`。安装步骤、路线选择、命令示例与限制见 [`docs/pdf-ingest.md`](./docs/pdf-ingest.md)。
 
 ```bash
-# 检测硬件并获取推荐搭配
-scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py --recommend
+# 默认：OXR + API（一般用 API 完成任务，无需本地 GPU/layout 服务）
+scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py sources/sample.pdf --pages 1-3 --profile paper --mode oxr --engine api
 
-# 先启动 layout 服务（local 引擎需要），再跑全量 OXR；无本地 GPU 可用 --engine api
+# 本地运行：先检测硬件并获取推荐搭配，再启动 layout 服务按显卡空闲显存选择 full/cpu_gpu
+scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py --recommend
 powershell -ExecutionPolicy Bypass -File scripts/pdf/tools/start_layout.ps1
 scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py sources/sample.pdf --pages 1-3 --profile paper --mode oxr --load auto
 
-# 扫描书混合模式（v2 打底 + OXR 精修复杂页）
+# 仅在场景合适时：扫描书混合模式（v2 打底 + OXR 精修复杂页）
 scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py sources/sample.pdf --pages 1-3 --mode hybrid --profile book_scan --gpu
 ```
 

@@ -118,6 +118,17 @@ scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py --recommend
 - `api`：调用 SoMark 官方 OXR API（`POST /parse/sync`），不占本地 GPU、无需 layout 服务。默认两个免费镜像 `https://free-oxr.somark.ai/api/v1`、`https://free-oxr.somark.cn/api/v1`，`--api-key dummy`；正式 API 用 `--api-url https://somark.ai/api/v1 --api-key sk-***`。返回的远端图片会自动下载到 `<out>/<stem>_api_images/` 并改写为本地引用。免费 API 的线上数据会用于模型迭代，敏感文档请用 `local` 或 `vllm`；免费接口有限流。
 - `vllm`：连接官方 vLLM HTTP 服务（`--vllm-url`，默认 `http://127.0.0.1:8080/v1`）。启动前会检查 `/models` 健康状态，不可达直接报错。
 
+### 3.4 工具选择约定（项目共识，见 `AGENT.md` §5.8）
+
+- **默认 OXR，一般用 API。** 默认 `--mode oxr` 并按文档类型选择 profile；通常用 `--engine api` 完成任务，不占本地资源、不需要 layout 服务与 `.venv_doc`。敏感文档不要用免费 API（线上数据会用于模型迭代），改用 `--engine local` 或 `--engine vllm`。
+- **v2 只在场景合适时用于加速。** 内容简单、没有公式/表格/图示等特殊排版的文档，或需要批量预筛/提速时才用 `--mode v2`；文字为主、少量复杂页的混合文档用 `--mode hybrid`（v2 打底、OXR 精修复杂页）。含公式、表格、插图或框内多栏文本的页面不得只依赖 v2 结果作为引用依据。
+- **指定本地运行时按硬件选择装载方式。** 先运行 `--recommend` 检测 GPU 型号、显存与内存，再按结果选择：
+  - 空闲显存 ≥ 4.8 GB：`--load full`（或 `--load auto` 自动判定）；
+  - 空闲显存 2.6–4.8 GB：`--load cpu_gpu`；其中 2.6–3.2 GB 偏紧时用 `--preset low_vram`（等价 `cpu_gpu` + `max_pixels 802816` + `max_new_tokens 1536`），并把版面服务放 CPU（`DFINE_DEVICE=cpu`）或另一张卡；
+  - 空闲显存不足 2.6 GB：本地 `full`/`cpu_gpu` 都放不下，改用 `--engine api`（纯文字简单文档可用 `--mode v2`）；
+  - 已有本地 vLLM 服务：`--engine vllm`（不加载本地权重）。
+  local 引擎需先启动 `scripts/pdf/tools/start_layout.ps1|sh`（端口 18081）。
+
 ## 4. 命令示例
 
 以下命令均在仓库根目录执行；省略 `--out` 时，中间产物写入系统临时目录的一次性目录（见 §5）。
@@ -185,7 +196,7 @@ scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py sources/pap
 书籍按整本书文件夹管理（完整规则见 `AGENT.md` §5.7）。简要流程：
 
 1. 把 PDF 原件放入 `sources/<book-slug>/<原文件名>.pdf`（原件只读，不改写；单篇文章/文档仍可使用 `sources/<slug>.md` 或原扩展名文件）。
-2. 运行 `scripts/pdf/oxr_pipeline.py`（通常省略 `--out`，让中间产物落在系统临时目录）。整本书可按页码或章节分批处理，并结合页面内容选择 profile（如 `form_single` 用于前置页/表格模板，`math_book` 用于公式密集页，`code_tech` 用于代码页，`paper`/`book_scan` 用于插图页与一般正文）。
+2. 运行 `scripts/pdf/oxr_pipeline.py`（通常省略 `--out`，让中间产物落在系统临时目录）。按 §3.4 约定默认使用 OXR（一般 `--engine api`，敏感文档用 local/vllm）；只有内容简单、无公式表格图示的页面或需要提速时才用 `--mode v2`，混合文档可用 `--mode hybrid`。整本书可按页码或章节分批处理，并结合页面内容选择 profile（如 `form_single` 用于前置页/表格模板，`math_book` 用于公式密集页，`code_tech` 用于代码页，`paper`/`book_scan` 用于插图页与一般正文）。
 3. 按原书目录与内容结构整理提取稿：前置内容放 `chapters/00-front-matter.md`，正文章节放 `chapters/NN-<chapter-slug>.md`，术语表、软件说明、附录表格、索引等放 `reference/`；章节 md 开头保留来源与页码范围注释，正文保留 `<!-- page N -->` 页标记；全书共享图片放书籍文件夹根下的 `images/`，章节 md 用相对路径 `../images/<file>` 引用。
 4. Agent 阅读提取出的章节/参考稿，按 `AGENT.md` 写作并整理为 `wiki/<slug>.md` 等页面。引用书籍内容时 `c-` 指向对应章节/参考 md（也可以直接指向 `sources/<book-slug>/` 下的原件 PDF），不要指向整本书的单一大 md；页内锚点只适用于 `.md` 来源。
 5. 页面实际引用的插图复制到 `assets/<slug>.<ext>`，按页面规范用 `i-` 引用；未被页面引用的提取产物不进入 `assets/`。需要保留交叉校验结论时，在书籍文件夹写简短的 `extraction.md`，不提交原始中间产物。

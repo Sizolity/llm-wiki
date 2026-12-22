@@ -249,8 +249,15 @@ func hello() string {
   - 术语表、软件说明、附录表格、索引等非章节内容放 `reference/`，按内容命名（如 `glossary.md`、`normal-distribution-tables.md`、`subject-index.md`）；
   - 每个提取稿开头保留来源与页码范围注释（如 `<!-- 来源: book.pdf | PDF 页: 24-46 | Chapter 1. Introduction -->`），正文保留页标记（如 `<!-- page N -->`），便于回溯原件与定位引用。
 - **图片统一管理。** 全书共享的图片素材集中放在书籍文件夹根下的 `images/`，不按章节分建图片目录；章节/参考 md 用相对路径引用（如 `../images/<file>`），只保留正文实际引用的图片。
-- **提取与校验。** 先完整提取原件再拆分；需要交叉校验时可按 `docs/pdf-ingest.md` 使用 OXR 工具按页面内容选择规则/引擎，对全书（或完整批次）做校验；校验结论整理成简短记录（如 `extraction.md`）留在书籍文件夹内，不提交临时中间产物。
+- **提取与校验。** 先完整提取原件再拆分；提取工具按 §5.8 选择（默认 OXR，简单场景才用 v2 加速）；校验结论整理成简短记录（如 `extraction.md`）留在书籍文件夹内，不提交临时中间产物。
 - **引用方式。** Wiki 页面仍遵守 §5 的写作规范；引用书籍内容时 `c-` 指向对应章节/参考 md（或原件 PDF），不再指向整本书的单一大 md；引用时可结合 PDF 页码与提取稿的页标记溯源。
+
+### 5.8 PDF 提取工具选择
+
+- **默认使用 OXR。** PDF/图片提取默认使用 OXR（`scripts/pdf/oxr_pipeline.py --mode oxr`，按文档类型选择 profile）。一般情况下用 API 引擎（`--engine api`）完成任务，不占本地资源、无需维护本地模型与版面服务；敏感文档不要使用免费 API（线上数据会用于模型迭代），改用本地引擎或本地 vLLM 服务。
+- **v2 只在场景合适时用于加速。** 仅当文档内容简单、没有公式/表格/图示等特殊排版，或需要批量预筛/提速时，才切换到 `--mode v2`（RapidDoc）；文字为主、少量复杂页的混合文档用 `--mode hybrid`（v2 打底、复杂页 OXR 精修）。含公式、表格、插图或框内多栏文本的页面，不得只依赖 v2 的提取结果作为引用依据。
+- **指定本地运行时按硬件选择装载方式。** 先运行 `scripts/pdf/oxr_pipeline.py --recommend` 检测 GPU 型号、显存与内存，再选择：空闲显存 ≥ 4.8 GB 用 `--load full`（或 `--load auto` 自动判定）；2.6–4.8 GB 用 `--load cpu_gpu`（其中 2.6–3.2 GB 偏紧时用 `--preset low_vram` 或 `--max-pixels 802816 --max-new-tokens 1536`，并把版面服务放 CPU 或另一张卡）；空闲显存不足 2.6 GB 时改用 API（或纯文字简单文档用 v2）；已有本地 vLLM 服务时用 `--engine vllm`。`--load cpu_gpu` 把 ViT 视觉编码器放 CPU、语言模型留 GPU；local 引擎需先启动 `scripts/pdf/tools/start_layout.ps1|sh`（端口 18081，显存很紧时设 `DFINE_DEVICE=cpu`），参数与限制见 `docs/pdf-ingest.md`。
+- **记录与清理。** 提取记录注明所用工具（OXR local/vllm/api、v2 或 hybrid）、profile 与已知识别留白；临时中间产物不提交，书籍文件夹只保留最终提取稿、图片与 `extraction.md`。
 
 ## 6. 自动化与清洁机制
 
@@ -276,7 +283,7 @@ func hello() string {
 - `python scripts/init.py`：一次性初始化或修复工作区：确认/初始化 git 仓库、创建目录与 `.gitkeep`、补齐缺失的 `.gitignore` / `.gitattributes`、设置钩子可执行权限、启用 `core.hooksPath`、生成视图并跑一次初始检查。可重复运行。
 - `python scripts/wiki_check.py --full`：校验当前工作区全部页面，输出阻断错误与不阻断的清洁提示（孤岛页、无出链、`inbox/` 残留、缺摘要、交叉引用候选）。有错误时退出码非零。
 - `python scripts/wiki_views.py`：随时重建 `index.md`、`log.md`（`post-commit` 通常已自动完成）。
-- `scripts/pdf/oxr_pipeline.py`：PDF/图片 → Markdown 提取（OXR / RapidDoc，支持按文档类型选择 profile 与 API 引擎）；书籍目录与拆分规则见 §5.7 和 `docs/pdf-ingest.md`。
+- `scripts/pdf/oxr_pipeline.py`：PDF/图片 → Markdown 提取（默认 OXR，通常走 API；v2 仅在场景合适时用于加速；选择规则见 §5.8、参数见 `docs/pdf-ingest.md`）；书籍目录与拆分规则见 §5.7。
 - 脚本只做确定性工作：不写摘要、不判断主题、不合并或重写页面、不决定删留、不渲染 HTML、不维护额外数据库或隐藏索引。
 
 
