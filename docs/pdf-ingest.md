@@ -114,7 +114,7 @@ scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py --recommend
 
 ### 3.3 引擎 `--engine`
 
-- `local`（默认）：本地 transformers 直接推理。需要 CUDA GPU 与 D-FINE layout 服务；`--load auto` 按空闲显存选择 `full`（≥4.8 GB）或 `cpu_gpu`（2.6–4.8 GB，ViT 放 CPU、LLM 留 GPU，耗时约 1.7 倍）；空闲显存不足 2.6 GB 直接报错，不自动退回其他引擎。
+- `local`（入口 `--engine` 的默认值）：本地 transformers 直接推理。需要 CUDA GPU 与 D-FINE layout 服务；`--load auto` 按空闲显存选择 `full`（≥4.8 GB）或 `cpu_gpu`（2.6–4.8 GB，ViT 放 CPU、LLM 留 GPU，耗时约 1.7 倍）；空闲显存不足 2.6 GB 直接报错，不自动退回其他引擎。项目约定通常显式使用 `--engine api`（见 §3.4），敏感文档或离线场景再用 local。
 - `api`：调用 SoMark 官方 OXR API（`POST /parse/sync`），不占本地 GPU、无需 layout 服务。默认两个免费镜像 `https://free-oxr.somark.ai/api/v1`、`https://free-oxr.somark.cn/api/v1`，`--api-key dummy`；正式 API 用 `--api-url https://somark.ai/api/v1 --api-key sk-***`。返回的远端图片会自动下载到 `<out>/<stem>_api_images/` 并改写为本地引用。免费 API 的线上数据会用于模型迭代，敏感文档请用 `local` 或 `vllm`；免费接口有限流。
 - `vllm`：连接官方 vLLM HTTP 服务（`--vllm-url`，默认 `http://127.0.0.1:8080/v1`）。启动前会检查 `/models` 健康状态，不可达直接报错。
 
