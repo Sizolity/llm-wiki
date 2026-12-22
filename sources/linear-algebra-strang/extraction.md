@@ -26,7 +26,6 @@ sources/linear-algebra-strang/
 - 由 `scripts/pdf/oxr_pipeline.py` 对应的 OXR 官方 API（`/parse/sync`）于 2026 年 12 月 22 日对全书 442 页提取，使用 `math_book` profile，按每批 12 页分为 37 批；27 批由 API 返回的逐页 JSON 块成功切分，10 批切分校验未通过，其页回退为单页单独请求后逐页拼接。
 - 按原书目录（前置页印刷页 vii–viii）与 OCR 标题核对确定章节边界：第 1 章起于 PDF 第 12 页、第 2 章第 50 页、第 3 章第 95 页、第 4 章第 154 页、第 5 章第 209 页，与印刷页码加 11 的偏移一致；后续章节按同一偏移与目录边界拆分。逐页核对第 1–442 页全部覆盖且无重复。
 - 图片下载为本地 PNG 存于 `images/`，提取稿中以 `../images/<file>` 引用：116 张图片均为正文实际引用，无远端 URL 残留。
-- 逐批原始返回保留在工作区 `.workbuddy/oxr-extract-all/`（不纳入版本控制）。
 
 ## 已知留白
 
