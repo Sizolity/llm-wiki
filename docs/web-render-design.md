@@ -7,7 +7,7 @@
 - **只读**：所有 HTTP 路由仅支持 `GET` / `HEAD`；不写任何文件（不生成 HTML、不更新 `index.md` / `log.md`、不写缓存、不建数据库、不执行 git 写入）。
 - **无编辑入口**：没有登录、表单提交（搜索除外，GET）、编辑、删除、新建、上传接口。
 - **数据唯一来源**：直接读取工作区的 `wiki/`、`sources/`、`assets/`。内容修改后刷新页面即可生效，不依赖构建产物。
-- **技术栈**：Go + `net/http` + `html/template` + `github.com/yuin/goldmark`；前端只使用本地 vendored 的 htmx（无 Node 构建、无前端框架）。静态资源与模板通过 `//go:embed` 打包进单个二进制。
+- **技术栈**：Go + `net/http` + `html/template` + `github.com/yuin/goldmark`；前端只使用本地 vendored 的 htmx 与 KaTeX（无 Node 构建、无前端框架、不依赖 CDN）。静态资源与模板通过 `//go:embed` 打包进单个二进制。
 - **不引入**：不修改 `AGENT.md` 规定的页面格式、不参与页面校验写入、不替代 `scripts/` 的职责。
 
 ## 2. 页面与路由
@@ -40,7 +40,7 @@ web/
 ├── render.go        # goldmark 配置与 AST 渲染改写
 ├── handlers.go      # 路由、模板数据、htmx 片段选择、错误页
 ├── templates/       # layout / home / page / source / search / fragment
-├── static/          # app.css、htmx.min.js
+├── static/          # app.css、htmx.min.js、math.js、katex/（本地 KaTeX）
 └── *_test.go        # 单元与 HTTP 测试
 ```
 
@@ -88,6 +88,12 @@ web/
 
 - `.md` 来源走同一套渲染器，页面顶部加“来源资料”标识与返回首页链接；`#锚点` 能在来源页内跳转。
 - 非 Markdown 来源（PDF、图片等）直接以原内容类型只读返回，浏览器可预览或下载。
+
+### 4.5 数学公式
+
+- 在 goldmark 解析前由 `prepareMath` 提取 `$...$`（行内）与 `$$...$$`（独立公式）片段，替换为纯字母数字占位符：LaTeX 中的 `\\`、`\{`、`_`、`*` 不会被 Markdown 转义或当作强调语法，解析后再注入 `<span class="math-inline|math-display" data-math-tex="...">`。
+- 行内 `$` 遵循防误判规则：开头 `$` 后不能是空白或 `$`，结尾 `$` 前不能是空白且后面不能紧跟数字或 `$`；形如 `$5`、`$100` 的金额不当作公式。行内代码与围栏代码块中的 `$` 不提取。
+- 浏览器端使用本地 vendored 的 KaTeX（`/static/katex/`，含字体与 `LICENSE`）由 `static/math.js` 渲染 `data-math-tex` 元素；htmx 局部换页后在 `htmx:afterSwap` 重新渲染新内容。未启用 JavaScript 时保留原始 TeX 文本作为回退；无法解析的公式由 KaTeX 显示错误源码而不阻断页面。
 
 ## 5. 前端与 htmx 交互
 

@@ -273,6 +273,12 @@ func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/css; charset=utf-8")
 	} else if strings.HasSuffix(cleaned, ".js") {
 		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+	} else if strings.HasSuffix(cleaned, ".woff2") {
+		w.Header().Set("Content-Type", "font/woff2")
+	} else if strings.HasSuffix(cleaned, ".woff") {
+		w.Header().Set("Content-Type", "font/woff")
+	} else if strings.HasSuffix(cleaned, ".ttf") {
+		w.Header().Set("Content-Type", "font/ttf")
 	}
 	http.ServeContent(w, r, path.Base(cleaned), modTime(info), bytes.NewReader(data))
 }

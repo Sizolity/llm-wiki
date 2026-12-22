@@ -127,3 +127,64 @@ func TestRenderMarkdownDeduplicatesHeadingIDs(t *testing.T) {
 		t.Fatalf("html missing deduped ids:\n%s", html)
 	}
 }
+
+func TestRenderMarkdownMathPreservesLatexAndSkipsCode(t *testing.T) {
+	md := []byte(`# 公式 $x_1$ 测试
+
+行内 $a_*b* + c_{1}$，金额 $5 和 $10 与 $100。
+
+$$
+\begin{aligned}
+a_{1} &= b \\
+c &= d\tag{1.1}
+\end{aligned}
+$$
+
+行内代码 ` + "`$not_math$`" + ` 保留。
+
+` + "```" + `
+$not_math_block$
+` + "```" + `
+`)
+	info, html, err := RenderMarkdown("wiki/math.md", md)
+	if err != nil {
+		t.Fatalf("RenderMarkdown: %v", err)
+	}
+	if info.Title != "公式 x_1 测试" {
+		t.Fatalf("title = %q", info.Title)
+	}
+	if strings.Contains(info.PlainText, "WXMATHPH") {
+		t.Fatalf("plain text leaked placeholder: %q", info.PlainText)
+	}
+	wants := []string{
+		`class="math-inline" data-math-display="0" data-math-tex="a_*b* + c_{1}"`,
+		`class="math-display" data-math-display="1"`,
+		`\begin{aligned}`,
+		`a_{1} &amp;= b \\`,
+		`\tag{1.1}`,
+		`<code>$not_math$</code>`,
+		`$not_math_block$`,
+		`$5 和 $10 与 $100`,
+	}
+	for _, want := range wants {
+		if !strings.Contains(html, want) {
+			t.Errorf("html missing %q\n%s", want, html)
+		}
+	}
+	if strings.Contains(html, `data-math-tex="5`) {
+		t.Errorf("currency should not be parsed as math:\n%s", html)
+	}
+	if strings.Count(html, `data-math-tex=`) != 3 {
+		t.Errorf("expected exactly 3 math spans:\n%s", html)
+	}
+}
+
+func TestAnalyzeMarkdownExpandsMath(t *testing.T) {
+	info := AnalyzeMarkdown("wiki/math.md", []byte("## 定义 $a_{1}+b_{2}$\n\n正文 $x$。\n"))
+	if len(info.Headings) != 1 || info.Headings[0].Text != "定义 a_{1}+b_{2}" {
+		t.Fatalf("headings = %#v", info.Headings)
+	}
+	if strings.Contains(info.PlainText, "WXMATHPH") || !strings.Contains(info.PlainText, "a_{1}+b_{2}") {
+		t.Fatalf("plain text = %q", info.PlainText)
+	}
+}

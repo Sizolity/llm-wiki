@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"path"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/yuin/goldmark"
@@ -20,12 +21,210 @@ import (
 var mdParser = goldmark.New(goldmark.WithExtensions(extension.Table)).Parser()
 
 var (
-	schemeRe     = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*:`)
-	citationRe   = regexp.MustCompile(`\[\d+\]`)
-	h1Re         = regexp.MustCompile(`^#\s+(.+?)\s*#*\s*$`)
-	fenceStartRe = regexp.MustCompile("^\\s*(`{3,}|~{3,})")
-	slugRe       = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
+	schemeRe          = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*:`)
+	citationRe        = regexp.MustCompile(`\[\d+\]`)
+	h1Re              = regexp.MustCompile(`^#\s+(.+?)\s*#*\s*$`)
+	fenceStartRe      = regexp.MustCompile("^\\s*(`{3,}|~{3,})")
+	slugRe            = regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`)
+	mathPlaceholderRe = regexp.MustCompile(`WXMATHPH(\d{6})X`)
 )
+
+const (
+	mathPlaceholderPrefix = "WXMATHPH"
+	mathPlaceholderSuffix = "X"
+)
+
+// mathItem is a LaTeX span protected from Markdown parsing before rendering.
+type mathItem struct {
+	tex     string
+	display bool
+}
+
+func mathPlaceholder(i int) string {
+	return fmt.Sprintf("%s%06d%s", mathPlaceholderPrefix, i, mathPlaceholderSuffix)
+}
+
+// prepareMath replaces $...$ and $$...$$ spans with plain placeholders before
+// goldmark parses the document, so LaTeX backslashes, braces and underscores
+// are not consumed as Markdown escapes or emphasis. Dollar amounts such as
+// "$5" are left alone.
+func prepareMath(md []byte) ([]byte, []mathItem) {
+	s := string(md)
+	n := len(s)
+	var out strings.Builder
+	out.Grow(n)
+	var items []mathItem
+	i := 0
+	for i < n {
+		if i == 0 || s[i-1] == '\n' {
+			lineEnd := strings.IndexByte(s[i:], '\n')
+			end := n
+			if lineEnd >= 0 {
+				end = i + lineEnd
+			}
+			line := s[i:end]
+			if fence := fenceStartRe.FindString(line); fence != "" {
+				marker := strings.TrimSpace(fence)[0]
+				copyEnd := end
+				if copyEnd < n {
+					copyEnd++
+				}
+				out.WriteString(s[i:copyEnd])
+				i = copyEnd
+				for i < n {
+					ls := i
+					le := strings.IndexByte(s[i:], '\n')
+					e := n
+					if le >= 0 {
+						e = i + le
+					}
+					cl := e
+					if cl < n {
+						cl++
+					}
+					out.WriteString(s[ls:cl])
+					i = cl
+					trimmed := strings.TrimSpace(s[ls:e])
+					if len(trimmed) >= 3 && trimmed[0] == marker && strings.Trim(trimmed, string(marker)) == "" {
+						break
+					}
+				}
+				continue
+			}
+		}
+		c := s[i]
+		switch {
+		case c == '\\':
+			out.WriteByte(c)
+			if i+1 < n {
+				out.WriteByte(s[i+1])
+				i += 2
+			} else {
+				i++
+			}
+		case c == '`':
+			j := i
+			for j < n && s[j] == '`' {
+				j++
+			}
+			run := s[i:j]
+			if k := strings.Index(s[j:], run); k >= 0 {
+				end := j + k + len(run)
+				out.WriteString(s[i:end])
+				i = end
+			} else {
+				out.WriteString(run)
+				i = j
+			}
+		case c == '$' && i+1 < n && s[i+1] == '$':
+			if j := strings.Index(s[i+2:], "$$"); j >= 0 {
+				end := i + 2 + j
+				tex := strings.TrimSpace(s[i+2 : end])
+				if tex != "" {
+					out.WriteString(mathPlaceholder(len(items)))
+					items = append(items, mathItem{tex: tex, display: true})
+					i = end + 2
+					continue
+				}
+			}
+			out.WriteString("$$")
+			i += 2
+		case c == '$':
+			if tex, end, ok := scanInlineMath(s, i); ok {
+				out.WriteString(mathPlaceholder(len(items)))
+				items = append(items, mathItem{tex: tex, display: false})
+				i = end
+				continue
+			}
+			out.WriteByte('$')
+			i++
+		default:
+			out.WriteByte(c)
+			i++
+		}
+	}
+	return []byte(out.String()), items
+}
+
+func scanInlineMath(s string, start int) (string, int, bool) {
+	n := len(s)
+	j := start + 1
+	if j >= n {
+		return "", 0, false
+	}
+	c := s[j]
+	if c == ' ' || c == '\t' || c == '\n' || c == '$' {
+		return "", 0, false
+	}
+	// Reject currency amounts like "$5 " or "$1,200.50 ".
+	if c >= '0' && c <= '9' {
+		k := j
+		for k < n && ((s[k] >= '0' && s[k] <= '9') || s[k] == ',' || s[k] == '.') {
+			k++
+		}
+		if k < n && (s[k] == ' ' || s[k] == '\t' || s[k] == '\n') {
+			return "", 0, false
+		}
+	}
+	for k := j; k < n; k++ {
+		switch s[k] {
+		case '\n':
+			return "", 0, false
+		case '\\':
+			if k+1 >= n || s[k+1] == '\n' {
+				return "", 0, false
+			}
+			k++
+		case '$':
+			if k == j || s[k-1] == ' ' || s[k-1] == '\t' {
+				continue
+			}
+			if k+1 < n && ((s[k+1] >= '0' && s[k+1] <= '9') || s[k+1] == '$') {
+				continue
+			}
+			tex := strings.TrimSpace(s[start+1 : k])
+			if tex == "" {
+				return "", 0, false
+			}
+			return tex, k + 1, true
+		}
+	}
+	return "", 0, false
+}
+
+func expandMathPlaceholders(s string, items []mathItem) string {
+	if len(items) == 0 || !strings.Contains(s, mathPlaceholderPrefix) {
+		return s
+	}
+	return mathPlaceholderRe.ReplaceAllStringFunc(s, func(m string) string {
+		idx, err := strconv.Atoi(m[len(mathPlaceholderPrefix) : len(m)-len(mathPlaceholderSuffix)])
+		if err != nil || idx < 0 || idx >= len(items) {
+			return m
+		}
+		return items[idx].tex
+	})
+}
+
+func injectMath(html string, items []mathItem) string {
+	if len(items) == 0 || !strings.Contains(html, mathPlaceholderPrefix) {
+		return html
+	}
+	return mathPlaceholderRe.ReplaceAllStringFunc(html, func(m string) string {
+		idx, err := strconv.Atoi(m[len(mathPlaceholderPrefix) : len(m)-len(mathPlaceholderSuffix)])
+		if err != nil || idx < 0 || idx >= len(items) {
+			return m
+		}
+		it := items[idx]
+		class := "math-inline"
+		display := "0"
+		if it.display {
+			class = "math-display"
+			display = "1"
+		}
+		escaped := stdhtml.EscapeString(it.tex)
+		return `<span class="` + class + `" data-math-display="` + display + `" data-math-tex="` + escaped + `">` + escaped + `</span>`
+	})
+}
 
 // DocInfo is metadata extracted from a single Markdown document.
 type DocInfo struct {
@@ -46,8 +245,9 @@ type resolvedLink struct {
 
 // AnalyzeMarkdown parses Markdown and extracts metadata without rendering HTML.
 func AnalyzeMarkdown(sourcePath string, md []byte) DocInfo {
-	doc := mdParser.Parse(text.NewReader(md))
-	prep := prepareDocument(doc, md, sourcePath)
+	processed, math := prepareMath(md)
+	doc := mdParser.Parse(text.NewReader(processed))
+	prep := prepareDocument(doc, processed, sourcePath, math)
 
 	title := ""
 	if len(prep.headings) > 0 && prep.headings[0].Level == 1 {
@@ -58,7 +258,7 @@ func AnalyzeMarkdown(sourcePath string, md []byte) DocInfo {
 	}
 
 	summary := extractSummary(md)
-	plain := strings.Join(strings.Fields(extractPlainText(doc, md)), " ")
+	plain := strings.Join(strings.Fields(extractPlainText(doc, processed, math)), " ")
 
 	return DocInfo{
 		Title:     title,
@@ -71,15 +271,16 @@ func AnalyzeMarkdown(sourcePath string, md []byte) DocInfo {
 
 // RenderMarkdown converts Markdown to HTML using the wiki rendering rules.
 func RenderMarkdown(sourcePath string, md []byte) (DocInfo, string, error) {
-	doc := mdParser.Parse(text.NewReader(md))
-	prep := prepareDocument(doc, md, sourcePath)
+	processed, math := prepareMath(md)
+	doc := mdParser.Parse(text.NewReader(processed))
+	prep := prepareDocument(doc, processed, sourcePath, math)
 
 	info := DocInfo{
 		Title:     strings.TrimSuffix(path.Base(sourcePath), ".md"),
 		Headings:  prep.headings,
 		OutPages:  prep.outPages,
 		Summary:   extractSummary(md),
-		PlainText: strings.Join(strings.Fields(extractPlainText(doc, md)), " "),
+		PlainText: strings.Join(strings.Fields(extractPlainText(doc, processed, math)), " "),
 	}
 	if len(prep.headings) > 0 && prep.headings[0].Level == 1 {
 		info.Title = prep.headings[0].Text
@@ -89,6 +290,7 @@ func RenderMarkdown(sourcePath string, md []byte) (DocInfo, string, error) {
 		sourcePath: sourcePath,
 		headingIDs: prep.headingIDs,
 		blocked:    prep.blocked,
+		math:       math,
 	}
 	g := goldmark.New(
 		goldmark.WithExtensions(extension.Table),
@@ -98,10 +300,10 @@ func RenderMarkdown(sourcePath string, md []byte) (DocInfo, string, error) {
 	)
 
 	var buf bytes.Buffer
-	if err := g.Renderer().Render(&buf, md, doc); err != nil {
+	if err := g.Renderer().Render(&buf, processed, doc); err != nil {
 		return info, "", fmt.Errorf("render markdown: %w", err)
 	}
-	return info, addCitationMarks(buf.String()), nil
+	return info, injectMath(addCitationMarks(buf.String()), math), nil
 }
 
 type preparedDoc struct {
@@ -111,7 +313,7 @@ type preparedDoc struct {
 	outPages   []string
 }
 
-func prepareDocument(doc ast.Node, source []byte, sourcePath string) preparedDoc {
+func prepareDocument(doc ast.Node, source []byte, sourcePath string, math []mathItem) preparedDoc {
 	prep := preparedDoc{
 		headingIDs: map[ast.Node]string{},
 		blocked:    map[ast.Node]bool{},
@@ -125,7 +327,7 @@ func prepareDocument(doc ast.Node, source []byte, sourcePath string) preparedDoc
 		}
 		switch node := n.(type) {
 		case *ast.Heading:
-			text := plainText(node, source)
+			text := expandMathPlaceholders(plainText(node, source), math)
 			if text == "" {
 				text = "section"
 			}
@@ -247,7 +449,7 @@ func plainText(n ast.Node, source []byte) string {
 	return strings.TrimSpace(b.String())
 }
 
-func extractPlainText(doc ast.Node, source []byte) string {
+func extractPlainText(doc ast.Node, source []byte, math []mathItem) string {
 	var b strings.Builder
 	_ = ast.Walk(doc, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
@@ -264,7 +466,7 @@ func extractPlainText(doc ast.Node, source []byte) string {
 		}
 		return ast.WalkContinue, nil
 	})
-	return b.String()
+	return expandMathPlaceholders(b.String(), math)
 }
 
 func extractSummary(md []byte) string {
@@ -311,6 +513,7 @@ type customRenderer struct {
 	sourcePath string
 	headingIDs map[ast.Node]string
 	blocked    map[ast.Node]bool
+	math       []mathItem
 }
 
 func (c *customRenderer) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
@@ -375,7 +578,7 @@ func (c *customRenderer) renderImage(w util.BufWriter, source []byte, node ast.N
 		return ast.WalkContinue, nil
 	}
 	n := node.(*ast.Image)
-	alt := plainText(n, source)
+	alt := expandMathPlaceholders(plainText(n, source), c.math)
 	if c.blocked[n] {
 		_, _ = w.WriteString(`<span class="blocked-image">`)
 		_, _ = w.WriteString(stdhtml.EscapeString(alt))

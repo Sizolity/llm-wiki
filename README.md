@@ -64,7 +64,7 @@ python scripts/init.py
 
 ## Web 只读渲染
 
-`web/` 是独立的 Go 模块，只读地把 `wiki/` 渲染成网页（`net/http` + `goldmark` + `html/template` + 本地 vendored htmx）。不写任何文件、不生成 `index.md` / `log.md`、没有编辑入口；内容文件变化后刷新页面即可见。
+`web/` 是独立的 Go 模块，只读地把 `wiki/` 与 `sources/` 渲染成网页（`net/http` + `goldmark` + `html/template` + 本地 vendored 的 htmx 与 KaTeX）。不写任何文件、不生成 `index.md` / `log.md`、没有编辑入口；内容文件变化后刷新页面即可见。Markdown 中的 `$...$` / `$$...$$` 公式在服务端先提取保护、再由浏览器端 KaTeX 渲染，不依赖 CDN。
 
 ```bash
 cd web
