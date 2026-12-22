@@ -23,7 +23,7 @@
 ├── log.md            # 可读视图：操作日志（生成物，不提交）
 ├── inbox/            # 待处理素材，处理后清空
 ├── wiki/             # 知识页面
-├── sources/          # 原始资料，只读
+├── sources/          # 原始资料，只读（书籍按 sources/<book-slug>/ 文件夹管理，见 AGENT.md §5.7）
 ├── assets/           # 图片与附件
 ├── scripts/          # 初始化、校验、视图脚本
 │   └── pdf/          # PDF 提取工具包（oxr_pipeline.py、_v2/、oxr_src/、oxr_local/、tools/，以及本地 models/ 与 .venv_*）
@@ -81,6 +81,8 @@ go test ./...
 - `--mode oxr|hybrid|v2`：全量 OXR / v2 打底 + OXR 复杂页精修 / 仅 RapidDoc v2。
 - `--engine local|vllm|api`：本地 GPU / 远端 vLLM / 官方 API（默认免费镜像；无本地 GPU 时可用）。
 - `--profile paper|math_book|book_scan|notes_thesis|exam_paper|code_tech|form_single|default`：按文档类型选择参数预设（`auto` = `math_book`）。
+
+书籍类来源按整本书建立 `sources/<book-slug>/` 文件夹：原件放根目录，提取稿按目录与章节结构拆分为多份 md（`chapters/` 与 `reference/`），全书共享图片统一放在根下的 `images/`；不要把整本书写成单个 md 或散放在 `sources/` 根目录（完整规则见 `AGENT.md` §5.7）。
 
 模型权重（`scripts/pdf/models/OXR-1.0/`）、虚拟环境（`scripts/pdf/.venv_oxr/`、`scripts/pdf/.venv_doc/`）为本地目录，已由 `.gitignore` 排除，不纳入版本控制。提取中间产物默认写入系统临时目录的一次性目录（可用 `--out` 指定），整理完成后删除，不在仓库内保留固定 `out/`。安装步骤、路线选择、命令示例与限制见 [`docs/pdf-ingest.md`](./docs/pdf-ingest.md)。
 

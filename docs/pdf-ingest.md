@@ -182,12 +182,15 @@ scripts/pdf/.venv_oxr/Scripts/python.exe scripts/pdf/oxr_pipeline.py sources/pap
 
 ## 6. 与 wiki 录入流程衔接
 
-1. 把 PDF 原件放入 `sources/<slug>.pdf`（原件只读，不改写；与 `AGENT.md` §5.1 的二进制来源命名一致）。
-2. 运行 `scripts/pdf/oxr_pipeline.py`（通常省略 `--out`，让中间产物落在系统临时目录）。Agent 读取输出的 Markdown 与图片，按 `AGENT.md` 写作并整理为 `wiki/<slug>.md` 等页面。
-3. 若提取文本需要作为长期文本来源保存，可另存为 `sources/<slug>.md`，并在页面 `## 参考` 中用 `c-` 指向它（`c-` 也可以直接指向 `sources/<slug>.pdf`；页内锚点只适用于 `.md` 来源）。
-4. 页面实际引用的插图复制到 `assets/<slug>.<ext>`，按页面规范用 `i-` 引用；未被页面引用的提取产物不进入 `assets/`。
-5. 整理完成后删除临时输出目录；中间产物不提交、不在仓库根目录保留固定 `out/`。
-6. 按普通流程 `git add` / `git commit`（前缀 `ingest:` 或 `chore:` 等）。
+书籍按整本书文件夹管理（完整规则见 `AGENT.md` §5.7）。简要流程：
+
+1. 把 PDF 原件放入 `sources/<book-slug>/<原文件名>.pdf`（原件只读，不改写；单篇文章/文档仍可使用 `sources/<slug>.md` 或原扩展名文件）。
+2. 运行 `scripts/pdf/oxr_pipeline.py`（通常省略 `--out`，让中间产物落在系统临时目录）。整本书可按页码或章节分批处理，并结合页面内容选择 profile（如 `form_single` 用于前置页/表格模板，`math_book` 用于公式密集页，`code_tech` 用于代码页，`paper`/`book_scan` 用于插图页与一般正文）。
+3. 按原书目录与内容结构整理提取稿：前置内容放 `chapters/00-front-matter.md`，正文章节放 `chapters/NN-<chapter-slug>.md`，术语表、软件说明、附录表格、索引等放 `reference/`；章节 md 开头保留来源与页码范围注释，正文保留 `<!-- page N -->` 页标记；全书共享图片放书籍文件夹根下的 `images/`，章节 md 用相对路径 `../images/<file>` 引用。
+4. Agent 阅读提取出的章节/参考稿，按 `AGENT.md` 写作并整理为 `wiki/<slug>.md` 等页面。引用书籍内容时 `c-` 指向对应章节/参考 md（也可以直接指向 `sources/<book-slug>/` 下的原件 PDF），不要指向整本书的单一大 md；页内锚点只适用于 `.md` 来源。
+5. 页面实际引用的插图复制到 `assets/<slug>.<ext>`，按页面规范用 `i-` 引用；未被页面引用的提取产物不进入 `assets/`。需要保留交叉校验结论时，在书籍文件夹写简短的 `extraction.md`，不提交原始中间产物。
+6. 整理完成后删除临时输出目录；中间产物不提交、不在仓库根目录保留固定 `out/`。
+7. 按普通流程 `git add` / `git commit`（前缀 `ingest:` 或 `update:` / `chore:` 等）。
 
 ## 7. 已知限制与注意事项
 
