@@ -6,13 +6,13 @@
 
 # The Black-Scholes-Merton Model
 
-In the early 1970s, Fischer Black, Myron Scholes, and Robert Merton achieved a major breakthrough in the pricing of European stock options.$^{1}$ This was the development of what has become known as the Black–Scholes–Merton (or Black–Scholes) model. The model has had a huge influence on the way that traders price and hedge derivatives. In 1997, the importance of the model was recognized when Robert Merton and Myron Scholes were awarded the Nobel prize for economics. Sadly, Fischer Black died in 1995; otherwise he too would undoubtedly have been one of the recipients of this prize.
+In the early 1970s, Fischer Black, Myron Scholes, and Robert Merton achieved a major breakthrough in the pricing of European stock options.[^1] This was the development of what has become known as the Black–Scholes–Merton (or Black–Scholes) model. The model has had a huge influence on the way that traders price and hedge derivatives. In 1997, the importance of the model was recognized when Robert Merton and Myron Scholes were awarded the Nobel prize for economics. Sadly, Fischer Black died in 1995; otherwise he too would undoubtedly have been one of the recipients of this prize.
 
 How did Black, Scholes, and Merton make their breakthrough? Previous researchers had made the similar assumptions and had correctly calculated the expected payoff from a European option. However, as explained in Section 13.2, it is difficult to know the correct discount rate to use for this payoff. Black and Scholes used the capital asset pricing model (see the appendix to Chapter 3) to determine a relationship between the market’s required return on the option and the required return on the stock. This was not easy because the relationship depends on both the stock price and time. Merton’s approach was different from that of Black and Scholes. It involved setting up a riskless portfolio consisting of the option and the underlying stock and arguing that the return on the portfolio over a short period of time must be the risk-free return. This is similar to what we did in Section 13.1—but more complicated because the portfolio changes continuously through time. Merton’s approach was more general than that of Black and Scholes because it did not rely on the assumptions of the capital asset pricing model.
 
 This chapter covers Merton’s approach to deriving the Black–Scholes–Merton model. It explains how volatility can be either estimated from historical data or implied from option prices using the model. It shows how the risk-neutral valuation argument introduced in Chapter 13 can be used. It also shows how the Black–Scholes–Merton model can be extended to deal with European call and put options on dividend-paying stocks and presents some results on the pricing of American call options on dividend-paying stocks.
 
-[^7]: $^{1}$ See F. Black and M. Scholes, “The Pricing of Options and Corporate Liabilities,” Journal of Political Economy, 81 (May/June 1973): 637–59; R.C. Merton, “Theory of Rational Option Pricing,” Bell Journal of Economics and Management Science, 4 (Spring 1973): 141–83.
+[^1]: See F. Black and M. Scholes, “The Pricing of Options and Corporate Liabilities,” Journal of Political Economy, 81 (May/June 1973): 637–59; R.C. Merton, “Theory of Rational Option Pricing,” Bell Journal of Economics and Management Science, 4 (Spring 1973): 141–83.
 
 <!-- page 345 -->
 
@@ -95,7 +95,7 @@ $$
 E(S_{T})=S_{0}e^{\mu T}\tag{15.4}
 $$
 
-This fits in with the definition of $\mu$ as the expected rate of return. The variance $\text{var}(S_{T})$ of $S_{T}$, can be shown to be given by $^{2}$
+This fits in with the definition of $\mu$ as the expected rate of return. The variance $\text{var}(S_{T})$ of $S_{T}$, can be shown to be given by [^2]
 
 $$
 \text{var}(S_{T})=S_{0}^{2}e^{2\mu T}(e^{\sigma^2T}-1)\tag{15.5}
@@ -115,7 +115,7 @@ The standard deviation of the stock price in 1 year is $\sqrt{103.54}$, or 10.18
 
 The lognormal property of stock prices can be used to provide information on the probability distribution of the continuously compounded rate of return earned on a stock between times $0$ and $T$. If we define the continuously compounded rate of return
 
-[^15]: $^{2}$ See Technical Note 2 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a proof of the results in equations (15.4) and (15.5). For a more extensive discussion of the properties of the lognormal distribution, see J. Aitchison and J. A. C. Brown, The Lognormal Distribution. Cambridge University Press, 1966.
+[^2]: See Technical Note 2 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a proof of the results in equations (15.4) and (15.5). For a more extensive discussion of the properties of the lognormal distribution, see J. Aitchison and J. A. C. Brown, The Lognormal Distribution. Cambridge University Press, 1966.
 
 <!-- page 347 -->
 
@@ -171,7 +171,7 @@ $$
 
 and, as indicated in equation (15.7), the expected value $E(x)$ of $x$ is $\mu-\sigma^{2}/2$.
 
-The reason why the expected continuously compounded return is different from $\mu$ is subtle, but important. Suppose we consider a very large number of very short periods of time of length $\Delta t$. Define $S_{i}$ as the stock price at the end of the $i$th interval and $\Delta S_{i}$ as $S_{i+1}-S_{i}$. Under the assumptions we are making for stock price behavior, the average of the returns on the stock in each interval is close to $\mu$. In other words, $\mu\Delta t$ is close to the arithmetic mean of the $\Delta S_{i}/S_{i}$. However, the expected return over the whole period covered by the data, expressed with a compounding interval of $\Delta t$, is close to $\mu-\sigma^{2}/2$, not $\mu$.$^{3}$ Business Snapshot 15.1 provides a numerical example concerning the mutual fund industry to illustrate why this is so.
+The reason why the expected continuously compounded return is different from $\mu$ is subtle, but important. Suppose we consider a very large number of very short periods of time of length $\Delta t$. Define $S_{i}$ as the stock price at the end of the $i$th interval and $\Delta S_{i}$ as $S_{i+1}-S_{i}$. Under the assumptions we are making for stock price behavior, the average of the returns on the stock in each interval is close to $\mu$. In other words, $\mu\Delta t$ is close to the arithmetic mean of the $\Delta S_{i}/S_{i}$. However, the expected return over the whole period covered by the data, expressed with a compounding interval of $\Delta t$, is close to $\mu-\sigma^{2}/2$, not $\mu$.[^3] Business Snapshot 15.1 provides a numerical example concerning the mutual fund industry to illustrate why this is so.
 
 For another explanation of what is going on, we start with equation (15.4):
 
@@ -202,7 +202,7 @@ $$
 A 1-standard-deviation move in the stock price in 1 week is therefore $50\times0.0416=2.08$.
 Uncertainty about a future stock price, as measured by its standard deviation, increases—at least approximately—with the square root of how far ahead we are looking. For example, the standard deviation of the stock price in 4 weeks is approximately twice the standard deviation in 1 week.
 
-[^16]: $^{3}$ The arguments in this section show that the term “expected return” is ambiguous. It can refer either to $\mu$ or to $\mu-\sigma^{2}/2$. Unless otherwise stated, it will be used to refer to $\mu$ throughout this book.
+[^3]: The arguments in this section show that the term “expected return” is ambiguous. It can refer either to $\mu$ or to $\mu-\sigma^{2}/2$. Unless otherwise stated, it will be used to refer to $\mu$ throughout this book.
 
 <!-- page 349 -->
 
@@ -262,7 +262,7 @@ $$
 s=\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}u_{i}^{2}-\frac{1}{n(n-1)}\left(\sum_{i=1}^{n}u_{i}\right)^{2}}
 $$
 
-where $\bar{u}$ is the mean of the $u_{i}$. $^{4}$
+where $\bar{u}$ is the mean of the $u_{i}$. [^4]
 
 From equation (15.2), the standard deviation of the $u_{i}$ is $\sigma\sqrt{\tau}$. The variable $s$ is therefore an estimate of $\sigma\sqrt{\tau}$. It follows that $\sigma$ itself can be estimated as $\hat{\sigma}$, where
 
@@ -308,7 +308,7 @@ $$
 u_{i}=\ln\frac{S_{i}}{S_{i-1}}
 $$
 
-[^20]: $^{4}$ The mean $\bar{u}$ is often assumed to be zero when estimates of historical volatilities are made.
+[^4]: The mean $\bar{u}$ is often assumed to be zero when estimates of historical volatilities are made.
 
 <!-- page 351 -->
 
@@ -377,9 +377,9 @@ This means that the slope of the line representing the relationship between $c$ 
 
 Suppose, for example, that the stock price increases by $10$ cents. The option price will increase by $4$ cents and the $40\times0.1=\$4$ gain on the shares is equal to the $100\times0.04=\$4$ loss on the short option position.
 
-There is one important difference between the Black–Scholes–Merton analysis and our analysis using a binomial model in Chapter 13. In Black–Scholes–Merton, the position in the stock and the derivative is riskless for only a very short period of time. (Theoretically, it remains riskless only for an instantaneously short period of time.) To remain riskless, it must be adjusted, or rebalanced, frequently.$^{5}$ For example, the relationship between $\Delta c$ and $\Delta S$ in our example might change from $\Delta c=0.4\Delta S$ today to $\Delta c=0.5\Delta S$ tomorrow. This would mean that, in order to maintain the riskless position, an extra 10 shares would have to be purchased for each 100 call options sold. It is nevertheless true that the return from the riskless portfolio in any very short period of time must be the risk-free interest rate. This is the key element in the Black–Scholes–Merton analysis and leads to their pricing formulas.
+There is one important difference between the Black–Scholes–Merton analysis and our analysis using a binomial model in Chapter 13. In Black–Scholes–Merton, the position in the stock and the derivative is riskless for only a very short period of time. (Theoretically, it remains riskless only for an instantaneously short period of time.) To remain riskless, it must be adjusted, or rebalanced, frequently.[^5] For example, the relationship between $\Delta c$ and $\Delta S$ in our example might change from $\Delta c=0.4\Delta S$ today to $\Delta c=0.5\Delta S$ tomorrow. This would mean that, in order to maintain the riskless position, an extra 10 shares would have to be purchased for each 100 call options sold. It is nevertheless true that the return from the riskless portfolio in any very short period of time must be the risk-free interest rate. This is the key element in the Black–Scholes–Merton analysis and leads to their pricing formulas.
 
-[^10]: $^{5}$ We discuss the rebalancing of portfolios in more detail in Chapter 19.
+[^5]: We discuss the rebalancing of portfolios in more detail in Chapter 19.
 
 <!-- page 354 -->
 
@@ -645,7 +645,7 @@ $$
 
 The function $N(x)$ is the cumulative probability distribution function for a variable with a standard normal distribution. In other words, it is the probability that a variable with a standard normal distribution will be less than $x$. It is illustrated in Figure 15.3. The remaining variables should be familiar. The variables $c$ and $p$ are the European call and European put price, $S_{0}$ is the stock price at time zero, $K$ is the strike price, $r$ is the continuously compounded risk-free rate, $\sigma$ is the stock price volatility, and $T$ is the time to maturity of the option.
 
-One way of deriving the Black–Scholes–Merton formulas is by solving the differential equation (15.16) subject to the boundary condition mentioned in Section 15.6.$^{6}$ (See Problem 15.17 to prove that the call price in equation (15.20) satisfies the differential equation.) Another approach is to use risk-neutral valuation. Consider a European call option. The expected value of the option at maturity in a risk-neutral world is
+One way of deriving the Black–Scholes–Merton formulas is by solving the differential equation (15.16) subject to the boundary condition mentioned in Section 15.6.[^6] (See Problem 15.17 to prove that the call price in equation (15.20) satisfies the differential equation.) Another approach is to use risk-neutral valuation. Consider a European call option. The expected value of the option at maturity in a risk-neutral world is
 
 $$
 \hat{E}[\max(S_{T}-K,0)]
@@ -657,7 +657,7 @@ $$
 c=e^{-rT}\hat{E}[\max(S_{T}-K,0)]\tag{15.22}
 $$
 
-[^11]: $^{6}$ The differential equation gives the call and put prices at a general time $t$. For example, the call price that satisfies the differential equation is $c=SN(d_{1})-Ke^{-r(T-t)}N(d_{2})$, where
+[^6]: The differential equation gives the call and put prices at a general time $t$. For example, the call price that satisfies the differential equation is $c=SN(d_{1})-Ke^{-r(T-t)}N(d_{2})$, where
 
 $$
 d_{1}=\frac{\ln(S/K)+(r+\sigma^{2}/2)(T-t)}{\sigma\sqrt{T-t}}
@@ -796,11 +796,11 @@ Ignoring the time value of money, the stock price has to rise by $2.76 for the p
 
 The exercise of a regular call option on a company has no effect on the number of the company’s shares outstanding. If the writer of the option does not own the company’s shares, he or she must buy them in the market in the usual way and then sell them to the option holder for the strike price. As explained in Chapter 10, warrants and employee stock options are different from regular call options in that exercise leads to the company issuing more shares and then selling them to the option holder for the strike price. As the strike price is less than the market price, this dilutes the interest of the existing shareholders.
 
-How should potential dilution affect the way we value outstanding warrants and employee stock options? The answer is that it should not! Assuming markets are efficient the stock price will reflect potential dilution from all outstanding warrants and employee stock options. This is explained in Business Snapshot 15.3.$^{7}$
+How should potential dilution affect the way we value outstanding warrants and employee stock options? The answer is that it should not! Assuming markets are efficient the stock price will reflect potential dilution from all outstanding warrants and employee stock options. This is explained in Business Snapshot 15.3.[^7]
 
 Consider next the situation a company is in when it is contemplating a new issue of warrants (or employee stock options). We suppose that the company is interested in calculating the cost of the issue assuming that there are no compensating benefits. We assume that the company has $N$ shares worth $S_{0}$ each and the number of new options contemplated is $M$, with each option giving the holder the right to buy one share for $K$. The value of the company today is $NS_{0}$. This value does not change as a result of the warrant issue. Suppose that without the warrant issue the share price will be $S_{T}$ at the warrant's maturity. This means that (with or without the warrant issue) the total value of the equity and the warrants at time $T$ will $NS_{T}$. If the warrants are exercised, there is a cash inflow from the strike price increasing this to $NS_{T}+MK$. This value is distributed
 
-[^16]: 7 Analysts sometimes assume that the sum of the values of the warrants and the equity (rather than just the value of the equity) is lognormal. The result is a Black–Scholes type of equation for the value of the warrant in terms of the value of the warrant. See Technical Note 3 at www.rotman.utoronto.ca/~hull/TechnicalNotes for an explanation of this model.
+[^7]: Analysts sometimes assume that the sum of the values of the warrants and the equity (rather than just the value of the equity) is lognormal. The result is a Black–Scholes type of equation for the value of the warrant in terms of the value of the warrant. See Technical Note 3 at www.rotman.utoronto.ca/~hull/TechnicalNotes for an explanation of this model.
 
 <!-- page 363 -->
 
@@ -859,15 +859,15 @@ Assuming the market perceives no benefits from the warrant issue, we expect the 
 
 # 15.11 IMPLIED VOLATILITIES
 
-The one parameter in the Black–Scholes–Merton pricing formulas that cannot be directly observed is the volatility of the stock price. In Section 15.4, we discussed how this can be estimated from a history of the stock price. In practice, traders usually work with what are known as implied volatilities. These are the volatilities implied by option prices observed in the market.$^{8}$
+The one parameter in the Black–Scholes–Merton pricing formulas that cannot be directly observed is the volatility of the stock price. In Section 15.4, we discussed how this can be estimated from a history of the stock price. In practice, traders usually work with what are known as implied volatilities. These are the volatilities implied by option prices observed in the market.[^8]
 
-To illustrate how implied volatilities are calculated, suppose that the value of a European call option on a non-dividend-paying stock is 1.875 when $S_{0}=21$, $K=20$, $r=0.1$, and $T=0.25$. The implied volatility is the value of $\sigma$ that, when substituted into equation (15.20), gives $c=1.875$. Unfortunately, it is not possible to invert equation (15.20) so that $\sigma$ is expressed as a function of $S_{0}$, $K$, $r$, $T$, and $c$. However, an iterative search procedure can be used to find the implied $\sigma$. For example, we can start by trying $\sigma=0.20$. This gives a value of $c$ equal to 1.76, which is too low. Because $c$ is an increasing function of $\sigma$, a higher value of $\sigma$ is required. We can next try a value of 0.30 for $\sigma$. This gives a value of $c$ equal to 2.10, which is too high and means that $\sigma$ must lie between 0.20 and 0.30. Next, a value of 0.25 can be tried for $\sigma$. This also proves to be too high, showing that $\sigma$ lies between 0.20 and 0.25. Proceeding in this way, we can halve the range for $\sigma$ at each iteration and the correct value of $\sigma$ can be calculated to any required accuracy.$^{9}$ In this example, the implied volatility is 0.235, or 23.5%, per annum. A similar procedure can be used in conjunction with binomial trees to find implied volatilities for American options.
+To illustrate how implied volatilities are calculated, suppose that the value of a European call option on a non-dividend-paying stock is 1.875 when $S_{0}=21$, $K=20$, $r=0.1$, and $T=0.25$. The implied volatility is the value of $\sigma$ that, when substituted into equation (15.20), gives $c=1.875$. Unfortunately, it is not possible to invert equation (15.20) so that $\sigma$ is expressed as a function of $S_{0}$, $K$, $r$, $T$, and $c$. However, an iterative search procedure can be used to find the implied $\sigma$. For example, we can start by trying $\sigma=0.20$. This gives a value of $c$ equal to 1.76, which is too low. Because $c$ is an increasing function of $\sigma$, a higher value of $\sigma$ is required. We can next try a value of 0.30 for $\sigma$. This gives a value of $c$ equal to 2.10, which is too high and means that $\sigma$ must lie between 0.20 and 0.30. Next, a value of 0.25 can be tried for $\sigma$. This also proves to be too high, showing that $\sigma$ lies between 0.20 and 0.25. Proceeding in this way, we can halve the range for $\sigma$ at each iteration and the correct value of $\sigma$ can be calculated to any required accuracy.[^9] In this example, the implied volatility is 0.235, or 23.5%, per annum. A similar procedure can be used in conjunction with binomial trees to find implied volatilities for American options.
 
 Implied volatilities are used to monitor the market’s opinion about the volatility of a particular stock. Whereas historical volatilities (see Section 15.4) are backward looking, implied volatilities are forward looking. Traders often quote the implied volatility of an option rather than its price. This is convenient because the implied volatility tends to be less variable than the option price. As will be explained in Chapter 20, the implied
 
-[^8]: $^{8}$ Implied volatilities for European and American options can be calculated using DerivaGem.
+[^8]: Implied volatilities for European and American options can be calculated using DerivaGem.
 
-[^9]: $^{9}$ This method is presented for illustration. Other more powerful methods, such as the Newton–Raphson method, are often used in practice (see footnote 3 of Chapter 4).
+[^9]: This method is presented for illustration. Other more powerful methods, such as the Newton–Raphson method, are often used in practice (see footnote 3 of Chapter 4).
 
 <!-- page 365 -->
 
@@ -879,7 +879,7 @@ volatilities of actively traded options are used by traders to estimate appropri
 
 # The VIX Index
 
-The CBOE publishes indices of implied volatility. The most popular index, the SPX VIX, is an index of the implied volatility of 30-day options on the S&P 500 calculated from a wide range of calls and puts.$^{10}$ It is sometimes referred to as the “fear factor.” An index value of 15 indicates that the implied volatility of 30-day options on the S&P 500 is estimated as 15%. Information on the way the index is calculated is in Section 26.15. Trading in futures on the VIX started in 2004 and trading in options on the VIX started in 2006. One contract is on 1,000 times the index.
+The CBOE publishes indices of implied volatility. The most popular index, the SPX VIX, is an index of the implied volatility of 30-day options on the S&P 500 calculated from a wide range of calls and puts.[^10] It is sometimes referred to as the “fear factor.” An index value of 15 indicates that the implied volatility of 30-day options on the S&P 500 is estimated as 15%. Information on the way the index is calculated is in Section 26.15. Trading in futures on the VIX started in 2004 and trading in options on the VIX started in 2006. One contract is on 1,000 times the index.
 
 # Example 15.8
 
@@ -887,17 +887,17 @@ Suppose that a trader buys an April futures contract on the VIX when the futures
 
 A trade involving futures or options on the S&P 500 is a bet on both the future level of the S&P 500 and the volatility of the S&P 500. By contrast, a futures or options contract on the VIX is a bet only on volatility. Figure 15.4 shows the VIX index between January 2004 and June 2013. Between 2004 and mid-2007 it tended to stay between 10 and 20. It reached 30 during the second half of 2007 and a record 80 in October and November 2008 after Lehman's bankruptcy. By early 2010, it had declined to a more normal levels, but it spiked again in May 2010 and the second half of 2011 because of stresses and uncertainties in financial markets.
 
-[^8]: $^{10}$ Similarly, the VXN is an index of the volatility of the NASDAQ 100 index and the VXD is an index of the volatility of the Dow Jones Industrial Average.
+[^10]: Similarly, the VXN is an index of the volatility of the NASDAQ 100 index and the VXD is an index of the volatility of the Dow Jones Industrial Average.
 
 <!-- page 366 -->
 
 # 15.12 DIVIDENDS
 
-Up to now, we have assumed that the stock on which the option is written pays no dividends. In this section, we modify the Black–Scholes–Merton model to take account of dividends. We assume that the amount and timing of the dividends during the life of an option can be predicted with certainty. When options last for relatively short periods of time, this assumption is not too unreasonable. (For long-life options it is usual to assume that the dividend yield rather the dollar dividend payments are known. Options can then be valued as will be described in the Chapter 17.) The date on which the dividend is paid should be assumed to be the ex-dividend date. On this date the stock price declines by the amount of the dividend.$^{11}$
+Up to now, we have assumed that the stock on which the option is written pays no dividends. In this section, we modify the Black–Scholes–Merton model to take account of dividends. We assume that the amount and timing of the dividends during the life of an option can be predicted with certainty. When options last for relatively short periods of time, this assumption is not too unreasonable. (For long-life options it is usual to assume that the dividend yield rather the dollar dividend payments are known. Options can then be valued as will be described in the Chapter 17.) The date on which the dividend is paid should be assumed to be the ex-dividend date. On this date the stock price declines by the amount of the dividend.[^11]
 
 # European Options
 
-European options can be analyzed by assuming that the stock price is the sum of two components: a riskless component that corresponds to the known dividends during the life of the option and a risky component. The riskless component, at any given time, is the present value of all the dividends during the life of the option discounted from the ex-dividend dates to the present at the risk-free rate. By the time the option matures, the dividends will have been paid and the riskless component will no longer exist. The Black–Scholes–Merton formula is therefore correct if $S_{0}$ is equal to the risky component of the stock price and $\sigma$ is the volatility of the process followed by the risky component.$^{12}$
+European options can be analyzed by assuming that the stock price is the sum of two components: a riskless component that corresponds to the known dividends during the life of the option and a risky component. The riskless component, at any given time, is the present value of all the dividends during the life of the option discounted from the ex-dividend dates to the present at the risk-free rate. By the time the option matures, the dividends will have been paid and the riskless component will no longer exist. The Black–Scholes–Merton formula is therefore correct if $S_{0}$ is equal to the risky component of the stock price and $\sigma$ is the volatility of the process followed by the risky component.[^12]
 
 Operationally, this means that the Black–Scholes–Merton formulas can be used provided that the stock price is reduced by the present value of all the dividends during the life of the option, the discounting being done from the ex-dividend dates at the risk-free rate. As already mentioned, a dividend is counted as being during the life of the option only if its ex-dividend date occurs during the life of the option.
 
@@ -911,9 +911,9 @@ $$
 
 The option price can therefore be calculated from the Black–Scholes–Merton
 
-[^9]: $^{11}$ For tax reasons the stock price may go down by somewhat less than the cash amount of the dividend. To take account of this phenomenon, we need to interpret the word ‘dividend’ in the context of option pricing as the reduction in the stock price on the ex-dividend date caused by the dividend. Thus, if a dividend of $1 per share is anticipated and the share price normally goes down by 80% of the dividend on the ex-dividend date, the dividend should be assumed to be $0.80 for the purpose of the analysis.
+[^11]: For tax reasons the stock price may go down by somewhat less than the cash amount of the dividend. To take account of this phenomenon, we need to interpret the word ‘dividend’ in the context of option pricing as the reduction in the stock price on the ex-dividend date caused by the dividend. Thus, if a dividend of $1 per share is anticipated and the share price normally goes down by 80% of the dividend on the ex-dividend date, the dividend should be assumed to be $0.80 for the purpose of the analysis.
 
-[^10]: $^{12}$ This is not quite the same as the volatility of the whole stock price. (In theory, they cannot both follow geometric Brownian motion.) At time zero, the volatility of the risky component is approximately equal to the volatility of the whole stock price multiplied by $S_{0}/(S_{0}-D)$, where $D$ is the present value of the dividends.
+[^12]: This is not quite the same as the volatility of the whole stock price. (In theory, they cannot both follow geometric Brownian motion.) At time zero, the volatility of the risky component is approximately equal to the volatility of the whole stock price multiplied by $S_{0}/(S_{0}-D)$, where $D$ is the present value of the dividends.
 
 <!-- page 367 -->
 
@@ -941,7 +941,7 @@ $$
 
 or $3.67.
 
-Some researchers have criticized the approach just described for calculating the value of a European option on a dividend-paying stock. They argue that volatility should be applied to the stock price, not to the stock price less the present value of dividends. A number of different numerical procedures have been suggested for doing this.$^{13}$ When volatility is calculated from historical data, it might make sense to use one of these procedures. However, in practice the volatility used to price an option is nearly always implied from the prices of other options using procedures we will outline in Chapter 20. If an analyst uses the same model for both implying and applying volatilities, the resulting prices should be accurate and not highly model dependent. Another important point is that in practice, as will be explained in Chapter 18, practitioners usually value a European option in terms of the forward price of the underlying asset. This avoids the need to estimate explicitly the income that is expected from the asset. The volatility of the forward stock price is the same as the volatility of the stock price minus the present value of dividends.
+Some researchers have criticized the approach just described for calculating the value of a European option on a dividend-paying stock. They argue that volatility should be applied to the stock price, not to the stock price less the present value of dividends. A number of different numerical procedures have been suggested for doing this.[^13] When volatility is calculated from historical data, it might make sense to use one of these procedures. However, in practice the volatility used to price an option is nearly always implied from the prices of other options using procedures we will outline in Chapter 20. If an analyst uses the same model for both implying and applying volatilities, the resulting prices should be accurate and not highly model dependent. Another important point is that in practice, as will be explained in Chapter 18, practitioners usually value a European option in terms of the forward price of the underlying asset. This avoids the need to estimate explicitly the income that is expected from the asset. The volatility of the forward stock price is the same as the volatility of the stock price minus the present value of dividends.
 
 The model we have proposed where the stock price is divided into two components is internally consistent and widely used in practice. We will use the same model when valuing American options in Chapter 21.
 
@@ -955,7 +955,7 @@ $$
 S(t_{n})-K
 $$
 
-[^15]: $^{13}$ See, for example, N. Areal and A. Rodrigues, “Fast Trees for Options with Discrete Dividends,” Journal of Derivatives, 21, 1 (Fall 2013), 49–63.
+[^13]: See, for example, N. Areal and A. Rodrigues, “Fast Trees for Options with Discrete Dividends,” Journal of Derivatives, 21, 1 (Fall 2013), 49–63.
 
 <!-- page 368 -->
 
@@ -1024,7 +1024,7 @@ We can conclude from this analysis that, in many circumstances, the most likely 
 
 # Black's Approximation
 
-Black suggests an approximate procedure for taking account of early exercise in call options.$^{14}$ This involves calculating, as described earlier in this section, the prices of European options that mature at times $T$ and $t_{n}$, and then setting the American price equal to the greater of the two.$^{15}$ This is an approximation because it in effect assumes the option holder has to decide at time zero whether the option will be exercised at time $T$ or $t_{n}$.
+Black suggests an approximate procedure for taking account of early exercise in call options.[^14] This involves calculating, as described earlier in this section, the prices of European options that mature at times $T$ and $t_{n}$, and then setting the American price equal to the greater of the two.[^15] This is an approximation because it in effect assumes the option holder has to decide at time zero whether the option will be exercised at time $T$ or $t_{n}$.
 
 # SUMMARY
 
@@ -1038,9 +1038,9 @@ The expected return on the stock does not enter into the Black–Scholes–Merto
 
 An implied volatility is the volatility that, when used in conjunction with the Black-
 
-[^8]: $^{14}$ See F. Black, “Fact and Fantasy in the Use of Options,” Financial Analysts Journal, 31 (July/August 1975): 36–41, 61–72.
+[^14]: See F. Black, “Fact and Fantasy in the Use of Options,” Financial Analysts Journal, 31 (July/August 1975): 36–41, 61–72.
 
-[^9]: $^{15}$ For an exact formula, suggested by Roll, Geske, and Whaley, for valuing American calls when there is only one ex-dividend date, see Technical Note 4 at www.rotman.utoronto.ca/~hull/TechnicalNotes. This involves the cumulative bivariate normal distribution function. A procedure for calculating this function is given in Technical Note 5 and a worksheet for calculating the cumulative bivariate normal distribution can be found on the author's website.
+[^15]: For an exact formula, suggested by Roll, Geske, and Whaley, for valuing American calls when there is only one ex-dividend date, see Technical Note 4 at www.rotman.utoronto.ca/~hull/TechnicalNotes. This involves the cumulative bivariate normal distribution function. A procedure for calculating this function is given in Technical Note 5 and a worksheet for calculating the cumulative bivariate normal distribution can be found on the author's website.
 
 <!-- page 370 -->
 
@@ -1245,7 +1245,7 @@ $$
 E[\max(V-K,0)]=\int_{K}^{\infty}(V-K)g(V)dV\tag{15A.2}
 $$
 
-The variable $\ln V$ is normally distributed with standard deviation $w$. From the properties of the lognormal distribution, the mean of $\ln V$ is $m$, where$^{16}$
+The variable $\ln V$ is normally distributed with standard deviation $w$. From the properties of the lognormal distribution, the mean of $\ln V$ is $m$, where[^16]
 
 $$
 m=\ln[E(V)]-w^{2}/2\tag{15A.3}
@@ -1275,7 +1275,7 @@ $$
 E[\max(V-K,0)]=\int_{(\ln K-m)/w}^{\infty}e^{Qw+m}h(Q)dQ-K\int_{(\ln K-m)/w}^{\infty}h(Q)dQ\tag{15A.5}
 $$
 
-[^29]: $^{16}$ For a proof of this, see Technical Note 2 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
+[^16]: For a proof of this, see Technical Note 2 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
 
 <!-- page 376 -->
 

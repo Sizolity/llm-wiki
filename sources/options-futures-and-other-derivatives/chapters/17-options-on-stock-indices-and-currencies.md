@@ -48,7 +48,7 @@ To calculate the appropriate strike price, the capital asset pricing model can b
 
 <table><tr><td>Value of index in three months</td><td>Value of portfolio in three months ($)</td></tr><tr><td>1,080</td><td>570,000</td></tr><tr><td>1,040</td><td>530,000</td></tr><tr><td>1,000</td><td>490,000</td></tr><tr><td>960</td><td>450,000</td></tr><tr><td>920</td><td>410,000</td></tr><tr><td>880</td><td>370,000</td></tr></table>
 
-rate is assumed to equal beta times the excess return of the index portfolio over the risk-free rate. The model enables the expected value of the portfolio to be calculated for different values of the index at the end of three months. Table 17.1 shows the calculations for the case where the index is 1,040. In this case, the expected value of the portfolio at the end of the three months is $530,000. Similar calculations can be carried out for other values of the index at the end of the three months. The results are shown in Table 17.2. The strike price for the options that are purchased should be the index level corresponding to the protection level required on the portfolio. In this case, the protection level is 450,000 and so the correct strike price for the 10 put option contracts that are purchased is 960.$^{1}$
+rate is assumed to equal beta times the excess return of the index portfolio over the risk-free rate. The model enables the expected value of the portfolio to be calculated for different values of the index at the end of three months. Table 17.1 shows the calculations for the case where the index is 1,040. In this case, the expected value of the portfolio at the end of the three months is $530,000. Similar calculations can be carried out for other values of the index at the end of the three months. The results are shown in Table 17.2. The strike price for the options that are purchased should be the index level corresponding to the protection level required on the portfolio. In this case, the protection level is 450,000 and so the correct strike price for the 10 put option contracts that are purchased is 960.[^1]
 
 To illustrate how the insurance works, consider what happens if the value of the index falls to 880. As shown in Table 17.2, the value of the portfolio is then about $370,000. The put options pay off $(960-880)\times10\times100=$80,000, and this is exactly what is necessary to move the total value of the portfolio manager's position up from $370,000 to the required level of $450,000.
 
@@ -60,7 +60,7 @@ Currency options are primarily traded in the over-the-counter market. The advant
 
 An example of a European call option is a contract that gives the holder the right to buy one million euros with US dollars at an exchange rate of 1.3000 US dollars per euro. If the actual exchange rate at the maturity of the option is 1.3500, the payoff is
 
-[^8]: $^{1}$ Approximately 1% of $500,000, or $5,000, will be earned in dividends over the next three months. If we want the insured level of $450,000 to include dividends, we can choose a strike price corresponding to $445,000 rather than $450,000. This is 955.
+[^1]: Approximately 1% of $500,000, or $5,000, will be earned in dividends over the next three months. If we want the insured level of $450,000 to include dividends, we can choose a strike price corresponding to $445,000 rather than $450,000. This is 955.
 
 <!-- page 393 -->
 
@@ -110,7 +110,7 @@ This argument shows that we get the same probability distribution for the stock 
 
 2. The stock starts at price $S_{0}e^{-qT}$ and pays no dividends.
 
-This leads to a simple rule. When valuing a European option lasting for time $T$ on a stock paying a known dividend yield at rate $q$, we reduce the current stock price from $S_{0}$ to $S_{0}e^{-qT}$ and then value the option as though the stock pays no dividends.$^{2}$
+This leads to a simple rule. When valuing a European option lasting for time $T$ on a stock paying a known dividend yield at rate $q$, we reduce the current stock price from $S_{0}$ to $S_{0}e^{-qT}$ and then value the option as though the stock pays no dividends.[^2]
 
 # Lower Bounds for Option Prices
 
@@ -131,7 +131,7 @@ $$
 p\geq\max(Ke^{-rT}-S_{0}e^{-qT},0)\tag{17.2}
 $$
 
-[^18]: $^{2}$ This rule is analogous to the one developed in Section 15.12 for valuing a European option on a stock paying known cash dividends. (In that case we concluded that it is correct to reduce the stock price by the present value of the dividends; in this case we discount the stock price at the dividend yield rate.)
+[^2]: This rule is analogous to the one developed in Section 15.12 for valuing a European option on a stock paying known cash dividends. (In that case we concluded that it is correct to reduce the stock price by the present value of the dividends; in this case we discount the stock price at the dividend yield rate.)
 
 <!-- page 396 -->
 
@@ -189,9 +189,9 @@ $$
 d_{2}=\frac{\ln(S_{0}/K)+(r-q-\sigma^{2}/2)T}{\sigma\sqrt{T}}=d_{1}-\sigma\sqrt{T}
 $$
 
-These results were first derived by Merton.$^{3}$ As discussed in Chapter 15, the word *dividend* should, for the purposes of option valuation, be defined as the reduction in the stock price on the ex-dividend date arising from any dividends declared. If the dividend yield rate is known but not constant during the life of the option, equations (17.4)
+These results were first derived by Merton.[^3] As discussed in Chapter 15, the word *dividend* should, for the purposes of option valuation, be defined as the reduction in the stock price on the ex-dividend date arising from any dividends declared. If the dividend yield rate is known but not constant during the life of the option, equations (17.4)
 
-[^25]: ³ See R.C. Merton, “Theory of Rational Option Pricing,” Bell Journal of Economics and Management Science, 4 (Spring 1973): 141–83.
+[^3]: See R.C. Merton, “Theory of Rational Option Pricing,” Bell Journal of Economics and Management Science, 4 (Spring 1973): 141–83.
 
 <!-- page 397 -->
 
@@ -200,7 +200,7 @@ and (17.5) are still true, with $q$ equal to the average annualized dividend yie
 # Differential Equation and Risk-Neutral Valuation
 
 To prove the results in equations (17.4) and (17.5) more formally, we can either solve the differential equation that the option price must satisfy or use risk-neutral valuation.
-When we include a dividend yield of $q$ in the analysis in Section 15.6, the differential equation (15.16) becomes$^{4}$
+When we include a dividend yield of $q$ in the analysis in Section 15.6, the differential equation (15.16) becomes[^4]
 
 $$
 \frac{\partial f}{\partial t}+(r-q)S\frac{\partial f}{\partial S}+\frac{1}{2}\sigma^{2}S^{2}\frac{\partial^{2}f}{\partial S^{2}}=rf\tag{17.6}
@@ -229,7 +229,7 @@ In valuing index futures in Chapter 5, we assumed that the index could be treate
 
 Consider a European call option on the S&P 500 that is two months from maturity. The current value of the index is 930, the exercise price is 900, the risk-free interest rate is $8\%$ per annum, and the volatility of the index is $20\%$ per annum. Dividend
 
-[^16]: $^{4}$ See Technical Note 6 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a proof of this.
+[^4]: See Technical Note 6 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a proof of this.
 
 <!-- page 398 -->
 

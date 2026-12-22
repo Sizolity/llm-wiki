@@ -64,7 +64,7 @@ $$
 
 on the futures contract and pays $100,000\times\$3.05=\$305,000$ for the copper. Again, the net cost is approximately $320,000, or 320 cents per pound.
 
-Note that, in this case, it is clearly better for the company to use futures contracts than to buy the copper on January 15 in the spot market. If it does the latter, it will pay 340 cents per pound instead of 320 cents per pound and will incur both interest costs and storage costs. For a company using copper on a regular basis, this disadvantage would be offset by the convenience of having the copper on hand.$^{1}$ However, for a company that knows it will not require the copper until May 15, the futures contract alternative is likely to be preferred.
+Note that, in this case, it is clearly better for the company to use futures contracts than to buy the copper on January 15 in the spot market. If it does the latter, it will pay 340 cents per pound instead of 320 cents per pound and will incur both interest costs and storage costs. For a company using copper on a regular basis, this disadvantage would be offset by the convenience of having the copper on hand.[^1] However, for a company that knows it will not require the copper until May 15, the futures contract alternative is likely to be preferred.
 
 The examples we have looked at assume that the futures position is closed out in the delivery month. The hedge has the same basic effect if delivery is allowed to happen. However, making or taking delivery can be costly and inconvenient. For this reason, delivery is not usually made even when the hedger keeps the futures contract until the delivery month. As will be discussed later, hedgers with long positions usually avoid any possibility of having to take delivery by closing out their positions before the delivery period.
 
@@ -74,7 +74,7 @@ We have also assumed in the two examples that there is no daily settlement. In p
 
 The arguments in favor of hedging are so obvious that they hardly need to be stated. Most nonfinancial companies are in the business of manufacturing, or retailing or wholesaling, or providing a service. They have no particular skills or expertise in predicting variables such as interest rates, exchange rates, and commodity prices. It
 
-[^11]: $^{1}$ See Section 5.11 for a discussion of convenience yields.
+[^1]: See Section 5.11 for a discussion of convenience yields.
 
 <!-- page 75 -->
 
@@ -151,7 +151,7 @@ These problems give rise to what is termed basis risk. This concept will now be 
 
 # The Basis
 
-The basis in a hedging situation is as follows:$^{2}$
+The basis in a hedging situation is as follows:[^2]
 
 Basis = Spot price of asset to be hedged – Futures price of contract used
 
@@ -177,7 +177,7 @@ $b_{2}$: Basis at time $t_{2}$.
 
 ![](../images/ca3ced4bc1676cc03926b6c2.png)
 
-[^17]: $^{2}$ This is the usual definition. However, the alternative definition Basis = Futures price – Spot price is sometimes used, particularly when the futures contract is on a financial asset.
+[^2]: This is the usual definition. However, the alternative definition Basis = Futures price – Spot price is sometimes used, particularly when the futures contract is on a financial asset.
 
 <!-- page 79 -->
 
@@ -337,9 +337,9 @@ $$
 N^{*}=\frac{h^{*}Q_{A}}{Q_{F}}\tag{3.2}
 $$
 
-Example 3.3 shows how the results in this section can be used by an airline hedging the purchase of jet fuel.$^{3}$
+Example 3.3 shows how the results in this section can be used by an airline hedging the purchase of jet fuel.[^3]
 
-[^14]: $^{3}$ Derivatives with payoffs dependent on the price of jet fuel do exist, but heating oil futures are often used to hedge an exposure to jet fuel prices because they are traded more actively.
+[^3]: Derivatives with payoffs dependent on the price of jet fuel do exist, but heating oil futures are often used to hedge an exposure to jet fuel prices because they are traded more actively.
 
 <!-- page 84 -->
 
@@ -385,7 +385,7 @@ $$
 N^{*}=\hat{\rho}\frac{S\hat{\sigma}_{S}Q_{A}}{F\hat{\sigma}_{F}Q_{F}}
 $$
 
-Using this result is sometimes referred to as tailing the hedge.$^{4}$ We can write the result as
+Using this result is sometimes referred to as tailing the hedge.[^4] We can write the result as
 
 $$
 N^{*}=\hat{h}\frac{V_{A}}{V_{F}}\tag{3.3}
@@ -403,11 +403,11 @@ In theory this result suggests that we should change the futures position every 
 
 We now move on to consider stock index futures and how they are used to hedge or manage exposures to equity prices.
 
-A stock index tracks changes in the value of a hypothetical portfolio of stocks. The weight of a stock in the portfolio at a particular time equals the proportion of the hypothetical portfolio invested in the stock at that time. The percentage increase in the stock index over a small interval of time is set equal to the percentage increase in the value of the hypothetical portfolio. Dividends are usually not included in the calculation so that the index tracks the capital gain/loss from investing in the portfolio.$^{5}$
+A stock index tracks changes in the value of a hypothetical portfolio of stocks. The weight of a stock in the portfolio at a particular time equals the proportion of the hypothetical portfolio invested in the stock at that time. The percentage increase in the stock index over a small interval of time is set equal to the percentage increase in the value of the hypothetical portfolio. Dividends are usually not included in the calculation so that the index tracks the capital gain/loss from investing in the portfolio.[^5]
 
-[^16]: $^{4}$ See Problem 5.23 for a further discussion in the context of currency hedging.
+[^4]: See Problem 5.23 for a further discussion in the context of currency hedging.
 
-[^17]: $^{5}$ An exception to this is a total return index. This is calculated by assuming that dividends on the hypothetical portfolio are reinvested in the portfolio.
+[^5]: An exception to this is a total return index. This is calculated by assuming that dividends on the hypothetical portfolio are reinvested in the portfolio.
 
 <!-- page 86 -->
 
@@ -523,7 +523,7 @@ $$
 
 Table 3.4 summarizes these calculations together with similar calculations for other values of the index at maturity. It can be seen that the total expected value of the hedger's position in 3 months is almost independent of the value of the index.
 
-The only thing we have not covered in this example is the relationship between futures prices and spot prices. We will see in Chapter 5 that the 1,010 assumed for the futures price today is roughly what we would expect given the interest rate and dividend we are assuming. The same is true of the futures prices in 3 months shown in Table 3.4.$^{6}$
+The only thing we have not covered in this example is the relationship between futures prices and spot prices. We will see in Chapter 5 that the 1,010 assumed for the futures price today is roughly what we would expect given the interest rate and dividend we are assuming. The same is true of the futures prices in 3 months shown in Table 3.4.[^6]
 
 # Reasons for Hedging an Equity Portfolio
 
@@ -536,7 +536,7 @@ One answer to this question is that hedging can be justified if the hedger feels
 
 In the example in Table 3.4, the beta of the hedger's portfolio is reduced to zero so that the hedger's expected return is almost independent of the performance of the index.
 
-[^14]: $^{6}$ The calculations in Table 3.4 assume that the dividend yield on the index is predictable, the risk-free interest rate remains constant, and the return on the index over the 3-month period is perfectly correlated with the return on the portfolio. In practice, these assumptions do not hold perfectly, and the hedge works rather less well than is indicated by Table 3.4.
+[^6]: The calculations in Table 3.4 assume that the dividend yield on the index is predictable, the risk-free interest rate remains constant, and the return on the index over the 3-month period is perfectly correlated with the return on the portfolio. In practice, these assumptions do not hold perfectly, and the hedge works rather less well than is indicated by Table 3.4.
 
 <!-- page 90 -->
 
@@ -777,7 +777,7 @@ Assume the market prices (in cents per pound) today and at future dates are as i
 
 # CAPITAL ASSET PRICING MODEL
 
-The capital asset pricing model (CAPM) is a model that can be used to relate the expected return from an asset to the risk of the return. The risk in the return from an asset is divided into two parts. Systematic risk is risk related to the return from the market as a whole and cannot be diversified away. Nonsystematic risk is risk that is unique to the asset and can be diversified away by choosing a large portfolio of different assets. CAPM argues that the return should depend only on systematic risk. The CAPM formula is$^{7}$
+The capital asset pricing model (CAPM) is a model that can be used to relate the expected return from an asset to the risk of the return. The risk in the return from an asset is divided into two parts. Systematic risk is risk related to the return from the market as a whole and cannot be diversified away. Nonsystematic risk is risk that is unique to the asset and can be diversified away by choosing a large portfolio of different assets. CAPM argues that the return should depend only on systematic risk. The CAPM formula is[^7]
 
 (3A.1)
 
@@ -803,7 +803,7 @@ The derivation of CAPM requires a number of assumptions.$^{8}$ In particular:
 
 6. All investors make the same estimates of expected returns, standard deviations of returns, and correlations between returns.
 
-[^16]: 7 If the return on the market is not known, $R_{M}$ is replaced by the expected value of $R_{M}$ in this formula.
+[^7]: If the return on the market is not known, $R_{M}$ is replaced by the expected value of $R_{M}$ in this formula.
 8 For details on the derivation, see, for example, J. Hull, Risk Management and Financial Institutions, 3rd edn. Hoboken, NJ: Wiley, 2012, Chap. 1.
 
 <!-- page 99 -->

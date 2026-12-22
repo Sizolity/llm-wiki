@@ -294,7 +294,7 @@ $$
 p^{*}\times1+(1-p^{*})\times0
 $$
 
-or 0.7041. Unfortunately, it is not easy to know the correct discount rate to apply to the expected payoff in the real world. The return the market requires on the stock is 16% and this is the discount rate that would be used for the expected cash flows from an investment in the stock. A position in a call option is riskier than a position in the stock. As a result the discount rate to be applied to the payoff from a call option is greater than 16%, but we do not know how much greater than 16% it should be.$^{1}$ Using risk-neutral valuation solves this problem because we know that in a risk-neutral world the expected return on all assets (and therefore the discount rate to use for all expected payoffs) is the risk-free rate.
+or 0.7041. Unfortunately, it is not easy to know the correct discount rate to apply to the expected payoff in the real world. The return the market requires on the stock is 16% and this is the discount rate that would be used for the expected cash flows from an investment in the stock. A position in a call option is riskier than a position in the stock. As a result the discount rate to be applied to the payoff from a call option is greater than 16%, but we do not know how much greater than 16% it should be.[^1] Using risk-neutral valuation solves this problem because we know that in a risk-neutral world the expected return on all assets (and therefore the discount rate to use for all expected payoffs) is the risk-free rate.
 
 # 13.3 TWO-STEP BINOMIAL TREES
 
@@ -304,7 +304,7 @@ The objective of the analysis is to calculate the option price at the initial no
 
 At node C the option price is zero, because node C leads to either node E or node F and at both of those nodes the option price is zero. We calculate the option price at node B by focusing our attention on the part of the tree shown in Figure 13.5. Using the
 
-[^13]: ^{1} Since we know the correct value of the option is 0.633, we can deduce that the correct real-world discount rate is 42.58%. This is because $0.633=0.7041e^{-0.4258\times3/12}$.
+[^1]: Since we know the correct value of the option is 0.633, we can deduce that the correct real-world discount rate is 42.58%. This is because $0.633=0.7041e^{-0.4258\times3/12}$.
 
 <!-- page 304 -->
 
@@ -516,7 +516,7 @@ $$
 
 ![](../images/31179c8b11491ad904651203.png)
 
-When terms in $\Delta t^{2}$ and higher powers of $\Delta t$ are ignored, a solution to equation (13.13) is$^{2}$
+When terms in $\Delta t^{2}$ and higher powers of $\Delta t$ are ignored, a solution to equation (13.13) is[^2]
 
 $$
 u=e^{\sigma\sqrt{\Delta t}}\text{ and }d=e^{-\sigma\sqrt{\Delta t}}
@@ -554,7 +554,7 @@ $$
 
 The results we have just produced are closely related to an important result known as Girsanov's theorem. When we move from the risk-neutral world to the real world, the expected return from the stock price changes, but its volatility remains the same. More
 
-[^19]: $^{2}$ We are here using the series expansion
+[^2]: We are here using the series expansion
 
 $$
 e^{x}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\cdots
@@ -562,7 +562,7 @@ $$
 
 <!-- page 311 -->
 
-generally, when we move from a world with one set of risk preferences to a world with another set of risk preferences, the expected growth rates in variables change, but their volatilities remain the same. We will examine the impact of risk preferences on the behavior of market variables in more detail in Chapter 28. Moving from one set of risk preferences to another is sometimes referred to as changing the measure. The real-world measure is sometimes referred to as the $P$-measure, while the risk-neutral world measure is referred to as the $Q$-measure.$^{3}$
+generally, when we move from a world with one set of risk preferences to a world with another set of risk preferences, the expected growth rates in variables change, but their volatilities remain the same. We will examine the impact of risk preferences on the behavior of market variables in more detail in Chapter 28. Moving from one set of risk preferences to another is sometimes referred to as changing the measure. The real-world measure is sometimes referred to as the $P$-measure, while the risk-neutral world measure is referred to as the $Q$-measure.[^3]
 
 # 13.8 THE BINOMIAL TREE FORMULAS
 
@@ -618,7 +618,7 @@ The tree is shown in Figure 13.10. The value of the put option is 7.43. (This is
 
 The binomial model presented above is unrealistically simple. Clearly, an analyst can expect to obtain only a very rough approximation to an option price by assuming that
 
-[^25]: $^{3}$ With the notation we have been using, $p$ is the probability under the Q-measure, while $p^{*}$ is the probability under the P-measure.
+[^3]: With the notation we have been using, $p$ is the probability under the Q-measure, while $p^{*}$ is the probability under the P-measure.
 
 <!-- page 312 -->
 

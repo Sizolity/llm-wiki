@@ -75,7 +75,7 @@ is known as a convexity adjustment. It corresponds to the difference between $y_
 For a first application of equation (30.1), consider an instrument that provides a cash flow at time $T$ equal to the interest rate between times $T$ and $T^{*}$ applied to a principal of $L$. (This example will be useful when we consider LIBOR-in-arrears swaps in Chapter 33.)
 Note that the interest rate applicable to the time period between times $T$ and $T^{*}$ is normally paid at time $T^{*}$; here it is assumed that it is paid early, at time $T$.
 
-The cash flow at time $T$ is $LR_{T}\tau$, where $\tau=T^{*}-T$ and $R_{T}$ is the zero-coupon interest rate applicable to the period between $T$ and $T^{*}$ (expressed with a compounding period of $\tau$).$^{1}$ The variable $R_{T}$ can be viewed as the yield at time $T$ on a zero-coupon bond maturing at time $T^{*}$. The relationship between the price of this bond and its yield is
+The cash flow at time $T$ is $LR_{T}\tau$, where $\tau=T^{*}-T$ and $R_{T}$ is the zero-coupon interest rate applicable to the period between $T$ and $T^{*}$ (expressed with a compounding period of $\tau$).[^1] The variable $R_{T}$ can be viewed as the yield at time $T$ on a zero-coupon bond maturing at time $T^{*}$. The relationship between the price of this bond and its yield is
 
 $$
 G(y)=\frac{1}{1+y\tau}
@@ -95,7 +95,7 @@ $$
 
 where $R_{0}$ is the forward rate applicable to the period between $T$ and $T^{*}$ and $\sigma_{R}$ is the volatility of the forward rate.
 
-[^19]: $^{1}$ As usual, for ease of exposition we assume actual/actual day counts in our examples.
+[^1]: As usual, for ease of exposition we assume actual/actual day counts in our examples.
 
 <!-- page 719 -->
 
@@ -208,7 +208,7 @@ $$
 \sigma_{W}=-\frac{\sigma_{R}R(T^{*}-T)}{1+R/m}
 $$
 
-Hence equation (30.3) becomes$^{2}$
+Hence equation (30.3) becomes[^2]
 
 $$
 \alpha_{V}=-\frac{\rho_{VR}\sigma_{V}\sigma_{R}R(T^{*}-T)}{1+R/m}
@@ -244,7 +244,7 @@ $$
 E_{T^*}(R_{T})=E_{T}(R_{T})\exp\left[-\frac{\sigma_{R}^{2}R_{0}\tau}{1+R_{0}\tau}T\right]
 $$
 
-[^17]: $^{2}$ Variables $R$ and $W$ are negatively correlated. We can reflect this by setting $\sigma_{W}=-\sigma_{R}R(T^{*}-T)/(1+R/m)$, which is a negative number, and setting $\rho_{VW}=\rho_{VR}$. Alternatively we can change the sign of $\sigma_{W}$ so that it is positive and set $\rho_{VW}=-\rho_{VR}$. In either case, we end up with the same formula for $\alpha_{V}$.
+[^2]: Variables $R$ and $W$ are negatively correlated. We can reflect this by setting $\sigma_{W}=-\sigma_{R}R(T^{*}-T)/(1+R/m)$, which is a negative number, and setting $\rho_{VW}=\rho_{VR}$. Alternatively we can change the sign of $\sigma_{W}$ so that it is positive and set $\rho_{VW}=-\rho_{VR}$. In either case, we end up with the same formula for $\alpha_{V}$.
 
 <!-- page 722 -->
 

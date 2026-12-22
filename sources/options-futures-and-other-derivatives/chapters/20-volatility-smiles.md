@@ -66,7 +66,7 @@ so that $p=0.0419$. DerivaGem shows that, when the put has this price, its impli
 
 The volatility smile used by traders to price foreign currency options has the general form shown in Figure 20.1. The implied volatility is relatively low for at-the-money options. It becomes progressively higher as an option moves either into the money or out of the money.
 
-In the appendix at the end of this chapter, we show how to determine the risk-neutral probability distribution for an asset price at a future time from the volatility smile given by options maturing at that time. We refer to this as the implied distribution. The volatility smile in Figure 20.1 corresponds to the implied distribution shown by the solid line in Figure 20.2. A lognormal distribution with the same mean and standard deviation as the implied distribution is shown by the dashed line in Figure 20.2. It can be seen that the implied distribution has heavier tails than the lognormal distribution.$^{1}$
+In the appendix at the end of this chapter, we show how to determine the risk-neutral probability distribution for an asset price at a future time from the volatility smile given by options maturing at that time. We refer to this as the implied distribution. The volatility smile in Figure 20.1 corresponds to the implied distribution shown by the solid line in Figure 20.2. A lognormal distribution with the same mean and standard deviation as the implied distribution is shown by the dashed line in Figure 20.2. It can be seen that the implied distribution has heavier tails than the lognormal distribution.[^1]
 
 To see that Figures 20.1 and 20.2 are consistent with each other, consider first a deep-out-of-the-money call option with a high strike price of $K_{2}$. This option pays off only if the exchange rate proves to be above $K_{2}$. Figure 20.2 shows that the probability of this is higher for the implied probability distribution than for the lognormal distribution. We therefore expect the implied distribution to give a relatively high price for the option. A relatively high price leads to a relatively high implied volatility—and this is exactly what we observe in Figure 20.1 for the option. The two figures are therefore consistent with each other for high strike prices. Consider next a deep-out-of-the-money put option with a low strike price of $K_{1}$. This option pays off only if the exchange rate proves to be below $K_{1}$. Figure 20.2 shows that the probability of this is also higher for the implied probability distribution than for the lognormal distribution. We therefore expect the implied distribution to give a relatively high price, and a relatively high implied volatility, for this option as well. Again, this is exactly what we observe in Figure 20.1.
 
@@ -74,7 +74,7 @@ To see that Figures 20.1 and 20.2 are consistent with each other, consider first
 
 ![](../images/09c0f47fae24694f87045525.png)
 
-[^6]: $^{1}$ This is known as kurtosis. Note that, in addition to having a heavier tail, the implied distribution is more “peaked.” Both small and large movements in the exchange rate are more likely than with the lognormal distribution. Intermediate movements are less likely.
+[^1]: This is known as kurtosis. Note that, in addition to having a heavier tail, the implied distribution is more “peaked.” Both small and large movements in the exchange rate are more likely than with the lognormal distribution. Intermediate movements are less likely.
 
 <!-- page 457 -->
 
@@ -84,13 +84,13 @@ To see that Figures 20.1 and 20.2 are consistent with each other, consider first
 
 # Empirical Results
 
-We have just shown that the volatility smile used by traders for foreign currency options implies that they consider that the lognormal distribution understates the probability of extreme movements in exchange rates. To test whether they are right, Table 20.1 examines the daily movements in 12 different exchange rates over a 10-year period.$^{2}$ The first step in the production of the table is to calculate the standard deviation of daily percentage change in each exchange rate. The next stage is to note how often the actual percentage change exceeded 1 standard deviation, 2 standard deviations, and so on. The final stage is to calculate how often this would have happened if the percentage changes had been normally distributed. (The lognormal model implies that percentage changes are almost exactly normally distributed over a one-day time period.)
+We have just shown that the volatility smile used by traders for foreign currency options implies that they consider that the lognormal distribution understates the probability of extreme movements in exchange rates. To test whether they are right, Table 20.1 examines the daily movements in 12 different exchange rates over a 10-year period.[^2] The first step in the production of the table is to calculate the standard deviation of daily percentage change in each exchange rate. The next stage is to note how often the actual percentage change exceeded 1 standard deviation, 2 standard deviations, and so on. The final stage is to calculate how often this would have happened if the percentage changes had been normally distributed. (The lognormal model implies that percentage changes are almost exactly normally distributed over a one-day time period.)
 
 *Table 20.1 Percentage of days when daily exchange rate moves are greater than 1, 2, ..., 6 standard deviations (SD = standard deviation of daily change).*
 
 <table><tr><td></td><td>Real world</td><td>Lognormal model</td></tr><tr><td>&gt;1 SD</td><td>25.04</td><td>31.73</td></tr><tr><td>&gt;2 SD</td><td>5.27</td><td>4.55</td></tr><tr><td>&gt;3 SD</td><td>1.34</td><td>0.27</td></tr><tr><td>&gt;4 SD</td><td>0.29</td><td>0.01</td></tr><tr><td>&gt;5 SD</td><td>0.08</td><td>0.00</td></tr><tr><td>&gt;6 SD</td><td>0.03</td><td>0.00</td></tr></table>
 
-[^6]: $^{2}$ The results in this table are taken from J. C. Hull and A. White, “Value at Risk When Daily Changes in Market Variables Are Not Normally Distributed.” Journal of Derivatives, 5, No. 3 (Spring 1998): 9–19.
+[^2]: The results in this table are taken from J. C. Hull and A. White, “Value at Risk When Daily Changes in Market Variables Are Not Normally Distributed.” Journal of Derivatives, 5, No. 3 (Spring 1998): 9–19.
 
 <!-- page 458 -->
 
@@ -112,15 +112,15 @@ Why are exchange rates not lognormally distributed? Two of the conditions for an
 
 2. The price of the asset changes smoothly with no jumps.
 
-In practice, neither of these conditions is satisfied for an exchange rate. The volatility of an exchange rate is far from constant, and exchange rates frequently exhibit jumps.$^{3}$ It turns out that the effect of both a nonconstant volatility and jumps is that extreme outcomes become more likely.
+In practice, neither of these conditions is satisfied for an exchange rate. The volatility of an exchange rate is far from constant, and exchange rates frequently exhibit jumps.[^3] It turns out that the effect of both a nonconstant volatility and jumps is that extreme outcomes become more likely.
 
 The impact of jumps and nonconstant volatility depends on the option maturity. As the maturity of the option is increased, the percentage impact of a nonconstant volatility on prices becomes more pronounced, but its percentage impact on implied volatility usually becomes less pronounced. The percentage impact of jumps on both
 
-[^11]: $^{3}$ Sometimes the jumps are in response to the actions of central banks.
+[^3]: Sometimes the jumps are in response to the actions of central banks.
 
 <!-- page 459 -->
 
-prices and the implied volatility becomes less pronounced as the maturity of the option is increased.$^{4}$ The result of all this is that the volatility smile becomes less pronounced as option maturity increases.
+prices and the implied volatility becomes less pronounced as the maturity of the option is increased.[^4] The result of all this is that the volatility smile becomes less pronounced as option maturity increases.
 
 # 20.3 EQUITY OPTIONS
 
@@ -134,7 +134,7 @@ To see that Figures 20.3 and 20.4 are consistent with each other, we proceed as 
 
 ![](../images/1bd69e1dc0cee3c37597fd26.png)
 
-[^7]: $^{4}$ When we look at sufficiently long-dated options, jumps tend to get “averaged out,” so that the exchange rate distribution when there are jumps is almost indistinguishable from the one obtained when the exchange rate changes smoothly.
+[^4]: When we look at sufficiently long-dated options, jumps tend to get “averaged out,” so that the exchange rate distribution when there are jumps is almost indistinguishable from the one obtained when the exchange rate changes smoothly.
 
 <!-- page 460 -->
 
@@ -160,7 +160,7 @@ It is interesting that the pattern in Figure 20.3 for equities has existed only 
 
 There is some empirical support for this explanation. Declines in the S&P 500 tend to be accompanied by a steepening of the volatility skew. When the S&P increases, the skew tends to become less steep.
 
-current exchange rate. If the exchange rate increases, the volatility smile tends to move to the right; if the exchange rate decreases, the volatility smile tends to move to the left. Similarly, in Figure 20.3, when the equity price increases, the volatility skew tends to move to the right, and when the equity price decreases, it tends to move to the left.$^{5}$ For this reason the volatility smile is often calculated as the relationship between the implied volatility and $K/S_{0}$ rather than as the relationship between the implied volatility and $K$. The smile is then much more stable.
+current exchange rate. If the exchange rate increases, the volatility smile tends to move to the right; if the exchange rate decreases, the volatility smile tends to move to the left. Similarly, in Figure 20.3, when the equity price increases, the volatility skew tends to move to the right, and when the equity price decreases, it tends to move to the left.[^5] For this reason the volatility smile is often calculated as the relationship between the implied volatility and $K/S_{0}$ rather than as the relationship between the implied volatility and $K$. The smile is then much more stable.
 
 A refinement of this is to calculate the volatility smile as the relationship between the implied volatility and $K/F_{0}$, where $F_{0}$ is the forward price of the asset for a contract maturing at the same time as the options that are considered. Traders also often define an “at-the-money” option as an option where $K=F_{0}$, not as an option where $K=S_{0}$. The argument for this is that $F_{0}$, not $S_{0}$, is the expected stock price on the option’s maturity date in a risk-neutral world.
 
@@ -172,7 +172,7 @@ Traders allow the implied volatility to depend on time to maturity as well as st
 
 Volatility surfaces combine volatility smiles with the volatility term structure to tabulate the volatilities appropriate for pricing an option with any strike price and
 
-[^9]: $^{5}$ Research by Derman suggests that this adjustment is sometimes “sticky” in the case of exchange-traded options. See E. Derman, “Regimes of Volatility,” Risk, April 1999: 55–59.
+[^5]: Research by Derman suggests that this adjustment is sometimes “sticky” in the case of exchange-traded options. See E. Derman, “Regimes of Volatility,” Risk, April 1999: 55–59.
 
 <!-- page 462 -->
 
@@ -200,7 +200,7 @@ The volatility smile complicates the calculation of Greek letters. Assume that t
 
 <!-- page 463 -->
 
-to maturity remains the same.$^{6}$ As the price of the underlying asset changes, the implied volatility of the option changes to reflect the option's "moneyness" (i.e., the extent to which it is in or out of the money). The formulas for Greek letters given in Chapter 19 are no longer correct. For example, the delta of a call option is given by
+to maturity remains the same.[^6] As the price of the underlying asset changes, the implied volatility of the option changes to reflect the option's "moneyness" (i.e., the extent to which it is in or out of the money). The formulas for Greek letters given in Chapter 19 are no longer correct. For example, the delta of a call option is given by
 
 $$
 \frac{\partial c_{\text{BS}}}{\partial S}+\frac{\partial c_{\text{BS}}}{\partial\sigma_{\text{imp}}}\frac{\partial\sigma_{\text{imp}}}{\partial S}
@@ -225,7 +225,7 @@ Models have most effect on the pricing of derivatives when similar derivatives d
 
 Let us now consider an example of how an unusual volatility smile might arise in equity markets. Suppose that a stock price is currently $50 and an important news announcement due in a few days is expected either to increase the stock price by $8 or to reduce it by $8. (This announcement could concern the outcome of a takeover attempt or the verdict in an important lawsuit.) The probability distribution of the stock price in, say, 1 month might then consist of a mixture of two lognormal distributions, the first
 
-[^10]: $^{6}$ It is interesting that this natural model is internally consistent only when the volatility smile is flat for all maturities. See, for example, T. Daglish, J. Hull, and W. Suo, “Volatility Surfaces: Theory, Rules of Thumb, and Empirical Evidence,” Quantitative Finance, 7, 5 (October 2007): 507–24.
+[^6]: It is interesting that this natural model is internally consistent only when the volatility smile is flat for all maturities. See, for example, T. Daglish, J. Hull, and W. Suo, “Volatility Surfaces: Theory, Rules of Thumb, and Empirical Evidence,” Quantitative Finance, 7, 5 (October 2007): 507–24.
 
 <!-- page 464 -->
 
@@ -395,7 +395,7 @@ $$
 g(K)=e^{rT}\frac{\partial^{2}c}{\partial K^{2}}\tag{20A.1}
 $$
 
-This result, which is from Breeden and Litzenberger (1978), allows risk-neutral probability distributions to be estimated from volatility smiles.$^{7}$ Suppose that $c_{1}$, $c_{2}$, and $c_{3}$ are the prices of $T$-year European call options with strike prices of $K-\delta$, $K$, and $K+\delta$, respectively. Assuming $\delta$ is small, an estimate of $g(K)$, obtained by approximating the partial derivative in equation (20A.1), is
+This result, which is from Breeden and Litzenberger (1978), allows risk-neutral probability distributions to be estimated from volatility smiles.[^7] Suppose that $c_{1}$, $c_{2}$, and $c_{3}$ are the prices of $T$-year European call options with strike prices of $K-\delta$, $K$, and $K+\delta$, respectively. Assuming $\delta$ is small, an estimate of $g(K)$, obtained by approximating the partial derivative in equation (20A.1), is
 
 $$
 e^{rT}\frac{c_{1}+c_{3}-2c_{2}}{\delta^{2}}
@@ -407,7 +407,7 @@ $$
 e^{-rT}g(K)\delta^{2}=c_{1}+c_{3}-2c_{2}
 $$
 
-[^16]: 7 See D. T. Breeden and R. H. Litzenberger, “Prices of State-Contingent Claims Implicit in Option Prices,” Journal of Business, 51 (1978), 621–51.
+[^7]: See D. T. Breeden and R. H. Litzenberger, “Prices of State-Contingent Claims Implicit in Option Prices,” Journal of Business, 51 (1978), 621–51.
 
 <!-- page 471 -->
 

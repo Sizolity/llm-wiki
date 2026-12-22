@@ -43,7 +43,7 @@ The “assume forward rates are realized” approach can be used at least approx
 
 <!-- page 786 -->
 
-(FRAs) where the floating-rate cash flows are exchanged for the values they would have if each floating rate equaled the corresponding forward rate.$^{1}$
+(FRAs) where the floating-rate cash flows are exchanged for the values they would have if each floating rate equaled the corresponding forward rate.[^1]
 
 # Example 33.1
 
@@ -67,7 +67,7 @@ Currency swaps were introduced in Chapter 7. They enable an interest rate exposu
 
 Suppose that the currencies involved in a currency swap are US dollars (USD) and British pounds (GBP). In a fixed-for-fixed currency swap, a fixed rate of interest is
 
-[^11]: $^{1}$ See Technical Note 18 at www.rotman.utoronto.ca/~hull/TechnicalNotes for the details. The "assume forward rates are realized" approach works exactly if the spread used for compounding, $s_{c}$, is zero or if it is applied so that $Q$ at time $t$ compounds to $Q(1+R\tau)(1+s_{c}\tau)$ at time $t+\tau$, where $R$ is LIBOR. If, as is more usual, it compounds to $Q[1+(R+s_{c})\tau]$, then there is a small approximation.
+[^1]: See Technical Note 18 at www.rotman.utoronto.ca/~hull/TechnicalNotes for the details. The "assume forward rates are realized" approach works exactly if the spread used for compounding, $s_{c}$, is zero or if it is applied so that $Q$ at time $t$ compounds to $Q(1+R\tau)(1+s_{c}\tau)$ at time $t+\tau$, where $R$ is LIBOR. If, as is more usual, it compounds to $Q[1+(R+s_{c})\tau]$, then there is a small approximation.
 
 <!-- page 787 -->
 
@@ -77,7 +77,7 @@ Other currency swaps are discussed in Section 7.11. In a floating-for-floating c
 
 Floating-for-floating and cross-currency interest rate swaps can be valued using the “assume forward rates are realized” rule. Future LIBOR rates in each currency are assumed to equal today's forward rates. This enables the cash flows in the currencies to be determined. The USD cash flows are discounted at the USD zero rate. The GBP cash flows are discounted at the GBP zero rate. The current exchange rate is then used to translate the two present values to a common currency.
 
-An adjustment to this procedure is sometimes made to reflect the realities of the market. In theory, a new floating-for-floating swap should involve exchanging LIBOR in one currency for LIBOR in another currency (with no spreads added). In practice, macroeconomic effects give rise to spreads. Financial institutions often adjust the discount rates they use to allow for this. As an example, suppose that market conditions are such that USD LIBOR is exchanged for Japanese yen (JPY) LIBOR minus 20 basis points in new floating-for-floating swaps of all maturities. In its currency swap valuations, a US financial institution might discount USD cash flows at USD LIBOR and discount JPY cash flows at JPY LIBOR minus 20 basis points.$^{2}$ It would do this in all swaps that involved both JPY and USD cash flows.
+An adjustment to this procedure is sometimes made to reflect the realities of the market. In theory, a new floating-for-floating swap should involve exchanging LIBOR in one currency for LIBOR in another currency (with no spreads added). In practice, macroeconomic effects give rise to spreads. Financial institutions often adjust the discount rates they use to allow for this. As an example, suppose that market conditions are such that USD LIBOR is exchanged for Japanese yen (JPY) LIBOR minus 20 basis points in new floating-for-floating swaps of all maturities. In its currency swap valuations, a US financial institution might discount USD cash flows at USD LIBOR and discount JPY cash flows at JPY LIBOR minus 20 basis points.[^2] It would do this in all swaps that involved both JPY and USD cash flows.
 
 # 33.4 MORE COMPLEX SWAPS
 
@@ -89,7 +89,7 @@ A plain vanilla interest rate swap is designed so that the floating rate of inte
 
 Suppose that the reset dates in the swap are $t_{i}$ for $i=0,1,\ldots,n$, with $\tau_{i}=t_{i+1}-t_{i}$. Define $R_{i}$ as the LIBOR rate for the period between $t_{i}$ and $t_{i+1}$, $F_{i}$ as the forward value of $R_{i}$, and $\sigma_{i}$ as the volatility of this forward rate. (The value of $\sigma_{i}$ is typically implied from caplet prices.) In a LIBOR-in-arrears swap, the payment on the floating side at
 
-[^9]: $^{2}$ This adjustment is ad hoc, but, if it is not made, traders make an immediate profit or loss every time they trade a new JPY/USD floating-for-floating swap.
+[^2]: This adjustment is ad hoc, but, if it is not made, traders make an immediate profit or loss every time they trade a new JPY/USD floating-for-floating swap.
 
 <!-- page 788 -->
 
@@ -213,9 +213,9 @@ The equity index is usually a total return index where dividends are reinvested 
 
 For an equity-for-floating swap such as that in Business Snapshot 33.3, the value at the start of its life is zero, assuming LIBOR discounting. This is because a financial institution can arrange to costlessly replicate the cash flows to one side by borrowing the principal on each payment date at LIBOR and investing it in the index until the next payment date with any dividends being reinvested. A similar argument shows that the swap is always worth zero immediately after a payment date.
 
-Between payment dates the equity cash flow and the LIBOR cash flow at the next payment date must be valued. The LIBOR cash flow was fixed at the last reset date and so can be valued easily. The value of the equity cash flow is $LE/E_{0}$, where $L$ is the principal, $E$ is the current value of the equity index, and $E_{0}$ is its value at the last payment date.$^{3}$
+Between payment dates the equity cash flow and the LIBOR cash flow at the next payment date must be valued. The LIBOR cash flow was fixed at the last reset date and so can be valued easily. The value of the equity cash flow is $LE/E_{0}$, where $L$ is the principal, $E$ is the current value of the equity index, and $E_{0}$ is its value at the last payment date.[^3]
 
-[^6]: $^{3}$ See Technical Note 19 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a more detailed discussion.
+[^3]: See Technical Note 19 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a more detailed discussion.
 
 <!-- page 792 -->
 
@@ -227,7 +227,7 @@ Some swaps contain embedded options. In this section we consider some commonly e
 
 Accrual swaps are swaps where the interest on one side accrues only when the floating reference rate is within a certain range. Sometimes the range remains fixed during the entire life of the swap; sometimes it is reset periodically.
 
-As a simple example of an accrual swap, consider a deal where a fixed rate $Q$ is exchanged for 3-month LIBOR every quarter and the fixed rate accrues only on days when 3-month LIBOR is below 8% per annum. Suppose that the principal is $L$. In a normal swap the fixed-rate payer would pay $QLn_{1}/n_{2}$ on each payment date where $n_{1}$ is the number of days in the preceding quarter and $n_{2}$ is the number of days in the year. (This assumes that the day count is actual/actual.) In an accrual swap, this is changed to $QLn_{3}/n_{2}$, where $n_{3}$ is the number of days in the preceding quarter that the 3-month LIBOR was below 8%. The fixed-rate payer saves $QL/n_{2}$ on each day when 3-month LIBOR is above 8%. $^{4}$ The fixed-rate payer's position can therefore be considered equivalent to a regular swap plus a series of binary options, one for each day of the life of the swap. The binary options pay off $QL/n_{2}$ when the 3-month LIBOR is above 8%.
+As a simple example of an accrual swap, consider a deal where a fixed rate $Q$ is exchanged for 3-month LIBOR every quarter and the fixed rate accrues only on days when 3-month LIBOR is below 8% per annum. Suppose that the principal is $L$. In a normal swap the fixed-rate payer would pay $QLn_{1}/n_{2}$ on each payment date where $n_{1}$ is the number of days in the preceding quarter and $n_{2}$ is the number of days in the year. (This assumes that the day count is actual/actual.) In an accrual swap, this is changed to $QLn_{3}/n_{2}$, where $n_{3}$ is the number of days in the preceding quarter that the 3-month LIBOR was below 8%. The fixed-rate payer saves $QL/n_{2}$ on each day when 3-month LIBOR is above 8%. [^4] The fixed-rate payer's position can therefore be considered equivalent to a regular swap plus a series of binary options, one for each day of the life of the swap. The binary options pay off $QL/n_{2}$ when the 3-month LIBOR is above 8%.
 
 To generalize, suppose that the LIBOR cutoff rate (8% in the case just considered) is $R_{K}$ and that payments are exchanged every $\tau$ years. Consider day $i$ during the life of the swap and suppose that $t_{i}$ is the time until day $i$. Suppose that the $\tau$-year LIBOR rate on day $i$ is $R_{i}$ so that interest accrues when $R_{i}<R_{K}$. Define $F_{i}$ as the forward value of $R_{i}$ and $\sigma_{i}$ as the volatility of $F_{i}$. (The latter is estimated from spot caplet volatilities.) Using the usual lognormal assumption, the probability that LIBOR is greater than $R_{K}$ in a world that is forward risk neutral with respect to a zero-coupon bond maturing at time $t_{i}+\tau$ is $N(d_{2})$, where
 
@@ -245,7 +245,7 @@ $$
 
 The total value of the binary options is obtained by summing this expression for every
 
-[^12]: $^{4}$ The usual convention is that, if a day is a holiday, the applicable rate is assumed to be the rate on the immediately preceding business day.
+[^4]: The usual convention is that, if a day is a holiday, the applicable rate is assumed to be the rate on the immediately preceding business day.
 
 <!-- page 793 -->
 
@@ -271,7 +271,7 @@ floating, our objective is to minimize the value of the fixed side; if we are re
 
 When the floating side is LIBOR plus a spread compounded at LIBOR, the cash flows corresponding to the spread rate of interest can be subtracted from the fixed side instead of adding them to the floating side. The option can then be valued as in the case where there is no spread.
 
-When the compounding is at LIBOR plus a spread, an approximate approach is as follows:$^{5}$
+When the compounding is at LIBOR plus a spread, an approximate approach is as follows:[^5]
 
 1. Calculate the value of the floating side of the swap at each cancelation date assuming forward rates are realized.
 
@@ -293,7 +293,7 @@ Commodity swaps are now becoming increasingly popular. A company that consumes 1
 
 A number of other types of swaps are discussed elsewhere in this book. For example, asset swaps are discussed in Chapter 24, total return swaps and various types of credit default swaps are covered in Chapter 25, and volatility and variance swaps are analyzed in Chapter 26.
 
-[^13]: $^{5}$ This approach is not perfectly accurate in that it assumes that the decision to exercise the cancelation option is not influenced by future payments being compounded at a rate different from LIBOR.
+[^5]: This approach is not perfectly accurate in that it assumes that the decision to exercise the cancelation option is not influenced by future payments being compounded at a rate different from LIBOR.
 
 <!-- page 795 -->
 
@@ -313,13 +313,13 @@ P&G were hoping that the spread would be zero and the deal would enable it to ex
 
 # Bizarre Deals
 
-Some swaps have payoffs that are calculated in quite bizarre ways. An example is a deal entered into between Procter and Gamble and Bankers Trust in 1993 (see Business Snapshot 33.4). The details of this transaction are in the public domain because it later became the subject of litigation.$^{6}$
+Some swaps have payoffs that are calculated in quite bizarre ways. An example is a deal entered into between Procter and Gamble and Bankers Trust in 1993 (see Business Snapshot 33.4). The details of this transaction are in the public domain because it later became the subject of litigation.[^6]
 
 # SUMMARY
 
 Swaps have proved to be very versatile financial instruments. Many swaps can be valued by (a) assuming that LIBOR (or some other floating reference rate) will equal its forward value and (b) discounting the resulting cash flows. These include plain vanilla interest swaps, most types of currency swaps, swaps where the principal changes in a predetermined way, swaps where the payment dates are different on each side, and compounding swaps.
 
-[^10]: $^{6}$ See D. J. Smith, “Aggressive Corporate Finance: A Close Look at the Procter and Gamble—Bankers Trust Leveraged Swap,” Journal of Derivatives 4, 4 (Summer 1997): 67–79.
+[^6]: See D. J. Smith, “Aggressive Corporate Finance: A Close Look at the Procter and Gamble—Bankers Trust Leveraged Swap,” Journal of Derivatives 4, 4 (Summer 1997): 67–79.
 
 <!-- page 796 -->
 

@@ -74,7 +74,7 @@ where $\tilde{\lambda}(t)$ is the average hazard rate between time $0$ and time 
 
 # 24.3 RECOVERY RATES
 
-When a company goes bankrupt, those that are owed money by the company file claims against the assets of the company.$^{1}$ Sometimes there is a reorganization in which these creditors agree to a partial payment of their claims. In other cases the assets are sold by the liquidator and the proceeds are used to meet the claims as far as possible. Some claims typically have priority over other claims and are met more fully.
+When a company goes bankrupt, those that are owed money by the company file claims against the assets of the company.[^1] Sometimes there is a reorganization in which these creditors agree to a partial payment of their claims. In other cases the assets are sold by the liquidator and the proceeds are used to meet the claims as far as possible. Some claims typically have priority over other claims and are met more fully.
 
 The recovery rate for a bond is normally defined as the bond's market value a few days after a default, as a percent of its face value. Table 24.2 provides historical data on average recovery rates for different categories of bonds. The average recovery rate ranges from 51.6% for bonds that are both senior to other lenders and secured to 24.7% for bonds that rank after other lenders with a security interest that is subordinate to other lenders.
 
@@ -82,7 +82,7 @@ The recovery rate for a bond is normally defined as the bond's market value a fe
 
 <table><tr><td>Class</td><td>Average recovery rate (%)</td></tr><tr><td>Senior secured bond</td><td>51.6</td></tr><tr><td>Senior unsecured bond</td><td>37.0</td></tr><tr><td>Senior subordinated bond</td><td>30.9</td></tr><tr><td>Subordinated bond</td><td>31.5</td></tr><tr><td>Junior subordinated bond</td><td>24.7</td></tr></table>
 
-[^18]: $^{1}$ In the United States, the claim made by a bond holder is the bond's face value plus accrued interest.
+[^1]: In the United States, the claim made by a bond holder is the bond's face value plus accrued interest.
 
 <!-- page 570 -->
 
@@ -90,11 +90,11 @@ The recovery rate for a bond is normally defined as the bond's market value a fe
 
 In Chapter 8, we saw that one of the lessons from the credit crisis of 2007 is that the average recovery rate on mortgages is negatively related to the mortgage default rate. As the mortgage default rate increases, foreclosures lead to more houses being offered for sale and a decline in house prices. This in turn results in a decline in recovery rates.
 
-The average recovery rate on corporate bonds exhibits a similar negative dependence on default rates.$^{2}$ In a year when the number of bonds defaulting is low, economic conditions are usually good and the average recovery rate on those bonds that do default might be as high as 60%; in a year when the default rate on corporate bonds is high, economic conditions are usually poor and the average recovery rate on the defaulting bonds might be as low as 30%. The result of the negative dependence is that a bad year for defaults is doubly bad for a lender because it is usually accompanied by a low recovery rate.
+The average recovery rate on corporate bonds exhibits a similar negative dependence on default rates.[^2] In a year when the number of bonds defaulting is low, economic conditions are usually good and the average recovery rate on those bonds that do default might be as high as 60%; in a year when the default rate on corporate bonds is high, economic conditions are usually poor and the average recovery rate on the defaulting bonds might be as low as 30%. The result of the negative dependence is that a bad year for defaults is doubly bad for a lender because it is usually accompanied by a low recovery rate.
 
 # 24.4 ESTIMATING DEFAULT PROBABILITIES FROM BOND YIELD SPREADS
 
-Tables such as Table 24.1 provide one way of estimating default probabilities. Another approach is to look at bond yield spreads. A bond's yield spread is the excess of the promised yield on the bond over the risk-free rate. The usual assumption is that the excess yield is compensation for the possibility of default.$^{3}$
+Tables such as Table 24.1 provide one way of estimating default probabilities. Another approach is to look at bond yield spreads. A bond's yield spread is the excess of the promised yield on the bond over the risk-free rate. The usual assumption is that the excess yield is compensation for the possibility of default.[^3]
 
 Suppose that the bond yield spread for a $T$-year bond is $s(T)$ per annum. This means that the average loss rate on the bond between time $0$ and time $T$ should be approximately $s(T)$ per annum. Suppose that the average hazard rate during this time is $\bar{\lambda}(T)$. Another expression for the average loss rate is $\bar{\lambda}(T)(1-R)$, where $R$ is the estimated recovery rate. This means that it is approximately true that
 
@@ -114,9 +114,9 @@ The approximation works very well in a wide range of situations.
 
 Suppose that 1-year, 2-year, and 3-year bonds issued by a corporation yield 150, 180, and 195 basis points more than the risk-free rate, respectively. If the recovery rate is estimated at 40%, the average hazard rate for year 1 given by equation (24.2) is $0.0150/(1-0.4)=0.025$ or 2.5% per annum. Similarly, the average hazard rate for years 1 and 2 is $0.0180/(1-0.4)=0.030$ or 3.0% per annum, and the average hazard rate for all three years is $0.0195/(1-0.4)=0.0325$ or 3.25%. These results imply that the average hazard rate for the second year is
 
-[^13]: $^{2}$ See E. I. Altman, B. Brady, A. Resti, and A. Sironi, "The Link between Default and Recovery Rates: Theory, Empirical Evidence, and Implications," Journal of Business, 78, 6 (2005): 2203–28.
+[^2]: See E. I. Altman, B. Brady, A. Resti, and A. Sironi, "The Link between Default and Recovery Rates: Theory, Empirical Evidence, and Implications," Journal of Business, 78, 6 (2005): 2203–28.
 
-[^14]: $^{3}$ This assumption is not perfect, as we discuss later. For example, the price of a corporate bond is affected by its liquidity. The lower the liquidity, the lower its price.
+[^3]: This assumption is not perfect, as we discuss later. For example, the price of a corporate bond is affected by its liquidity. The lower the liquidity, the lower its price.
 
 <!-- page 571 -->
 
@@ -165,7 +165,7 @@ The 2-year bond is considered next. Its default probabilities at times 3 months 
 
 The methods we have just presented for calculating default probabilities are critically dependent on the choice of a risk-free rate. The spreads in Example 24.1 are differences between bond yields and risk-free rates. The calculation of the expected losses from default implied by bond prices in Example 24.2 depends on calculating the prices of risk-free bonds. The benchmark risk-free rate used by bond traders is usually a Treasury rate. For example, a bond trader might quote the yield on a bond as being a spread of 250 basis points over Treasuries. However, as discussed in Section 9.1, Treasury rates are too low to be useful proxies for risk-free rates.
 
-Credit default swap (CDS) spreads, which were briefly explained in Section 7.11 and will be discussed in more detail in Chapter 25, provide a credit spread estimate that does not depend on the risk-free rate. A number of researchers have attempted to imply risk-free rates by comparing bond yields to CDS spreads. The evidence is that the implied risk-free rate is close to the corresponding LIBOR/swap rate. For example, one estimate puts implied risk-free rates at about 10 basis points below LIBOR/swap rates.$^{4}$
+Credit default swap (CDS) spreads, which were briefly explained in Section 7.11 and will be discussed in more detail in Chapter 25, provide a credit spread estimate that does not depend on the risk-free rate. A number of researchers have attempted to imply risk-free rates by comparing bond yields to CDS spreads. The evidence is that the implied risk-free rate is close to the corresponding LIBOR/swap rate. For example, one estimate puts implied risk-free rates at about 10 basis points below LIBOR/swap rates.[^4]
 
 # Asset Swap Spreads
 
@@ -181,7 +181,7 @@ To explain how asset swaps work, consider the situation where an asset swap spre
 
 The effect of all this is that the present value of the asset swap spread is the amount by which the price of the corporate bond is exceeded by the price of a similar risk-free
 
-[^11]: $^{4}$ See J. Hull, M. Predescu, and A. White, “The Relationship between Credit Default Swap Spreads, Bond Yields, and Credit Rating Announcements,” Journal of Banking and Finance, 28 (November 2004): 2789–2811.
+[^4]: See J. Hull, M. Predescu, and A. White, “The Relationship between Credit Default Swap Spreads, Bond Yields, and Credit Rating Announcements,” Journal of Banking and Finance, 28 (November 2004): 2789–2811.
 
 <!-- page 573 -->
 
@@ -227,17 +227,17 @@ $$
 
 or 1.15%.
 
-Table 24.3 shows that the ratio of the hazard rate backed out from bond prices to the hazard rate calculated from historical data is very high for investment-grade companies and tends to decline as a company’s credit rating declines.$^{5}$ The difference between the two hazard rates tends to increase as the credit rating declines.
+Table 24.3 shows that the ratio of the hazard rate backed out from bond prices to the hazard rate calculated from historical data is very high for investment-grade companies and tends to decline as a company’s credit rating declines.[^5] The difference between the two hazard rates tends to increase as the credit rating declines.
 
 Table 24.4 provides another way of looking at these results. It shows the excess return over the risk-free rate (still assumed to be the 7-year swap rate minus 10 basis points) earned by investors in bonds with different credit rating. Consider again an A-rated bond. The average spread over 7-year Treasuries is 111 basis points. Of this, 42 basis points are accounted for by the average spread between 7-year Treasuries and our proxy for the risk-free rate. A spread of 12 basis points is necessary to cover expected defaults. (This equals the historical hazard rate from Table 24.3 multiplied by 0.6 to allow for recoveries.) This leaves an excess return (after expected defaults have been taken into account) of 57 basis points.
 
-Tables 24.3 and 24.4 show that a large percentage difference between default probability estimates translates into a small (but significant) excess return on the bond. For Aaa-rated bonds, the ratio of the two hazard rates is 17.0, but the expected excess return is only 34 basis points. The excess return tends to increase as credit quality declines.$^{6}$
+Tables 24.3 and 24.4 show that a large percentage difference between default probability estimates translates into a small (but significant) excess return on the bond. For Aaa-rated bonds, the ratio of the two hazard rates is 17.0, but the expected excess return is only 34 basis points. The excess return tends to increase as credit quality declines.[^6]
 
 The excess return in Table 24.4 does not remain constant through time. Credit spreads, and therefore excess returns, were high in 2001, 2002, and the first half of 2003. After that they were fairly low until the credit crisis.
 
-[^9]: $^{5}$ The results in Tables 24.3 and 24.4 are updates of the results in J. Hull, M. Predescu, and A. White, “Bond Prices, Default Probabilities, and Risk Premiums,” Journal of Credit Risk, 1, 2 (Spring 2005): 53–60.
+[^5]: The results in Tables 24.3 and 24.4 are updates of the results in J. Hull, M. Predescu, and A. White, “Bond Prices, Default Probabilities, and Risk Premiums,” Journal of Credit Risk, 1, 2 (Spring 2005): 53–60.
 
-[^10]: $^{6}$ The results for B-rated bonds in Tables 24.3 and 24.4 run counter to the overall pattern.
+[^6]: The results for B-rated bonds in Tables 24.3 and 24.4 run counter to the overall pattern.
 
 <!-- page 575 -->
 
@@ -249,17 +249,17 @@ Default probabilities or hazard rates calculated from historical data are real-w
 
 Why do we see such big differences between real-world and risk-neutral default probabilities? As we have just argued, this is the same as asking why corporate bond traders earn more than the risk-free rate on average.
 
-One reason often advanced for the results is that corporate bonds are relatively illiquid and the returns on bonds are higher than they would otherwise be to compensate for this. This is true, but research shows that it does not fully explain the results in Table 24.4.$^{7}$ Another possible reason for the results is that the subjective default probabilities of bond traders may be much higher than the those given in Table 24.1. Bond traders may be allowing for depression scenarios much worse than anything seen during the period covered by historical data. However, it is difficult to see how this can explain a large part of the excess return that is observed.
+One reason often advanced for the results is that corporate bonds are relatively illiquid and the returns on bonds are higher than they would otherwise be to compensate for this. This is true, but research shows that it does not fully explain the results in Table 24.4.[^7] Another possible reason for the results is that the subjective default probabilities of bond traders may be much higher than the those given in Table 24.1. Bond traders may be allowing for depression scenarios much worse than anything seen during the period covered by historical data. However, it is difficult to see how this can explain a large part of the excess return that is observed.
 
 By far the most important reason for the results in Tables 24.3 and 24.4 is that bonds do not default independently of each other. There are periods of time when default rates are very low and periods of time when they are very high. Evidence for this can be obtained by looking at the default rates in different years. Moody’s statistics show that since 1970 the default rate per year has ranged from a low of 0.09% in 1979 to highs of 3.97% and 5.35% in 2001 and 2009, respectively. The year-to-year variation in default rates gives rise to systematic risk (i.e., risk that cannot be diversified away) and bond traders earn an excess expected return for bearing the risk. (This is similar to the excess expected return earned by equity holders that is calculated by the capital asset pricing model—see the appendix to Chapter 3.) The variation in default rates from year to year may be because of overall economic conditions and it may be because a default by one company has a ripple effect resulting in defaults by other companies. (The latter is referred to by researchers as credit contagion.)
 
 In addition to the systematic risk we have just talked about, there is nonsystematic (or idiosyncratic) risk associated with each bond. If we were talking about stocks, we would argue that investors can to a large extent diversify away the nonsystematic risk by choosing a portfolio of, say, 30 stocks. They should not therefore demand a risk premium for bearing nonsystematic risk. For bonds, the arguments are not so clear-cut. Bond returns are highly skewed with limited upside. (For example, on an individual bond, there
 
-[^7]: 7 For example, J. Dick-Nielsen, P. Feldhütter, and D. Lando, “Corporate Bond Liquidity before and after the Onset of the Subprime Crisis,” Journal of Financial Economics, 103, 3 (2012), 471–92, uses a number of different liquidity measures and a large database of bond trades. It shows that the liquidity component of credit spreads is relatively small.
+[^7]: For example, J. Dick-Nielsen, P. Feldhütter, and D. Lando, “Corporate Bond Liquidity before and after the Onset of the Subprime Crisis,” Journal of Financial Economics, 103, 3 (2012), 471–92, uses a number of different liquidity measures and a large database of bond trades. It shows that the liquidity component of credit spreads is relatively small.
 
 <!-- page 576 -->
 
-might be a 99.75% chance of a 7% return in a year, and a 0.25% chance of a -60% return in the year, the first outcome corresponding to no default and the second to default.) This type of risk is difficult to “diversify away”.$^{8}$ It would require tens of thousands of different bonds. In practice, many bond portfolios are far from fully diversified. As a result, bond traders may earn an extra return for bearing nonsystematic risk as well as for bearing the systematic risk mentioned in the previous paragraph.
+might be a 99.75% chance of a 7% return in a year, and a 0.25% chance of a -60% return in the year, the first outcome corresponding to no default and the second to default.) This type of risk is difficult to “diversify away”.[^8] It would require tens of thousands of different bonds. In practice, many bond portfolios are far from fully diversified. As a result, bond traders may earn an extra return for bearing nonsystematic risk as well as for bearing the systematic risk mentioned in the previous paragraph.
 
 # Which Default Probability Estimate Should Be Used?
 
@@ -269,7 +269,7 @@ At this stage it is natural to ask whether we should use real-world or risk-neut
 
 When we use a table such as Table 24.1 to estimate a company’s real-world probability of default, we are relying on the company’s credit rating. Unfortunately, credit ratings are revised relatively infrequently. This has led some analysts to argue that equity prices can provide more up-to-date information for estimating default probabilities.
 
-In 1974, Merton proposed a model where a company’s equity is an option on the assets of the company.$^{9}$ Suppose, for simplicity, that a firm has one zero-coupon bond outstanding and that the bond matures at time $T$. Define:
+In 1974, Merton proposed a model where a company’s equity is an option on the assets of the company.[^9] Suppose, for simplicity, that a firm has one zero-coupon bond outstanding and that the bond matures at time $T$. Define:
 
 $V_{0}$: Value of company's assets today
 
@@ -293,9 +293,9 @@ $$
 
 This shows that the equity is a call option on the value of the assets with a strike price
 
-[^16]: $^{8}$ See J. D. Amato and E. M. Remolona, “The Credit Spread Puzzle,” BIS Quarterly Review, 5 (Dec. 2003): 51–63.
+[^8]: See J. D. Amato and E. M. Remolona, “The Credit Spread Puzzle,” BIS Quarterly Review, 5 (Dec. 2003): 51–63.
 
-[^17]: $^{9}$ See R. Merton “On the Pricing of Corporate Debt: The Risk Structure of Interest Rates,” Journal of Finance, 29 (1974): 449–70.
+[^9]: See R. Merton “On the Pricing of Corporate Debt: The Risk Structure of Interest Rates,” Journal of Finance, 29 (1974): 449–70.
 
 <!-- page 577 -->
 
@@ -319,7 +319,7 @@ $$
 \sigma_{E}E_{0}=\frac{\partial E}{\partial V}\sigma_{V}V_{0}=N(d_{1})\sigma_{V}V_{0}\tag{24.4}
 $$
 
-This provides another equation that must be satisfied by $V_{0}$ and $\sigma_{V}$. Equations (24.3) and (24.4) provide a pair of simultaneous equations that can be solved for $V_{0}$ and $\sigma_{V}$.$^{10}$
+This provides another equation that must be satisfied by $V_{0}$ and $\sigma_{V}$. Equations (24.3) and (24.4) provide a pair of simultaneous equations that can be solved for $V_{0}$ and $\sigma_{V}$.[^10]
 
 # Example 24.3
 
@@ -327,11 +327,11 @@ The value of a company’s equity is $3 million and the volatility of the equity
 
 The basic Merton model we have just presented has been extended in a number of ways. For example, one version of the model assumes that a default occurs whenever the value of the assets falls below a barrier level. Another allows payments on debt instruments to be required at more than one time.
 
-How well do the default probabilities produced by Merton’s model and its extensions correspond to actual default experience? The answer is that Merton’s model and its extensions produce a good ranking of default probabilities (risk-neutral or real-world). This means that a monotonic transformation can be used to convert the probability of default output from Merton’s model into a good estimate of either the real-world or risk-neutral default probability.$^{11}$ It may seem strange to take a default probability
+How well do the default probabilities produced by Merton’s model and its extensions correspond to actual default experience? The answer is that Merton’s model and its extensions produce a good ranking of default probabilities (risk-neutral or real-world). This means that a monotonic transformation can be used to convert the probability of default output from Merton’s model into a good estimate of either the real-world or risk-neutral default probability.[^11] It may seem strange to take a default probability
 
-[^14]: $^{10}$ To solve two nonlinear equations of the form $F(x,y)=0$ and $G(x,y)=0$, the Solver routine in Excel can be asked to find the values of $x$ and $y$ that minimize $[F(x,y)]^{2}+[G(x,y)]^{2}$.
+[^10]: To solve two nonlinear equations of the form $F(x,y)=0$ and $G(x,y)=0$, the Solver routine in Excel can be asked to find the values of $x$ and $y$ that minimize $[F(x,y)]^{2}+[G(x,y)]^{2}$.
 
-[^15]: $^{11}$ Moody's KMV provides a service that transforms a default probability produced by Merton's model into a real-world default probability (which it refers to as an expected default frequency, or EDF). CreditGrades use Merton's model to estimate credit spreads, which are closely linked to risk-neutral default probabilities.
+[^11]: Moody's KMV provides a service that transforms a default probability produced by Merton's model into a real-world default probability (which it refers to as an expected default frequency, or EDF). CreditGrades use Merton's model to estimate credit spreads, which are closely linked to risk-neutral default probabilities.
 
 <!-- page 578 -->
 
@@ -405,11 +405,11 @@ There is a two-way zero-threshold collateral agreement between a bank and its co
 
 4. On a particular simulation trial the value of outstanding transactions to the bank at time $\tau$ is $-50$ and the value $20$ days earlier is $-55$. In this case, it is assumed that $55$ of collateral is held by the counterparty $20$ days before time $\tau$ and, in the event of a default at time $\tau$, none of it is returned. The bank's exposure is therefore $5$, the excess collateral it has posted.
 
-In addition to calculating CVA, banks usually calculate peak exposure at the midpoint of each interval. This is a high percentile of the exposures given by the Monte Carlo simulation trials. For example, if the percentile is 97.5% and there are 10,000 Monte Carlo trials, the peak exposure at a particular midpoint is the 250th highest exposure at that point. The maximum peak exposure is the maximum of the peak exposures at all midpoints.$^{12}$
+In addition to calculating CVA, banks usually calculate peak exposure at the midpoint of each interval. This is a high percentile of the exposures given by the Monte Carlo simulation trials. For example, if the percentile is 97.5% and there are 10,000 Monte Carlo trials, the peak exposure at a particular midpoint is the 250th highest exposure at that point. The maximum peak exposure is the maximum of the peak exposures at all midpoints.[^12]
 
 Banks usually store all the paths sampled for all market variables and all the valuations calculated on each path. This enables the impact of a new transaction on CVA and DVA to be calculated relatively quickly. Only the value of the new transaction for each sample path needs to be calculated in order to determine its incremental effect
 
-[^10]: ^{12} There is a theoretical issue here (which is usually ignored). The peak exposure is a scenario analysis measure and should be calculated using real-world default estimates rather than risk-neutral estimates.
+[^12]: There is a theoretical issue here (which is usually ignored). The peak exposure is a scenario analysis measure and should be calculated using real-world default estimates rather than risk-neutral estimates.
 
 <!-- page 581 -->
 
@@ -559,9 +559,9 @@ The no-default value of the forward contract is $(1,600-1,500)e^{-0.05\times2}=9
 
 The term default correlation is used to describe the tendency for two companies to default at about the same time. There are a number of reasons why default correlation exists. Companies in the same industry or the same geographic region tend to be affected similarly by external events and as a result may experience financial difficulties at the same time. Economic conditions generally cause average default rates to be higher in some years than in other years. A default by one company may cause a default by another—the credit contagion effect. Default correlation means that credit risk cannot be completely diversified away and is the major reason why risk-neutral default probabilities are greater than real-world default probabilities (see Section 24.5).
 
-Default correlation is important in the determination of probability distributions for default losses from a portfolio of exposures to different counterparties.$^{13}$ Two types of
+Default correlation is important in the determination of probability distributions for default losses from a portfolio of exposures to different counterparties.[^13] Two types of
 
-[^17]: 13 A binomial correlation measure that has been used by rating agencies is described in Technical Note 26 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
+[^13]: A binomial correlation measure that has been used by rating agencies is described in Technical Note 26 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
 
 <!-- page 585 -->
 
@@ -599,7 +599,7 @@ $$
 x_{i}=N^{-1}[Q_{i}(t_{i})]
 $$
 
-where $Q_{i}$ is the cumulative probability distribution for $t_{i}$. It is then assumed that the $x_{i}$ are multivariate normal. The default correlation between $t_{i}$ and $t_{j}$ is measured as the correlation between $x_{i}$ and $x_{j}$. This is referred to as the copula correlation.$^{14}$
+where $Q_{i}$ is the cumulative probability distribution for $t_{i}$. It is then assumed that the $x_{i}$ are multivariate normal. The default correlation between $t_{i}$ and $t_{j}$ is measured as the correlation between $x_{i}$ and $x_{j}$. This is referred to as the copula correlation.[^14]
 
 The Gaussian copula is a useful way of representing the correlation structure between variables that are not normally distributed. It allows the correlation structure of the variables to be estimated separately from their marginal (unconditional) distributions. Although the variables themselves are not multivariate normal, the approach assumes that after a transformation is applied to each variable they are multivariate normal.
 
@@ -611,7 +611,7 @@ Suppose that we wish to simulate defaults during the next 5 years in 10 companie
 
 To avoid defining a different correlation between $x_{i}$ and $x_{j}$ for each pair of companies $i$ and $j$ in the Gaussian copula model, a one-factor model is often used. The assumption
 
-[^11]: $^{14}$ As an approximation, the copula correlation between $t_{i}$ and $t_{j}$ is often assumed to be the correlation between the equity returns for companies $i$ and $j$.
+[^14]: As an approximation, the copula correlation between $t_{i}$ and $t_{j}$ is often assumed to be the correlation between the equity returns for companies $i$ and $j$.
 
 <!-- page 587 -->
 
@@ -653,7 +653,7 @@ Credit value at risk can be defined analogously to the way value at risk is defi
 
 Consider a bank with a very large portfolio of similar loans. As an approximation, assume that the probability of default is the same for each loan and the correlation between each pair of loans is the same. When the Gaussian copula model for time to default is used, the right-hand side of equation (24.9) is to a good approximation equal to the percentage of defaults by time $T$ as a function of $F$. The factor $F$ has a standard normal distribution. We are $X\%$ certain that its value will be greater than
 
-[^18]: $^{15}$ The parameter $a_{i}$ is sometimes approximated as the correlation of company $i$'s equity returns with a well-diversified market index.
+The parameter $a_{i}$ is sometimes approximated as the correlation of company $i$'s equity returns with a well-diversified market index.
 
 <!-- page 588 -->
 
@@ -663,8 +663,8 @@ $$
 V(X,T)=N\left(\frac{N^{-1}[Q(T)]+\sqrt{\rho}N^{-1}(X)}{\sqrt{1-\rho}}\right)\tag{24.10}
 $$
 
-This result was first produced by Vasicek.$^{16}$ As in equation (24.9), $Q(T)$ is the probability of default by time $T$ and $\rho$ is the copula correlation between any pair of loans.
-A rough estimate of the credit VaR when an $X\%$ confidence level is used and the time horizon is $T$ is therefore $L(1-R)V(X,T)$, where $L$ is the size of the loan portfolio and $R$ is the recovery rate. The contribution of a particular loan of size $L_{i}$ to the credit VaR is $L_{i}(1-R)V(X,T)$. This model underlies some of the formulas that regulators use for credit risk capital.$^{17}$
+This result was first produced by Vasicek.[^16] As in equation (24.9), $Q(T)$ is the probability of default by time $T$ and $\rho$ is the copula correlation between any pair of loans.
+A rough estimate of the credit VaR when an $X\%$ confidence level is used and the time horizon is $T$ is therefore $L(1-R)V(X,T)$, where $L$ is the size of the loan portfolio and $R$ is the recovery rate. The contribution of a particular loan of size $L_{i}$ to the credit VaR is $L_{i}(1-R)V(X,T)$. This model underlies some of the formulas that regulators use for credit risk capital.[^17]
 
 # Example 24.7
 
@@ -684,9 +684,9 @@ This approach is liable to be computationally quite time intensive. However, it 
 
 Table 24.5 is typical of the historical data provided by rating agencies on credit rating changes and could be used as a basis for a CreditMetrics Monte Carlo simulation. It shows the percentage probability of a bond moving from one rating
 
-[^13]: $^{16}$ See O. Vasicek, “Probability of Loss on a Loan Portfolio,” Working Paper, KMV, 1987. Vasicek’s results were published in Risk magazine in December 2002 under the title “Loan Portfolio Value”.
+[^16]: See O. Vasicek, “Probability of Loss on a Loan Portfolio,” Working Paper, KMV, 1987. Vasicek’s results were published in Risk magazine in December 2002 under the title “Loan Portfolio Value”.
 
-[^15]: $^{17}$ For further details, see J. Hull, Risk Management and Financial Institutions, 3rd edn. Hoboken, NJ: Wiley, 2012.
+[^17]: For further details, see J. Hull, Risk Management and Financial Institutions, 3rd edn. Hoboken, NJ: Wiley, 2012.
 
 <!-- page 589 -->
 
@@ -694,7 +694,7 @@ Table 24.5 is typical of the historical data provided by rating agencies on cred
 
 <table><tr><td rowspan="2">Initial rating</td><td colspan="9">Rating at year-end</td></tr><tr><td>Aaa</td><td>Aa</td><td>A</td><td>Baa</td><td>Ba</td><td>B</td><td>Caa</td><td>Ca-C</td><td>Default</td></tr><tr><td>Aaa</td><td>90.59</td><td>8.31</td><td>0.89</td><td>0.17</td><td>0.03</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>Aa</td><td>1.25</td><td>89.48</td><td>8.05</td><td>0.90</td><td>0.20</td><td>0.04</td><td>0.01</td><td>0.01</td><td>0.08</td></tr><tr><td>A</td><td>0.08</td><td>2.97</td><td>89.80</td><td>6.08</td><td>0.79</td><td>0.13</td><td>0.03</td><td>0.01</td><td>0.10</td></tr><tr><td>Baa</td><td>0.04</td><td>0.30</td><td>4.58</td><td>88.43</td><td>5.35</td><td>0.84</td><td>0.14</td><td>0.02</td><td>0.30</td></tr><tr><td>Ba</td><td>0.01</td><td>0.09</td><td>0.52</td><td>6.61</td><td>82.88</td><td>7.72</td><td>0.67</td><td>0.07</td><td>1.43</td></tr><tr><td>B</td><td>0.01</td><td>0.05</td><td>0.16</td><td>0.65</td><td>6.39</td><td>81.69</td><td>6.40</td><td>0.57</td><td>4.08</td></tr><tr><td>Caa</td><td>0.00</td><td>0.02</td><td>0.03</td><td>0.19</td><td>0.81</td><td>9.49</td><td>72.06</td><td>4.11</td><td>13.29</td></tr><tr><td>Ca-C</td><td>0.00</td><td>0.03</td><td>0.12</td><td>0.07</td><td>0.57</td><td>3.48</td><td>9.12</td><td>57.93</td><td>28.69</td></tr><tr><td>Default</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>100.00</td></tr></table>
 
-category to another during a 1-year period. For example, a bond that starts with an A credit rating has a 90.91% chance of still having an A rating at the end of 1 year. It has a 0.05% chance of defaulting during the year, a 0.09% chance of dropping to B, and so on.$^{18}$
+category to another during a 1-year period. For example, a bond that starts with an A credit rating has a 90.91% chance of still having an A rating at the end of 1 year. It has a 0.05% chance of defaulting during the year, a 0.09% chance of dropping to B, and so on.[^18]
 
 In sampling to determine credit losses, the credit rating changes for different counterparties should not be assumed to be independent. A Gaussian copula model is typically used to construct a joint probability distribution of rating changes similarly to the way it is used in the model in the previous section to describe the joint probability distribution of times to default. The copula correlation between the rating transitions for two companies is usually set equal to the correlation between their equity returns using a factor model similar to that in Section 24.8.
 
@@ -706,7 +706,7 @@ $$
 
 it becomes $A$ if $-2.7065\leq x_{B}<-1.6527$; and so on. The Aaa never defaults during the year. The Baa defaults when $x_{B}>N^{-1}(0.9970)$, that is when $x_{B}>2.7478$.
 
-[^7]: 18 Technical Note 11 at www.rotman.utoronto.ca/~hull/TechnicalNotes explains how a table such as Table 24.5 can be used to calculate transition matrices for periods other than 1 year.
+[^18]: Technical Note 11 at www.rotman.utoronto.ca/~hull/TechnicalNotes explains how a table such as Table 24.5 can be used to calculate transition matrices for periods other than 1 year.
 
 <!-- page 590 -->
 

@@ -29,15 +29,15 @@ It is competition in the marketplace that tends to ensure that weak-form market 
 
 # 14.2 CONTINUOUS-TIME STOCHASTIC PROCESSES
 
-Consider a variable that follows a Markov stochastic process. Suppose that its current value is $10$ and that the change in its value during a year is $\phi(0,1)$, where $\phi(m,v)$ denotes a probability distribution that is normally distributed with mean $m$ and variance $v$.$^{2}$ What is the probability distribution of the change in the value of the variable during $2$ years?
+Consider a variable that follows a Markov stochastic process. Suppose that its current value is $10$ and that the change in its value during a year is $\phi(0,1)$, where $\phi(m,v)$ denotes a probability distribution that is normally distributed with mean $m$ and variance $v$.[^2] What is the probability distribution of the change in the value of the variable during $2$ years?
 
 The change in 2 years is the sum of two normal distributions, each of which has a mean of zero and variance of 1.0. Because the variable is Markov, the two probability distributions are independent. When we add two independent normal distributions, the result is a normal distribution where the mean is the sum of the means and the variance is the sum of the variances. The mean of the change during 2 years in the variable we are considering is, therefore, zero and the variance of this change is 2.0. Hence, the change in the variable over 2 years has the distribution $\phi(0,2)$. The standard deviation of the change is $\sqrt{2}$.
 
 Consider next the change in the variable during 6 months. The variance of the change in the value of the variable during 1 year equals the variance of the change during the first 6 months plus the variance of the change during the second 6 months. We assume these are the same. It follows that the variance of the change during a 6-month period must be 0.5. Equivalently, the standard deviation of the change is $\sqrt{0.5}$. The probability distribution for the change in the value of the variable during 6 months is $\phi(0,0.5)$.
 
-[^7]: $^{1}$ Statistical properties of the stock price history may be useful in determining the characteristics of the stochastic process followed by the stock price (e.g., its volatility). The point being made here is that the particular path followed by the stock in the past is irrelevant.
+Statistical properties of the stock price history may be useful in determining the characteristics of the stochastic process followed by the stock price (e.g., its volatility). The point being made here is that the particular path followed by the stock in the past is irrelevant.
 
-[^8]: $^{2}$ Variance is the square of standard deviation. The standard deviation of a 1-year change in the value of the variable we are considering is therefore 1.0.
+[^2]: Variance is the square of standard deviation. The standard deviation of a 1-year change in the value of the variable we are considering is therefore 1.0.
 
 <!-- page 327 -->
 
@@ -115,7 +115,7 @@ Figure 14.1 illustrates what happens to the path followed by $z$ as the limit $\
 
 1. The expected length of the path followed by $z$ in any time interval is infinite.
 
-2. The expected number of times $z$ equals any particular value in any time interval is infinite.$^{3}$
+2. The expected number of times $z$ equals any particular value in any time interval is infinite.[^3]
 
 # Generalized Wiener Process
 
@@ -129,7 +129,7 @@ where $a$ and $b$ are constants.
 
 To understand equation (14.3), it is useful to consider the two components on the right-hand side separately. The $a$ $dt$ term implies that $x$ has an expected drift rate of $a$ per unit of time. Without the $b$ $dz$ term, the equation is $dx=a$ $dt$, which implies that
 
-[^17]: $^{3}$ This is because $z$ has some nonzero probability of equaling any value $v$ in the time interval. If it equals $v$ in time $t$, the expected number of times it equals $v$ in the immediate vicinity of $t$ is infinite.
+[^3]: This is because $z$ has some nonzero probability of equaling any value $v$ in the time interval. If it equals $v$ in time $t$, the expected number of times it equals $v$ in the immediate vicinity of $t$ is infinite.
 
 <!-- page 329 -->
 
@@ -345,17 +345,17 @@ $$
 \Delta S=0.00288\times102.45+0.0416\times102.45\times1.44=6.43
 $$
 
-So, at the beginning of the next period, the stock price is $108.88, and so on.$^{4}$ Note that, because the process we are simulating is Markov, the samples for $\epsilon$ should be independent of each other.
+So, at the beginning of the next period, the stock price is $108.88, and so on.[^4] Note that, because the process we are simulating is Markov, the samples for $\epsilon$ should be independent of each other.
 
 Table 14.1 assumes that stock prices are measured to the nearest cent. It is important to realize that the table shows only one possible pattern of stock price movements. Different random samples would lead to different price movements. Any small time interval $\Delta t$ can be used in the simulation. In the limit as $\Delta t\to0$, a perfect description of the stochastic process is obtained. The final stock price of 111.54 in Table 14.1 can be regarded as a random sample from the distribution of stock prices at the end of 10 weeks. By repeatedly simulating movements in the stock price, a complete probability distribution of the stock price at the end of this time is obtained. Monte Carlo simulation is discussed in more detail in Chapter 21.
 
 # 14.4 THE PARAMETERS
 
-The process for a stock price developed in this chapter involves two parameters, $\mu$ and $\sigma$. The parameter $\mu$ is the expected return (annualized) earned by an investor in a short period of time. Most investors require higher expected returns to induce them to take higher risks. It follows that the value of $\mu$ should depend on the risk of the return from the stock.$^{5}$ It should also depend on the level of interest rates in the economy. The higher the level of interest rates, the higher the expected return required on any given stock.
+The process for a stock price developed in this chapter involves two parameters, $\mu$ and $\sigma$. The parameter $\mu$ is the expected return (annualized) earned by an investor in a short period of time. Most investors require higher expected returns to induce them to take higher risks. It follows that the value of $\mu$ should depend on the risk of the return from the stock.[^5] It should also depend on the level of interest rates in the economy. The higher the level of interest rates, the higher the expected return required on any given stock.
 
-[^8]: $^{4}$ In practice, it is more efficient to sample $\ln S$ rather than $S$, as will be discussed in Section 21.6.
+[^4]: In practice, it is more efficient to sample $\ln S$ rather than $S$, as will be discussed in Section 21.6.
 
-[^9]: $^{5}$ More precisely, $\mu$ depends on that part of the risk that cannot be diversified away by the investor.
+[^5]: More precisely, $\mu$ depends on that part of the risk that cannot be diversified away by the investor.
 
 <!-- page 335 -->
 
@@ -400,7 +400,7 @@ The results here can be generalized. When there are three different variables fo
 
 # 14.6 ITÔ'S LEMMA
 
-The price of a stock option is a function of the underlying stock's price and time. More generally, we can say that the price of any derivative is a function of the stochastic variables underlying the derivative and time. A serious student of derivatives must, therefore, acquire some understanding of the behavior of functions of stochastic variables. An important result in this area was discovered by the mathematician K. Itô in 1951,$^{6}$ and is known as Itô's lemma.
+The price of a stock option is a function of the underlying stock's price and time. More generally, we can say that the price of any derivative is a function of the stochastic variables underlying the derivative and time. A serious student of derivatives must, therefore, acquire some understanding of the behavior of functions of stochastic variables. An important result in this area was discovered by the mathematician K. Itô in 1951,[^6] and is known as Itô's lemma.
 
 Suppose that the value of a variable $x$ follows the Itô process
 
@@ -442,7 +442,7 @@ $$
 
 Note that both $S$ and $G$ are affected by the same underlying source of uncertainty, $dz$. This proves to be very important in the derivation of the Black–Scholes–Merton results.
 
-[^22]: $^{6}$ See K. Itô, “On Stochastic Differential Equations,” Memoirs of the American Mathematical Society, 4 (1951): 1–51.
+[^6]: See K. Itô, “On Stochastic Differential Equations,” Memoirs of the American Mathematical Society, 4 (1951): 1–51.
 
 <!-- page 337 -->
 

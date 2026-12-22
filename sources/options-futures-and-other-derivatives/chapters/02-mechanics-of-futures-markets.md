@@ -37,13 +37,13 @@ The vast majority of futures contracts do not lead to delivery. The reason is th
 
 contract. Closing out a position means entering into the opposite trade to the original one. For example, the New York trader who bought a September corn futures contract on June 5 can close out the position by selling (i.e., shorting) one September corn futures contract on, say, July 20. The Kansas trader who sold (i.e., shorted) a September contract on June 5 can close out the position by buying one September contract on, say, August 25. In each case, the trader’s total gain or loss is determined by the change in the futures price between June 5 and the day when the contract is closed out.
 
-Delivery is so unusual that traders sometimes forget how the delivery process works (see Business Snapshot 2.1). Nevertheless, we will review delivery procedures later in this chapter. This is because it is the possibility of final delivery that ties the futures price to the spot price.$^{1}$
+Delivery is so unusual that traders sometimes forget how the delivery process works (see Business Snapshot 2.1). Nevertheless, we will review delivery procedures later in this chapter. This is because it is the possibility of final delivery that ties the futures price to the spot price.[^1]
 
 # 2.2 SPECIFICATION OF A FUTURES CONTRACT
 
 When developing a new contract, the exchange must specify in some detail the exact nature of the agreement between the two parties. In particular, it must specify the asset, the contract size (exactly how much of the asset will be delivered under one contract), where delivery can be made, and when delivery can be made.
 
-Sometimes alternatives are specified for the grade of the asset that will be delivered or for the delivery locations. As a general rule, it is the party with the short position (the party that has agreed to sell the asset) that chooses what will happen when alternatives are specified by the exchange.$^{2}$ When the party with the short position is ready to deliver, it files a notice of intention to deliver with the exchange. This notice indicates any selections it has made with respect to the grade of asset that will be delivered and the delivery location.
+Sometimes alternatives are specified for the grade of the asset that will be delivered or for the delivery locations. As a general rule, it is the party with the short position (the party that has agreed to sell the asset) that chooses what will happen when alternatives are specified by the exchange.[^2] When the party with the short position is ready to deliver, it files a notice of intention to deliver with the exchange. This notice indicates any selections it has made with respect to the grade of asset that will be delivered and the delivery location.
 
 # The Asset
 
@@ -53,9 +53,9 @@ For some commodities a range of grades can be delivered, but the price received 
 
 The financial assets in futures contracts are generally well defined and unambiguous. For example, there is no need to specify the grade of a Japanese yen. However, there are
 
-[^9]: $^{1}$ As mentioned in Chapter 1, the spot price is the price for almost immediate delivery.
+[^1]: As mentioned in Chapter 1, the spot price is the price for almost immediate delivery.
 
-[^10]: $^{2}$ There are exceptions. As pointed out by J. E. Newsome, G. H. F. Wang, M. E. Boyd, and M. J. Fuller in “Contract Modifications and the Basic Behavior of Live Cattle Futures,” Journal of Futures Markets, 24, 6 (2004), 557–90, the CME gave the buyer some delivery options in live cattle futures in 1995.
+[^2]: There are exceptions. As pointed out by J. E. Newsome, G. H. F. Wang, M. E. Boyd, and M. J. Fuller in “Contract Modifications and the Basic Behavior of Live Cattle Futures,” Journal of Futures Markets, 24, 6 (2004), 557–90, the CME gave the buyer some delivery options in live cattle futures in 1995.
 
 <!-- page 50 -->
 
@@ -199,11 +199,11 @@ Following the credit crisis that started in 2007, regulators have become more co
 
 # Bilateral Clearing
 
-Those OTC transactions that are not cleared through CCPs are cleared bilaterally. In the bilaterally-cleared OTC market, two companies A and B usually enter into a master agreement covering all their trades.$^{3}$ This agreement often includes an annex, referred to as the credit support annex or CSA, requiring A or B, or both, to provide collateral. The collateral is similar to the margin required by exchange clearing houses or CCPs from their members.
+Those OTC transactions that are not cleared through CCPs are cleared bilaterally. In the bilaterally-cleared OTC market, two companies A and B usually enter into a master agreement covering all their trades.[^3] This agreement often includes an annex, referred to as the credit support annex or CSA, requiring A or B, or both, to provide collateral. The collateral is similar to the margin required by exchange clearing houses or CCPs from their members.
 
 Collateral agreements in CSAs usually require transactions to be valued each day. A simple two-way agreement between companies A and B might work as follows. If, from one day to the next, the transactions between A and B increase in value to A by X (and therefore decrease in value to B by X), B is required to provide collateral worth X to A. If the reverse happens and the transactions increase in value to B by X (and decrease in value to A by X), A is required to provide collateral worth X to B. (To use the
 
-[^12]: $^{3}$ The most common such agreement is an International Swaps and Derivatives Association (ISDA) Master Agreement.
+[^3]: The most common such agreement is an International Swaps and Derivatives Association (ISDA) Master Agreement.
 
 <!-- page 57 -->
 
@@ -217,11 +217,11 @@ In August 1998, Russia defaulted on its debt and this led to what is termed a �
 
 terminology of exchange-traded markets, X is the variation margin provided.) Collateral agreements and the way counterparty credit risk is assessed for bilaterally cleared transactions is discussed further in Chapter 24.
 
-It has traditionally been relatively rare for a CSA to require initial margin. This is changing. New regulations introduced in 2012 require both initial margin and variation margin to be provided for bilaterally cleared transactions between financial institutions.$^{4}$ The initial margin will typically be segregated from other funds and posted with a third party.
+It has traditionally been relatively rare for a CSA to require initial margin. This is changing. New regulations introduced in 2012 require both initial margin and variation margin to be provided for bilaterally cleared transactions between financial institutions.[^4] The initial margin will typically be segregated from other funds and posted with a third party.
 
 Collateral significantly reduces credit risk in the bilaterally cleared OTC market (and will do so even more when the new rules requiring initial margin for transactions between financial institutions come into force). Collateral agreements were used by hedge fund Long-Term Capital Management (LTCM) for its bilaterally cleared derivatives 1990s. The agreements allowed LTCM to be highly levered. They did provide credit protection, but as described in Business Snapshot 2.2, the high leverage left the hedge fund exposed to other risks.
 
-[^7]: $^{4}$ For both this regulation and the regulation requiring standard transactions between financial institutions to be cleared through CCPs, “financial institutions” include banks, insurance companies, pension funds, and hedge funds. Transactions with non-financial institutions and some foreign exchange transactions are exempt from the regulations.
+[^4]: For both this regulation and the regulation requiring standard transactions between financial institutions to be cleared through CCPs, “financial institutions” include banks, insurance companies, pension funds, and hedge funds. Transactions with non-financial institutions and some foreign exchange transactions are exempt from the regulations.
 
 <!-- page 58 -->
 
@@ -229,13 +229,13 @@ Collateral significantly reduces credit risk in the bilaterally cleared OTC mark
 
 ![](../images/f062ec6d57d94750a774df42.png)
 
-*Figure 2.2 illustrates the way bilateral and central clearing work. (It makes the simplifying assumption that there are only eight market participants and one CCP). Under bilateral clearing there are many different agreements between market participants, as indicated in Figure 2.2a. If all OTC contracts were cleared through a single CCP, we would move to the situation shown in Figure 2.2b. In practice, because not all OTC transactions are routed through CCPs and there is more than one CCP, the market has elements of both Figure 2.2a and Figure 2.2b.$^{5}$*
+*Figure 2.2 illustrates the way bilateral and central clearing work. (It makes the simplifying assumption that there are only eight market participants and one CCP). Under bilateral clearing there are many different agreements between market participants, as indicated in Figure 2.2a. If all OTC contracts were cleared through a single CCP, we would move to the situation shown in Figure 2.2b. In practice, because not all OTC transactions are routed through CCPs and there is more than one CCP, the market has elements of both Figure 2.2a and Figure 2.2b.[^5]*
 
 # Futures Trades vs. OTC Trades
 
 Regardless of how transactions are cleared, initial margin when provided in the form of cash usually earns interest. The daily variation margin provided by clearing house members for futures contracts does not earn interest. This is because the variation margin constitutes the daily settlement. Transactions in the OTC market, whether cleared through CCPs or cleared bilaterally, are usually not settled daily. For this reason, the daily variation margin that is provided by the member of a CCP or, as a result of a CSA, earns interest when it is in the form of cash.
 
-Securities can be often be used to satisfy margin/collateral requirements.$^{6}$ The market value of the securities is reduced by a certain amount to determine their value for margin purposes. This reduction is known as a haircut.
+Securities can be often be used to satisfy margin/collateral requirements.[^6] The market value of the securities is reduced by a certain amount to determine their value for margin purposes. This reduction is known as a haircut.
 
 # 2.6 MARKET QUOTES
 
@@ -243,9 +243,9 @@ Futures quotes are available from exchanges and several online sources. Table 2.
 
 The asset underlying the futures contract, the contract size, and the way the price is
 
-[^9]: $^{5}$ The impact of CCPs on credit risk depends on the number of CCPs and proportions of all trades that are cleared through them. See D. Duffie and H. Zhu, “Does a Central Clearing Counterparty Reduce Counterparty Risk,” Review of Asset Pricing Studies, 1 (2011): 74–95.
+[^5]: The impact of CCPs on credit risk depends on the number of CCPs and proportions of all trades that are cleared through them. See D. Duffie and H. Zhu, “Does a Central Clearing Counterparty Reduce Counterparty Risk,” Review of Asset Pricing Studies, 1 (2011): 74–95.
 
-[^10]: $^{6}$ As already mentioned, the variation margin for futures contracts must be provided in the form of cash.
+[^6]: As already mentioned, the variation margin for futures contracts must be provided in the form of cash.
 
 <!-- page 59 -->
 
@@ -273,9 +273,9 @@ If there is a large amount of trading by day traders (i.e, traders who enter int
 
 # Patterns of Futures
 
-Futures prices can show a number of different patterns. In Table 2.2, gold, wheat, and live cattle settlement futures prices are an increasing function of the maturity of the contract. This is known as a normal market. The situation where settlement futures prices decline with maturity is referred as an inverted market.$^{7}$ Commodities such as crude oil, corn, and soybeans showed patterns that were partly normal and partly inverted on May 14, 2013.
+Futures prices can show a number of different patterns. In Table 2.2, gold, wheat, and live cattle settlement futures prices are an increasing function of the maturity of the contract. This is known as a normal market. The situation where settlement futures prices decline with maturity is referred as an inverted market.[^7] Commodities such as crude oil, corn, and soybeans showed patterns that were partly normal and partly inverted on May 14, 2013.
 
-[^10]: 7 The term contango is sometimes used to describe the situation where the futures price is an increasing function of maturity and the term backwardation is sometimes used to describe the situation where the futures price is a decreasing function of the maturity of the contract. Strictly speaking, as will be explained in Chapter 5, these terms refer to whether the price of the underlying asset is expected to increase or decrease over time.
+[^7]: The term contango is sometimes used to describe the situation where the futures price is an increasing function of maturity and the term backwardation is sometimes used to describe the situation where the futures price is a decreasing function of the maturity of the contract. Strictly speaking, as will be explained in Chapter 5, these terms refer to whether the price of the underlying asset is expected to increase or decrease over time.
 
 <!-- page 61 -->
 
@@ -337,9 +337,9 @@ The Dodd–Frank act, signed into law by President Obama in 2010, expanded the r
 
 # Trading Irregularities
 
-Most of the time futures markets operate efficiently and in the public interest. However, from time to time, trading irregularities do come to light. One type of trading irregularity occurs when an investor group tries to “corner the market.”$^{8}$ The investor group takes a huge long futures position and also tries to exercise some control over the supply of the underlying commodity. As the maturity of the futures contracts is
+Most of the time futures markets operate efficiently and in the public interest. However, from time to time, trading irregularities do come to light. One type of trading irregularity occurs when an investor group tries to “corner the market.”[^8] The investor group takes a huge long futures position and also tries to exercise some control over the supply of the underlying commodity. As the maturity of the futures contracts is
 
-[^10]: $^{8}$ Possibly the best known example of this was the attempt by the Hunt brothers to corner the silver market in 1979–80. Between the middle of 1979 and the beginning of 1980, their activities led to a price rise from $6 per ounce to $50 per ounce.
+[^8]: Possibly the best known example of this was the attempt by the Hunt brothers to corner the silver market in 1979–80. Between the middle of 1979 and the beginning of 1980, their activities led to a price rise from $6 per ounce to $50 per ounce.
 
 <!-- page 64 -->
 
@@ -373,7 +373,7 @@ The treatment of hedging gains and losses is sensible. If the company is hedging
 
 <!-- page 65 -->
 
-In June 1998, the Financial Accounting Standards Board issued Statement No. 133 (FAS 133), Accounting for Derivative Instruments and Hedging Activities. FAS 133 applies to all types of derivatives (including futures, forwards, swaps, and options). It requires all derivatives to be included on the balance sheet at fair market value.$^{9}$ It increases disclosure requirements. It also gives companies far less latitude than previously in using hedge accounting. For hedge accounting to be used, the hedging instrument must be highly effective in offsetting exposures and an assessment of this effectiveness is required every three months. A similar standard, IAS 39, has been issued by the International Accounting Standards Board.
+In June 1998, the Financial Accounting Standards Board issued Statement No. 133 (FAS 133), Accounting for Derivative Instruments and Hedging Activities. FAS 133 applies to all types of derivatives (including futures, forwards, swaps, and options). It requires all derivatives to be included on the balance sheet at fair market value.[^9] It increases disclosure requirements. It also gives companies far less latitude than previously in using hedge accounting. For hedge accounting to be used, the hedging instrument must be highly effective in offsetting exposures and an assessment of this effectiveness is required every three months. A similar standard, IAS 39, has been issued by the International Accounting Standards Board.
 
 # Tax
 
@@ -391,7 +391,7 @@ Hedging transactions are exempt from this rule. The definition of a hedge transa
 
 A hedging transaction must be clearly identified in a timely manner in the company's records as a hedge. Gains or losses from hedging transactions are treated as ordinary income. The timing of the recognition of gains or losses from hedging transactions generally matches the timing of the recognition of income or expense associated with the transaction being hedged.
 
-[^9]: $^{9}$ Previously the attraction of derivatives in some situations was that they were “off-balance-sheet” items.
+[^9]: Previously the attraction of derivatives in some situations was that they were “off-balance-sheet” items.
 
 <!-- page 66 -->
 

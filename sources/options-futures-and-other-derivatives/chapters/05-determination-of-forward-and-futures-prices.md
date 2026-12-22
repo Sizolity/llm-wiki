@@ -78,7 +78,7 @@ The risk-free rate, $r$, is the rate at which money is borrowed or lent when the
 
 The easiest forward contract to value is one written on an investment asset that provides the holder with no income. Non-dividend-paying stocks and zero-coupon bonds are examples of such investment assets.
 
-Consider a long forward contract to purchase a non-dividend-paying stock in 3 months.$^{1}$ Assume the current stock price is $40 and the 3-month risk-free interest rate is $5\%$ per annum.
+Consider a long forward contract to purchase a non-dividend-paying stock in 3 months.[^1] Assume the current stock price is $40 and the 3-month risk-free interest rate is $5\%$ per annum.
 
 Suppose first that the forward price is relatively high at $43. An arbitrageur can borrow $40 at the risk-free interest rate of 5% per annum, buy one share, and short a forward contract to sell one share in 3 months. At the end of the 3 months, the arbitrageur delivers the share and receives $43. The sum of money required to pay off the loan is
 
@@ -106,7 +106,7 @@ $$
 F_{0}=S_{0}e^{rT}\tag{5.1}
 $$
 
-[^16]: $^{1}$ Forward contracts on individual stocks do not often arise in practice. However, they form useful examples for developing our ideas. Futures on individual stocks started trading in the United States in November 2002.
+[^1]: Forward contracts on individual stocks do not often arise in practice. However, they form useful examples for developing our ideas. Futures on individual stocks started trading in the United States in November 2002.
 
 <!-- page 131 -->
 
@@ -114,7 +114,7 @@ $$
 
 <table><tr><td>Forward Price = $43</td><td>Forward Price = $39</td></tr><tr><td>Action now:</td><td>Action now:</td></tr><tr><td>Borrow $40 at 5% for 3 months</td><td>Short 1 unit of asset to realize $40</td></tr><tr><td>Buy one unit of asset</td><td>Invest $40 at 5% for 3 months</td></tr><tr><td>Enter into forward contract to sell asset in 3 months for $43</td><td>Enter into a forward contract to buy asset in 3 months for $39</td></tr><tr><td>Action in 3 months:</td><td>Action in 3 months:</td></tr><tr><td>Sell asset for $43</td><td>Buy asset for $39</td></tr><tr><td>Use $40.50 to repay loan with interest</td><td>Close short position</td></tr><tr><td></td><td>Receive $40.50 from investment</td></tr><tr><td>Profit realized = $2.50</td><td>Profit realized = $1.50</td></tr></table>
 
-If $F_{0}>S_{0}e^{rT}$, arbitrageurs can buy the asset and short forward contracts on the asset. If $F_{0}<S_{0}e^{rT}$, they can short the asset and enter into long forward contracts on it.$^{2}$ In our example, $S_{0}=40$, $r=0.05$, and $T=0.25$, so that equation (5.1) gives
+If $F_{0}>S_{0}e^{rT}$, arbitrageurs can buy the asset and short forward contracts on the asset. If $F_{0}<S_{0}e^{rT}$, they can short the asset and enter into long forward contracts on it.[^2] In our example, $S_{0}=40$, $r=0.05$, and $T=0.25$, so that equation (5.1) gives
 
 $$
 F_{0}=40e^{0.05\times0.25}=\$40.50
@@ -134,7 +134,7 @@ $$
 
 This would be the delivery price in a contract negotiated today.
 
-[^11]: ² For another way of seeing that equation (5.1) is correct, consider the following strategy: buy one unit of the asset and enter into a short forward contract to sell it for $F_{0}$ at time $T$. This costs $S_{0}$ and is certain to lead to a cash inflow of $F_{0}$ at time $T$. Therefore $S_{0}$ must equal the present value of $F_{0}$; that is, $S_{0}=F_{0}e^{-rT}$, or equivalently $F_{0}=S_{0}e^{rT}$.
+[^2]: For another way of seeing that equation (5.1) is correct, consider the following strategy: buy one unit of the asset and enter into a short forward contract to sell it for $F_{0}$ at time $T$. This costs $S_{0}$ and is certain to lead to a cash inflow of $F_{0}$ at time $T$. Therefore $S_{0}$ must equal the present value of $F_{0}$; that is, $S_{0}=F_{0}e^{-rT}$, or equivalently $F_{0}=S_{0}e^{rT}$.
 
 <!-- page 132 -->
 
@@ -192,7 +192,7 @@ $$
 886.60-870=\$16.60
 $$
 
-The two strategies we have considered are summarized in Table 5.3.$^{3}$ The first strategy in Table 5.3 produces a profit when the forward price is greater than $886.60, whereas the second strategy produces a profit when the forward price is less than $886.60. It follows that if there are no arbitrage opportunities then the forward price must be $886.60.
+The two strategies we have considered are summarized in Table 5.3.[^3] The first strategy in Table 5.3 produces a profit when the forward price is greater than $886.60, whereas the second strategy produces a profit when the forward price is less than $886.60. It follows that if there are no arbitrage opportunities then the forward price must be $886.60.
 
 # A Generalization
 
@@ -208,7 +208,7 @@ $$
 F_{0}=(900.00-39.60)e^{0.04\times0.75}=\$886.60
 $$
 
-[^15]: $^{3}$ If shorting the bond is not possible, investors who already own the bond will sell it and buy a forward contract on the bond increasing the value of their position by $16.60. This is similar to the strategy we described for the asset in the previous section.
+[^3]: If shorting the bond is not possible, investors who already own the bond will sell it and buy a forward contract on the bond increasing the value of their position by $16.60. This is similar to the strategy we described for the asset in the previous section.
 
 <!-- page 134 -->
 
@@ -218,7 +218,7 @@ $$
 
 This is in agreement with our earlier calculation. Equation (5.2) applies to any investment asset that provides a known cash income.
 
-If $F_{0}>(S_{0}-I)e^{rT}$, an arbitrageur can lock in a profit by buying the asset and shorting a forward contract on the asset; if $F_{0}<(S_{0}-I)e^{rT}$, an arbitrageur can lock in a profit by shorting the asset and taking a long position in a forward contract. If short sales are not possible, investors who own the asset will find it profitable to sell the asset and enter into long forward contracts.$^{4}$
+If $F_{0}>(S_{0}-I)e^{rT}$, an arbitrageur can lock in a profit by buying the asset and shorting a forward contract on the asset; if $F_{0}<(S_{0}-I)e^{rT}$, an arbitrageur can lock in a profit by shorting the asset and taking a long position in a forward contract. If short sales are not possible, investors who own the asset will find it profitable to sell the asset and enter into long forward contracts.[^4]
 
 # Example 5.2
 
@@ -234,7 +234,7 @@ $$
 F_{0}=(50-2.162)e^{0.08\times10/12}=\$51.14
 $$
 
-[^9]: $^{4}$ For another way of seeing that equation (5.2) is correct, consider the following strategy: buy one unit of the asset and enter into a short forward contract to sell it for $F_{0}$ at time $T$. This costs $S_{0}$ and is certain to lead to a cash inflow of $F_{0}$ at time $T$ and an income with a present value of $I$. The initial outflow is $S_{0}$. The present value of the inflows is $I+F_{0}e^{-rT}$. Hence, $S_{0}=I+F_{0}e^{-rT}$, or equivalently $F_{0}=(S_{0}-I)e^{rT}$.
+[^4]: For another way of seeing that equation (5.2) is correct, consider the following strategy: buy one unit of the asset and enter into a short forward contract to sell it for $F_{0}$ at time $T$. This costs $S_{0}$ and is certain to lead to a cash inflow of $F_{0}$ at time $T$ and an income with a present value of $I$. The initial outflow is $S_{0}$. The present value of the inflows is $I+F_{0}e^{-rT}$. Hence, $S_{0}=I+F_{0}e^{-rT}$, or equivalently $F_{0}=(S_{0}-I)e^{rT}$.
 
 <!-- page 135 -->
 
@@ -341,13 +341,13 @@ One exception to the rule that futures and forward contracts can be assumed to b
 
 We introduced futures on stock indices in Section 3.5 and showed how a stock index futures contract is a useful tool in managing equity portfolios. Table 3.3 shows futures prices for a number of different indices. We are now in a position to consider how index futures prices are determined.
 
-A stock index can usually be regarded as the price of an investment asset that pays dividends.$^{5}$ The investment asset is the portfolio of stocks underlying the index, and the dividends paid by the investment asset are the dividends that would be received by the holder of this portfolio. It is usually assumed that the dividends provide a known yield rather than a known cash income. If $q$ is the dividend yield rate, equation (5.3) gives the futures price, $F_{0}$, as
+A stock index can usually be regarded as the price of an investment asset that pays dividends.[^5] The investment asset is the portfolio of stocks underlying the index, and the dividends paid by the investment asset are the dividends that would be received by the holder of this portfolio. It is usually assumed that the dividends provide a known yield rather than a known cash income. If $q$ is the dividend yield rate, equation (5.3) gives the futures price, $F_{0}$, as
 
 $$
 F_{0}=S_{0}e^{(r-q)T}\tag{5.8}
 $$
 
-[^9]: $^{5}$ Occasionally this is not the case: see Business Snapshot 5.3.
+[^5]: Occasionally this is not the case: see Business Snapshot 5.3.
 
 <!-- page 139 -->
 
@@ -465,9 +465,9 @@ To understand this, we note that the value of interest paid in a foreign currenc
 
 # 5.11 FUTURES ON COMMODITIES
 
-We now move on to consider futures contracts on commodities. First we look at the futures prices of commodities that are investment assets such as gold and silver.$^{6}$ We then go on to examine the futures prices of consumption assets.
+We now move on to consider futures contracts on commodities. First we look at the futures prices of commodities that are investment assets such as gold and silver.[^6] We then go on to examine the futures prices of consumption assets.
 
-[^7]: $^{6}$ Recall that, for an asset to be an investment asset, it need not be held solely for investment purposes. What is required is that some individuals hold it for investment purposes and that these individuals be prepared to sell their holdings and go long forward contracts, if the latter look more attractive. This explains why silver, although it has industrial uses, is an investment asset.
+[^6]: Recall that, for an asset to be an investment asset, it need not be held solely for investment purposes. What is required is that some individuals hold it for investment purposes and that these individuals be prepared to sell their holdings and go long forward contracts, if the latter look more attractive. This explains why silver, although it has industrial uses, is an investment asset.
 
 <!-- page 144 -->
 
@@ -513,9 +513,9 @@ where $u$ denotes the storage costs per annum as a proportion of the spot price 
 
 # Consumption Commodities
 
-Commodities that are consumption assets rather than investment assets usually provide no income, but can be subject to significant storage costs. We now review the arbitrage strategies used to determine futures prices from spot prices carefully.$^{7}$
+Commodities that are consumption assets rather than investment assets usually provide no income, but can be subject to significant storage costs. We now review the arbitrage strategies used to determine futures prices from spot prices carefully.[^7]
 
-[^21]: $^{7}$ For some commodities the spot price depends on the delivery location. We assume that the delivery location for spot and futures are the same.
+[^7]: For some commodities the spot price depends on the delivery location. We assume that the delivery location for spot and futures are the same.
 
 <!-- page 145 -->
 
@@ -619,9 +619,9 @@ We refer to the market’s average opinion about what the spot price of an asset
 
 # Keynes and Hicks
 
-Economists John Maynard Keynes and John Hicks argued that, if hedgers tend to hold short positions and speculators tend to hold long positions, the futures price of an asset will be below the expected spot price.$^{8}$ This is because speculators require compensation for the risks they are bearing. They will trade only if they can expect to make money on average. Hedgers will lose money on average, but they are likely to be prepared to accept this because the futures contract reduces their risks. If hedgers tend to hold long positions while speculators hold short positions, Keynes and Hicks argued that the futures price will be above the expected spot price for a similar reason.
+Economists John Maynard Keynes and John Hicks argued that, if hedgers tend to hold short positions and speculators tend to hold long positions, the futures price of an asset will be below the expected spot price.[^8] This is because speculators require compensation for the risks they are bearing. They will trade only if they can expect to make money on average. Hedgers will lose money on average, but they are likely to be prepared to accept this because the futures contract reduces their risks. If hedgers tend to hold long positions while speculators hold short positions, Keynes and Hicks argued that the futures price will be above the expected spot price for a similar reason.
 
-[^7]: 8 See: J. M. Keynes, A Treatise on Money. London: Macmillan, 1930; and J. R. Hicks, Value and Capital. Oxford: Clarendon Press, 1939.
+[^8]: See: J. M. Keynes, A Treatise on Money. London: Macmillan, 1930; and J. R. Hicks, Value and Capital. Oxford: Clarendon Press, 1939.
 
 <!-- page 148 -->
 

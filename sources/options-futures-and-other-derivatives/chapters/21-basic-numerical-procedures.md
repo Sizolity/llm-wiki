@@ -14,13 +14,13 @@ The basic procedures discussed in this chapter can be used to handle most of the
 
 # 21.1 BINOMIAL TREES
 
-Binomial trees were introduced in Chapter 13. They can be used to value either European or American options. The Black–Scholes–Merton formulas and their extensions that were presented in Chapters 15, 17, and 18 provide analytic valuations for European options.$^{1}$ There are no analytic valuations for American options. Binomial trees are therefore most useful for valuing these types of options.$^{2}$
+Binomial trees were introduced in Chapter 13. They can be used to value either European or American options. The Black–Scholes–Merton formulas and their extensions that were presented in Chapters 15, 17, and 18 provide analytic valuations for European options.[^1] There are no analytic valuations for American options. Binomial trees are therefore most useful for valuing these types of options.[^2]
 
 As explained in Chapter 13, the binomial tree valuation approach involves dividing the life of the option into a large number of small time intervals of length $\Delta t$. It assumes that in each time interval the price of the underlying asset moves from its initial value of $S$ to one of two new values, $Su$ and $Sd$. The approach is illustrated in Figure 21.1. In
 
-[^9]: $^{1}$ The Black–Scholes–Merton formulas are based on the same set of assumptions as binomial trees. As shown in the appendix to Chapter 13, in the limit as the number of time steps is increased, the price given by a binomial tree for a European option converges to the Black–Scholes–Merton price.
+[^1]: The Black–Scholes–Merton formulas are based on the same set of assumptions as binomial trees. As shown in the appendix to Chapter 13, in the limit as the number of time steps is increased, the price given by a binomial tree for a European option converges to the Black–Scholes–Merton price.
 
-[^10]: $^{2}$ Some analytic approximations for valuing American options have been suggested. See, for example, Technical Note 8 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a description of the quadratic approximation approach.
+[^2]: Some analytic approximations for valuing American options have been suggested. See, for example, Technical Note 8 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a description of the quadratic approximation approach.
 
 <!-- page 474 -->
 
@@ -76,13 +76,13 @@ $$
 e^{(r-q)\Delta t}(u+d)-ud-e^{2(r-q)\Delta t}=\sigma^{2}\Delta t\tag{21.2}
 $$
 
-Equations (21.1) and (21.2) impose two conditions on $p$, $u$, and $d$. A third condition used by Cox, Ross, and Rubinstein (1979) is$^{3}$
+Equations (21.1) and (21.2) impose two conditions on $p$, $u$, and $d$. A third condition used by Cox, Ross, and Rubinstein (1979) is[^3]
 
 $$
 u=1/d\tag{21.3}
 $$
 
-A solution to equations (21.1) to (21.3), when terms of higher order than $\Delta t$ are ignored, is$^{4}$
+A solution to equations (21.1) to (21.3), when terms of higher order than $\Delta t$ are ignored, is[^4]
 
 $$
 p=\frac{a-d}{u-d}\tag{21.4}
@@ -118,9 +118,9 @@ Note that the relationship $u=1/d$ is used in computing the asset price at each 
 
 Options are evaluated by starting at the end of the tree (time $T$) and working backward. The value of the option is known at time $T$. For example, a put option is worth $\max(K-S_{T},0)$ and a call option is worth $\max(S_{T}-K,0)$, where $S_{T}$ is the asset price at
 
-$^{3}$ See J. C. Cox, S. A. Ross, and M. Rubinstein, “Option Pricing: A Simplified Approach,” Journal of Financial Economics, 7 (October 1979), 229–63.
+[^3]: See J. C. Cox, S. A. Ross, and M. Rubinstein, “Option Pricing: A Simplified Approach,” Journal of Financial Economics, 7 (October 1979), 229–63.
 
-$^{4}$ To see this, we note that equations (21.4) and (21.7) satisfy the conditions in equations (21.1) and (21.3) exactly. The exponential function $e^{x}$ can be expanded as $1+x+x^{2}/2+\cdots$. When terms of higher order than $\Delta t$ are ignored, equation (21.5) implies that $u=1+\sigma\sqrt{\Delta t}+\frac{1}{2}\sigma^{2}\Delta t$ and equation (21.6) implies that $d=1-\sigma\sqrt{\Delta t}+\frac{1}{2}\sigma^{2}\Delta t$. Also, $e^{(r-q)\Delta t}=1+(r-q)\Delta t$ and $e^{2(r-q)\Delta t}=1+2(r-q)\Delta t$. By substitution, we see that equation (21.2) is satisfied when terms of higher order than $\Delta t$ are ignored.
+[^4]: To see this, we note that equations (21.4) and (21.7) satisfy the conditions in equations (21.1) and (21.3) exactly. The exponential function $e^{x}$ can be expanded as $1+x+x^{2}/2+\cdots$. When terms of higher order than $\Delta t$ are ignored, equation (21.5) implies that $u=1+\sigma\sqrt{\Delta t}+\frac{1}{2}\sigma^{2}\Delta t$ and equation (21.6) implies that $d=1-\sigma\sqrt{\Delta t}+\frac{1}{2}\sigma^{2}\Delta t$. Also, $e^{(r-q)\Delta t}=1+(r-q)\Delta t$ and $e^{2(r-q)\Delta t}=1+2(r-q)\Delta t$. By substitution, we see that equation (21.2) is satisfied when terms of higher order than $\Delta t$ are ignored.
 
 <!-- page 476 -->
 
@@ -263,7 +263,7 @@ $$
 \Gamma=\frac{[(f_{2,2}-f_{2,1})/(S_{0}u^{2}-S_{0})]-[(f_{2,1}-f_{2,0})/(S_{0}-S_{0}d^{2})]}{h}\tag{21.9}
 $$
 
-These procedures provide estimates of delta at time $\Delta t$ and of gamma at time $2\Delta t$. In practice, they are usually used as estimates of delta and gamma at time zero as well.$^{5}$
+These procedures provide estimates of delta at time $\Delta t$ and of gamma at time $2\Delta t$. In practice, they are usually used as estimates of delta and gamma at time zero as well.[^5]
 A further hedge parameter that can be obtained directly from the tree is theta ($\Theta$). This is the rate of change of the option price with time when all else is kept constant. The value of the option at time zero is $f_{0,0}$ and at time $2\Delta t$ it is $f_{2,1}$. An estimate of theta is therefore
 
 $$
@@ -300,7 +300,7 @@ $$
 
 or $-0.012$ per calendar day. These are only rough estimates. They become progressively better as the number of time steps on the tree is increased. Using 50 time steps, DerivaGem provides estimates of $-0.415$, $0.034$, and $-0.0117$ for delta, gamma, and theta, respectively. By making small changes to parameters and recomputing values, vega and rho are estimated as $0.123$ and $-0.072$, respectively.
 
-[^18]: $^{5}$ If slightly more accuracy is required for delta and gamma, we can start the binomial tree at time $-2\Delta t$ and assume that the stock price is $S_{0}$ at this time. This leads to the option price being calculated for three different stock prices at time zero.
+[^5]: If slightly more accuracy is required for delta and gamma, we can start the binomial tree at time $-2\Delta t$ and assume that the stock price is $S_{0}$ at this time. This leads to the option price being calculated for three different stock prices at time zero.
 
 <!-- page 481 -->
 
@@ -442,9 +442,9 @@ $$
 S^{*}=S-De^{-r(\tau-i\Delta t)}\text{ when }i\Delta t\leq\tau
 $$
 
-where $D$ is the dividend. Define $\sigma^{*}$ as the volatility of $S^{*}$. The parameters $p$, $u$, and $d$ can be calculated from equations (21.4) to (21.7) with $\sigma$ replaced by $\sigma^{*}$ and a tree can be constructed in the usual way to model $S^{*}$.$^{6}$ By adding to the stock price at each node, the present value of future dividends (if any), the tree can be converted into another tree
+where $D$ is the dividend. Define $\sigma^{*}$ as the volatility of $S^{*}$. The parameters $p$, $u$, and $d$ can be calculated from equations (21.4) to (21.7) with $\sigma$ replaced by $\sigma^{*}$ and a tree can be constructed in the usual way to model $S^{*}$.[^6] By adding to the stock price at each node, the present value of future dividends (if any), the tree can be converted into another tree
 
-[^8]: $^{6}$ As discussed in Section 15.12, the difference between $\sigma$ and $\sigma^{*}$ does not usually have to be considered explicitly because in practice analysts normally work with volatilities implied from market prices using their models and these are $\sigma^{*}$-volatilities.
+[^6]: As discussed in Section 15.12, the difference between $\sigma$ and $\sigma^{*}$ does not usually have to be considered explicitly because in practice analysts normally work with volatilities implied from market prices using their models and these are $\sigma^{*}$-volatilities.
 
 <!-- page 486 -->
 
@@ -476,7 +476,7 @@ The initial value of $S^{*}$ is therefore 50.00. If we assume that the 40% per a
 
 # Control Variate Technique
 
-A technique known as the control variate technique can improve the accuracy of the pricing of an American option.$^{7}$ This involves using the same tree to calculate the value of both the American option, $f_{A}$, and the corresponding European option, $f_{E}$. The Black–Scholes–Merton price of the European option, $f_{\text{BSM}}$, is also calculated. The error when the tree is used to price the European option, $f_{\text{BSM}} - f_{E}$, is assumed equal to the error when the tree is used to price the American option. This gives the estimate of the price of the American option as
+A technique known as the control variate technique can improve the accuracy of the pricing of an American option.[^7] This involves using the same tree to calculate the value of both the American option, $f_{A}$, and the corresponding European option, $f_{E}$. The Black–Scholes–Merton price of the European option, $f_{\text{BSM}}$, is also calculated. The error when the tree is used to price the European option, $f_{\text{BSM}} - f_{E}$, is assumed equal to the error when the tree is used to price the American option. This gives the estimate of the price of the American option as
 
 $$
 f_{A}+(f_{BSM}-f_{E})
@@ -484,7 +484,7 @@ $$
 
 To illustrate this approach, Figure 21.10 values the option in Figure 21.3 on the assumption that it is European. The price obtained, $f_{E}$, is $4.32. From the Black–Scholes–Merton formula, the true European price of the option, $f_{BSM}$, is $4.08. The
 
-[^15]: $^{7}$ See J. Hull and A. White, “The Use of the Control Variate Technique in Option Pricing,” Journal of Financial and Quantitative Analysis, 23 (September 1988): 237–51.
+[^7]: See J. Hull and A. White, “The Use of the Control Variate Technique in Option Pricing,” Journal of Financial and Quantitative Analysis, 23 (September 1988): 237–51.
 
 <!-- page 487 -->
 
@@ -538,7 +538,7 @@ This alternative tree-building procedure has the advantage over the Cox, Ross, a
 
 <!-- page 489 -->
 
-Rubinstein approach that the probabilities are always 0.5 regardless of the value of $\sigma$ or the number of time steps.$^{8}$ Its disadvantage is that it is not quite as straightforward to calculate delta, gamma, and theta from the tree because the tree is no longer centered at the initial stock price.
+Rubinstein approach that the probabilities are always 0.5 regardless of the value of $\sigma$ or the number of time steps.[^8] Its disadvantage is that it is not quite as straightforward to calculate delta, gamma, and theta from the tree because the tree is no longer centered at the initial stock price.
 
 # Example 21.6
 
@@ -564,7 +564,7 @@ Probability of up move, $p=0.5000$
 
 ![](../images/723d3f8f700c73cb9efc95f5.png)
 
-[^14]: $^{8}$ When time steps are so large that $\sigma<|(r-q)\sqrt{\Delta t}|$, the Cox, Ross, and Rubinstein tree gives negative probabilities. The alternative procedure described here does not have that drawback.
+[^8]: When time steps are so large that $\sigma<|(r-q)\sqrt{\Delta t}|$, the Cox, Ross, and Rubinstein tree gives negative probabilities. The alternative procedure described here does not have that drawback.
 
 <!-- page 490 -->
 
@@ -604,12 +604,12 @@ $$
 
 where $f_{u}$, $f_{m}$, and $f_{d}$ are the values of the option at the subsequent up, middle, and down nodes, respectively. The trinomial tree approach proves to be equivalent to the explicit finite difference method, which will be described in Section 21.8.
 
-Figlewski and Gao have proposed an enhancement of the trinomial tree method, which they call the adaptive mesh model. In this, a high-resolution (small-$\Delta t$) tree is grafted onto a low-resolution (large-$\Delta t$) tree.$^{9}$ When valuing a regular American option, high resolution is most useful for the parts of the tree close to the strike price at the end of the life of the option.
+Figlewski and Gao have proposed an enhancement of the trinomial tree method, which they call the adaptive mesh model. In this, a high-resolution (small-$\Delta t$) tree is grafted onto a low-resolution (large-$\Delta t$) tree.[^9] When valuing a regular American option, high resolution is most useful for the parts of the tree close to the strike price at the end of the life of the option.
 1
 
 # 21.5 TIME-DEPENDENT PARAMETERS
 
-Up to now we have assumed that $r$, $q$, $r_{f}$, and $\sigma$ are constants. In practice, they are usually assumed to be time dependent. The values of these variables between times $t$ and $t+\Delta t$ are assumed to be equal to their forward values.$^{10}$
+Up to now we have assumed that $r$, $q$, $r_{f}$, and $\sigma$ are constants. In practice, they are usually assumed to be time dependent. The values of these variables between times $t$ and $t+\Delta t$ are assumed to be equal to their forward values.[^10]
 
 To make $r$ and $q$ (or $r_{f}$) a function of time in a Cox–Ross–Rubinstein binomial tree, we set
 
@@ -617,7 +617,7 @@ $$
 a=e^{[f(t)-g(t)]\Delta t}\tag{21.11}
 $$
 
-for nodes at time $t$, where $f(t)$ is the forward interest rate between times $t$ and $t+\Delta t$ and $g(t)$ is the forward value of $q$ (or $r_{f}$) between these times. This does not change the geometry of the tree because $u$ and $d$ do not depend on $a$. The probabilities on the branches emanating from nodes at time $t$ are:$^{11}$
+for nodes at time $t$, where $f(t)$ is the forward interest rate between times $t$ and $t+\Delta t$ and $g(t)$ is the forward value of $q$ (or $r_{f}$) between these times. This does not change the geometry of the tree because $u$ and $d$ do not depend on $a$. The probabilities on the branches emanating from nodes at time $t$ are:[^11]
 
 $$
 p=\frac{e^{[f(t)-g(t)]\Delta t}-d}{u-d}\tag{21.12}
@@ -631,11 +631,11 @@ The rest of the way that we use the tree is the same as before, except that when
 
 Making the volatility, $\sigma$, a function of time in a binomial tree is more difficult. Suppose $\sigma(t)$ is the volatility used to price an option with maturity $t$. One approach is to make the length of each time step inversely proportional to the average variance rate during the time step. The values of $u$ and $d$ are then the same everywhere and the tree recombines. Define the $V=\sigma(T)^{2}T$, where $T$ is the life of the tree, and define $t_{i}$ as the end of the $i$th time step. For $N$ time steps, we choose $t_{i}$ to satisfy $\sigma(t_{i})^{2}t_{i}=iV/N$ and set $u=e^{\sqrt{V/N}}$ with $d=1/u$. The parameter $p$ is defined in terms of $u$, $d$, $r$, and $q$ as for a constant volatility. This procedure can be combined with the procedure just mentioned for dealing
 
-[^15]: $^{9}$ See S. Figlewski and B. Gao, “The Adaptive Mesh Model: A New Approach to Efficient Option Pricing,” Journal of Financial Economics, 53 (1999): 313–51.
+[^9]: See S. Figlewski and B. Gao, “The Adaptive Mesh Model: A New Approach to Efficient Option Pricing,” Journal of Financial Economics, 53 (1999): 313–51.
 
-[^16]: $^{10}$ The forward dividend yield and forward variance rate are calculated in the same way as the forward interest rate. (The variance rate is the square of the volatility.)
+[^10]: The forward dividend yield and forward variance rate are calculated in the same way as the forward interest rate. (The variance rate is the square of the volatility.)
 
-[^17]: $^{11}$ For a sufficiently large number of time steps, these probabilities are always positive.
+[^11]: For a sufficiently large number of time steps, these probabilities are always positive.
 
 <!-- page 492 -->
 
@@ -689,7 +689,7 @@ $$
 dS=\hat{\mu}Sdt+\sigma Sdz\tag{21.13}
 $$
 
-where $dz$ is a Wiener process, $\hat{\mu}$ is the expected return in a risk-neutral world, and $\sigma$ is the volatility.$^{12}$ To simulate the path followed by $S$, we can divide the life of the derivative into $N$ short intervals of length $\Delta t$ and approximate equation (21.13) as
+where $dz$ is a Wiener process, $\hat{\mu}$ is the expected return in a risk-neutral world, and $\sigma$ is the volatility.[^12] To simulate the path followed by $S$, we can divide the life of the derivative into $N$ short intervals of length $\Delta t$ and approximate equation (21.13) as
 
 $$
 S(t+\Delta t)-S(t)=\hat{\mu}S(t)\Delta t+\sigma S(t)\epsilon\sqrt{\Delta t}\tag{21.14}
@@ -697,7 +697,7 @@ $$
 
 where $S(t)$ denotes the value of $S$ at time $t$, $\epsilon$ is a random sample from a normal distribution with mean zero and standard deviation of $1.0$. This enables the value of $S$ at time $\Delta t$ to be calculated from the initial value of $S$, the value at time $2\Delta t$ to be calculated from the value at time $\Delta t$, and so on. An illustration of the procedure is in Section 14.3. One simulation trial involves constructing a complete path for $S$ using $N$ random samples from a normal distribution.
 
-[^17]: ^{12} If $S$ is the price of a non-dividend-paying stock then $\hat{\mu}=r$, if it is an exchange rate then $\hat{\mu}=r-r_{f}$, and so on. Note that the volatility is the same in a risk-neutral world as in the real world, as explained in Section 13.7.
+[^12]: If $S$ is the price of a non-dividend-paying stock then $\hat{\mu}=r$, if it is an exchange rate then $\hat{\mu}=r-r_{f}$, and so on. Note that the volatility is the same in a risk-neutral world as in the real world, as explained in Section 13.7.
 
 <!-- page 494 -->
 
@@ -727,7 +727,7 @@ $$
 \ln S(T)-\ln S(0)=\left(\hat{\mu}-\frac{\sigma^{2}}{2}\right)T+\sigma\epsilon\sqrt{T}
 $$
 
-is true for all $T$.$^{13}$ It follows that
+is true for all $T$.[^13] It follows that
 
 $$
 S(T)=S(0)\exp\left[\left(\hat{\mu}-\frac{\sigma^{2}}{2}\right)T+\sigma\epsilon\sqrt{T}\right]\tag{21.17}
@@ -741,7 +741,7 @@ The key advantage of Monte Carlo simulation is that it can be used when the payo
 
 We discussed correlated stochastic processes in Section 14.5. Consider the situation where the payoff from a derivative depends on $n$ variables $\theta_{i}$ ($1\leq i\leq n$). Define $s_{i}$ as the volatility of $\theta_{i}$, $\hat{m}_{i}$ as the expected growth rate of $\theta_{i}$ in a risk-neutral world, and $\rho_{ik}$ as the correlation between the Wiener processes driving $\theta_{i}$ and $\theta_{k}$.$^{15}$ As in the single-variable case, the life of the derivative must be divided into $N$ subintervals of length $\Delta t$. The
 
-[^20]: 13 By contrast, equation (21.14) is exactly true only in the limit as $\Delta t$ tends to zero.
+[^13]: By contrast, equation (21.14) is exactly true only in the limit as $\Delta t$ tends to zero.
 14 As discussed in Chapter 27, a number of researchers have suggested ways Monte Carlo simulation can be extended to value American options.
 15 Note that $s_{i}$, $\hat{m}_{i}$, and $\rho_{ik}$ are not necessarily constant; they may depend on the $\theta_{i}$.
 
@@ -799,7 +799,7 @@ $$
 \left.\begin{array}{l}\epsilon_{1}=\alpha_{11}x_{1}\\\epsilon_{2}=\alpha_{21}x_{1}+\alpha_{22}x_{2}\\\epsilon_{3}=\alpha_{31}x_{1}+\alpha_{32}x_{2}+\alpha_{33}x_{3}\end{array}\right\}\tag{21.19}
 $$
 
-and so on. We choose the coefficients $\alpha_{ij}$ so that the correlations and variances are correct. This can be done step by step as follows. Set $\alpha_{11}=1$; choose $\alpha_{21}$ so that $\alpha_{21}\alpha_{11}=\rho_{21}$; choose $\alpha_{22}$ so that $\alpha_{21}^{2}+\alpha_{22}^{2}=1$; choose $\alpha_{31}$ so that $\alpha_{31}\alpha_{11}=\rho_{31}$; choose $\alpha_{32}$ so that $\alpha_{31}\alpha_{21}+\alpha_{32}\alpha_{22}=\rho_{32}$; choose $\alpha_{33}$ so that $\alpha_{31}^{2}+\alpha_{32}^{2}+\alpha_{33}^{2}=1$; and so on.$^{16}$ This procedure is known as the Cholesky decomposition.
+and so on. We choose the coefficients $\alpha_{ij}$ so that the correlations and variances are correct. This can be done step by step as follows. Set $\alpha_{11}=1$; choose $\alpha_{21}$ so that $\alpha_{21}\alpha_{11}=\rho_{21}$; choose $\alpha_{22}$ so that $\alpha_{21}^{2}+\alpha_{22}^{2}=1$; choose $\alpha_{31}$ so that $\alpha_{31}\alpha_{11}=\rho_{31}$; choose $\alpha_{32}$ so that $\alpha_{31}\alpha_{21}+\alpha_{32}\alpha_{22}=\rho_{32}$; choose $\alpha_{33}$ so that $\alpha_{31}^{2}+\alpha_{32}^{2}+\alpha_{33}^{2}=1$; and so on.[^16] This procedure is known as the Cholesky decomposition.
 
 # Number of Trials
 
@@ -817,7 +817,7 @@ $$
 
 This shows that uncertainty about the value of the derivative is inversely proportional to the square root of the number of trials. To double the accuracy of a simulation, we
 
-[^16]: $^{16}$ If the equations for the $\alpha$'s do not have real solutions, the assumed correlation structure is internally inconsistent This will be discussed further in Section 23.7.
+[^16]: If the equations for the $\alpha$'s do not have real solutions, the assumed correlation structure is internally inconsistent This will be discussed further in Section 23.7.
 
 <!-- page 497 -->
 
@@ -833,7 +833,7 @@ In Table 21.2, the value of the option is calculated as the average of 1000 numb
 
 # Sampling through a Tree
 
-Instead of implementing Monte Carlo simulation by randomly sampling from the stochastic process for an underlying variable, we can use an $N$-step binomial tree and sample from the $2^{N}$ paths that are possible. Suppose we have a binomial tree where the probability of an “up” movement is 0.6. The procedure for sampling a random path through the tree is as follows. At each node, we sample a random number between 0 and 1. If the number is less than 0.4, we take the down branch. If it is greater than 0.4, we take the up branch. Once we have a complete path from the initial node to the end of the tree, we can calculate a payoff. This completes the first trial. A similar procedure is used to complete more trials. The mean of the payoffs is discounted at the risk-free rate to get an estimate of the value of the derivative.$^{17}$
+Instead of implementing Monte Carlo simulation by randomly sampling from the stochastic process for an underlying variable, we can use an $N$-step binomial tree and sample from the $2^{N}$ paths that are possible. Suppose we have a binomial tree where the probability of an “up” movement is 0.6. The procedure for sampling a random path through the tree is as follows. At each node, we sample a random number between 0 and 1. If the number is less than 0.4, we take the down branch. If it is greater than 0.4, we take the up branch. Once we have a complete path from the initial node to the end of the tree, we can calculate a payoff. This completes the first trial. A similar procedure is used to complete more trials. The mean of the payoffs is discounted at the risk-free rate to get an estimate of the value of the derivative.[^17]
 
 # Example 21.9
 
@@ -843,7 +843,7 @@ Suppose that the tree in Figure 21.3 is used to value an option that pays off $\
 
 The Greek letters discussed in Chapter 19 can be calculated using Monte Carlo simulation. Suppose that we are interested in the partial derivative of $f$ with respect
 
-[^12]: 17 See D. Mintz, “Less is More,” Risk, July 1997: 42–45, for a discussion of how sampling through a tree can be made efficient.
+[^17]: See D. Mintz, “Less is More,” Risk, July 1997: 42–45, for a discussion of how sampling through a tree can be made efficient.
 
 <!-- page 498 -->
 
@@ -897,13 +897,13 @@ $$
 f_{A}=f_{A}^{*}-f_{B}^{*}+f_{B}\tag{21.20}
 $$
 
-where $f_{B}$ is the known true value of $B$ calculated analytically. Hull and White provide an example of the use of the control variate technique when evaluating the effect of stochastic volatility on the price of a European call option.$^{18}$ In this case, $A$ is the option assuming stochastic volatility and $B$ is the option assuming constant volatility.
+where $f_{B}$ is the known true value of $B$ calculated analytically. Hull and White provide an example of the use of the control variate technique when evaluating the effect of stochastic volatility on the price of a European call option.[^18] In this case, $A$ is the option assuming stochastic volatility and $B$ is the option assuming constant volatility.
 
 # Importance Sampling
 
 Importance sampling is best explained with an example. Suppose that we wish to calculate the price of a deep-out-of-the-money European call option with strike
 
-[^16]: 18 See J. Hull and A. White, “The Pricing of Options on Assets with Stochastic Volatilities,” Journal of Finance, 42 (June 1987): 281–300.
+[^18]: See J. Hull and A. White, “The Pricing of Options on Assets with Stochastic Volatilities,” Journal of Finance, 42 (June 1987): 281–300.
 
 <!-- page 500 -->
 
@@ -941,7 +941,7 @@ moments, the goal of moment matching then becomes that of matching the second mo
 
 # Using Quasi-Random Sequences
 
-A quasi-random sequence (also called a low-discrepancy sequence) is a sequence of representative samples from a probability distribution.$^{19}$ Descriptions of the use of quasi-random sequences appear in Brotherton-Ratcliffe, and Press et al.$^{20}$ Quasi-random sequences can have the desirable property that they lead to the standard error of an estimate being proportional to $1/M$ rather than $1/\sqrt{M}$, where $M$ is the sample size.
+A quasi-random sequence (also called a low-discrepancy sequence) is a sequence of representative samples from a probability distribution.[^19] Descriptions of the use of quasi-random sequences appear in Brotherton-Ratcliffe, and Press et al.$^{20}$ Quasi-random sequences can have the desirable property that they lead to the standard error of an estimate being proportional to $1/M$ rather than $1/\sqrt{M}$, where $M$ is the sample size.
 
 Quasi-random sampling is similar to stratified sampling. The objective is to sample representative values for the underlying variables. In stratified sampling, it is assumed that we know in advance how many samples will be taken. A quasi-random sampling procedure is more flexible. The samples are taken in such a way that we are always “filling in” gaps between existing samples. At each stage of the simulation, the sampled points are roughly evenly spaced throughout the probability space.
 
@@ -971,7 +971,7 @@ $$
 
 The level $S_{max}$ is chosen so that one of these is the current stock price.
 
-[^18]: 19 The term quasi-random is a misnomer. A quasi-random sequence is totally deterministic.
+[^19]: The term quasi-random is a misnomer. A quasi-random sequence is totally deterministic.
 20 See R. Brotherton-Ratcliffe, “Monte Carlo Motoring,” Risk, December 1994: 53–58; W. H. Press, S. A. Teukolsky, W. T. Vetterling, and B. P. Flannery, Numerical Recipes in C: The Art of Scientific Computing, 2nd edn. Cambridge University Press, 1992.
 21 See I. M. Sobol’, USSR Computational Mathematics and Mathematical Physics, 7, 4 (1967): 86–112. A description of Sobol’s procedure is in W. H. Press, S. A. Teukolsky, W. T. Vetterling, and B. P. Flannery, Numerical Recipes in C: The Art of Scientific Computing, 2nd edn. Cambridge University Press, 1992.
 
@@ -1097,9 +1097,9 @@ $$
 f_{N-1,M}=0\tag{21.33}
 $$
 
-Equations (21.31) are therefore $M-1$ simultaneous equations that can be solved for the $M-1$ unknowns: $f_{N-1,1}$, $f_{N-1,2},\ldots,f_{N-1,M-1}$. $^{22}$ After this has been done, each value
+Equations (21.31) are therefore $M-1$ simultaneous equations that can be solved for the $M-1$ unknowns: $f_{N-1,1}$, $f_{N-1,2},\ldots,f_{N-1,M-1}$. [^22] After this has been done, each value
 
-[^28]: $^{22}$ This does not involve inverting a matrix. The $j=1$ equation in (21.31) can be used to express $f_{N-1,2}$ in terms of $f_{N-1,1}$; the $j=2$ equation, when combined with the $j=1$ equation, can be used to express $f_{N-1,3}$ in terms of $f_{N-1,1}$; and so on. The $j=M-2$ equation, together with earlier equations, enables $f_{N-1,M-1}$ to be expressed in terms of $f_{N-1,1}$. The final $j=M-1$ equation can then be solved for $f_{N-1,1}$, which can then be used to determine the other $f_{N-1,j}$.
+[^22]: This does not involve inverting a matrix. The $j=1$ equation in (21.31) can be used to express $f_{N-1,2}$ in terms of $f_{N-1,1}$; the $j=2$ equation, when combined with the $j=1$ equation, can be used to express $f_{N-1,3}$ in terms of $f_{N-1,1}$; and so on. The $j=M-2$ equation, together with earlier equations, enables $f_{N-1,M-1}$ to be expressed in terms of $f_{N-1,1}$. The final $j=M-1$ equation can then be solved for $f_{N-1,1}$, which can then be used to determine the other $f_{N-1,j}$.
 
 <!-- page 505 -->
 
@@ -1117,7 +1117,7 @@ $$
 
 # Explicit Finite Difference Method
 
-The implicit finite difference method has the advantage of being very robust. It always converges to the solution of the differential equation as $\Delta S$ and $\Delta t$ approach zero.$^{23}$ One of the disadvantages of the implicit finite difference method is that $M-1$ simultaneous equations have to be solved in order to calculate the $f_{i,j}$ from the $f_{i+1,j}$. The method can be simplified if the values of $\partial f/\partial S$ and $\partial^{2}f/\partial S^{2}$ at point $(i,j)$ on the grid are assumed to be the same as at point $(i+1,j)$. Equations (21.24) and (21.26) then become
+The implicit finite difference method has the advantage of being very robust. It always converges to the solution of the differential equation as $\Delta S$ and $\Delta t$ approach zero.[^23] One of the disadvantages of the implicit finite difference method is that $M-1$ simultaneous equations have to be solved in order to calculate the $f_{i,j}$ from the $f_{i+1,j}$. The method can be simplified if the values of $\partial f/\partial S$ and $\partial^{2}f/\partial S^{2}$ at point $(i,j)$ on the grid are assumed to be the same as at point $(i+1,j)$. Equations (21.24) and (21.26) then become
 
 $$
 \frac{\partial f}{\partial S}=\frac{f_{i+1,j+1}-f_{i+1,j-1}}{2\Delta S}
@@ -1139,7 +1139,7 @@ $$
 f_{i,j}=a_{j}^{*}f_{i+1,j-1}+b_{j}^{*}f_{i+1,j}+c_{j}^{*}f_{i+1,j+1}\tag{21.34}
 $$
 
-[^15]: ^{23} A general rule in finite difference methods is that $\Delta S$ should be kept proportional to $\sqrt{\Delta t}$ as they approach zero.
+[^23]: A general rule in finite difference methods is that $\Delta S$ should be kept proportional to $\sqrt{\Delta t}$ as they approach zero.
 
 <!-- page 506 -->
 
@@ -1161,9 +1161,9 @@ $$
 c_{j}^{*}=\frac{1}{1+r\Delta t}\left(\frac{1}{2}(r-q)j\Delta t+\frac{1}{2}\sigma^{2}j^{2}\Delta t\right)
 $$
 
-This creates what is known as the explicit finite difference method.$^{24}$ Figure 21.16 shows the difference between the implicit and explicit methods. The implicit method leads to equation (21.27), which gives a relationship between three different values of the option at time $i\Delta t$ (i.e., $f_{i,j-1}$, $f_{i,j}$, and $f_{i,j+1}$) and one value of the option at time $(i+1)\Delta t$ (i.e., $f_{i+1,j}$). The explicit method leads to equation (21.34), which gives a relationship
+This creates what is known as the explicit finite difference method.[^24] Figure 21.16 shows the difference between the implicit and explicit methods. The implicit method leads to equation (21.27), which gives a relationship between three different values of the option at time $i\Delta t$ (i.e., $f_{i,j-1}$, $f_{i,j}$, and $f_{i,j+1}$) and one value of the option at time $(i+1)\Delta t$ (i.e., $f_{i+1,j}$). The explicit method leads to equation (21.34), which gives a relationship
 
-[^7]: ^{24} We also obtain the explicit finite difference method if we use the backward difference approximation instead of the forward difference approximation for $\partial f/\partial t$.
+[^24]: We also obtain the explicit finite difference method if we use the backward difference approximation instead of the forward difference approximation for $\partial f/\partial t$.
 
 <!-- page 507 -->
 
@@ -1197,7 +1197,7 @@ $$
 \alpha_{j}f_{i,j-1}+\beta_{j}f_{i,j}+\gamma_{j}f_{i,j+1}=f_{i+1,j}\tag{21.35}
 $$
 
-[^13]: $^{25}$ The negative numbers and other inconsistencies in the top left-hand part of the grid will be explained later.
+The negative numbers and other inconsistencies in the top left-hand part of the grid will be explained later.
 
 <!-- page 508 -->
 
@@ -1249,7 +1249,7 @@ The change of variable approach has the property that $\alpha_{j}$, $\beta_{j}$,
 
 # Relation to Trinomial Tree Approaches
 
-The explicit finite difference method is equivalent to the trinomial tree approach.$^{26}$ In the expressions for $a_{j}^{*}$, $b_{j}^{*}$, and $c_{j}^{*}$ in equation (21.34), we can interpret terms as follows:
+The explicit finite difference method is equivalent to the trinomial tree approach.[^26] In the expressions for $a_{j}^{*}$, $b_{j}^{*}$, and $c_{j}^{*}$ in equation (21.34), we can interpret terms as follows:
 
 $$
 -\frac{1}{2}(r-q)j\Delta t+\frac{1}{2}\sigma^{2}j^{2}\Delta t:\quad\text{Probability of stock price decreasing from}\\j\Delta S\text{ to }(j-1)\Delta S\text{ in time }\Delta t.
@@ -1269,7 +1269,7 @@ This interpretation is illustrated in Figure 21.17. The three probabilities sum 
 
 ![](../images/1322874b586b9c450a17de1a.png)
 
-[^18]: $^{26}$ It can also be shown that the implicit finite difference method is equivalent to a multinomial tree approach where there are $M+1$ branches emanating from each node.
+[^26]: It can also be shown that the implicit finite difference method is equivalent to a multinomial tree approach where there are $M+1$ branches emanating from each node.
 
 <!-- page 510 -->
 
@@ -1289,7 +1289,7 @@ $$
 \frac{1}{2}(r-q)j\Delta t+\frac{1}{2}\sigma^{2}j^{2}\Delta t
 $$
 
-should all be positive. In Example 21.11, $1-\sigma^{2}j^{2}\Delta t$ is negative when $j\geq13$ (i.e., when $S\geq65$). This explains the negative option prices and other inconsistencies in the top left-hand part of Table 21.5. This example illustrates the main problem associated with the explicit finite difference method. Because the probabilities in the associated tree may be negative, it does not necessarily produce results that converge to the solution of the differential equation.$^{27}$
+should all be positive. In Example 21.11, $1-\sigma^{2}j^{2}\Delta t$ is negative when $j\geq13$ (i.e., when $S\geq65$). This explains the negative option prices and other inconsistencies in the top left-hand part of Table 21.5. This example illustrates the main problem associated with the explicit finite difference method. Because the probabilities in the associated tree may be negative, it does not necessarily produce results that converge to the solution of the differential equation.[^27]
 
 When the change-of-variable approach is used (see equations (21.36) to (21.39)), the probability that $Z=\ln S$ will decrease by $\Delta Z$, stay the same, and increase by $\Delta Z$ are
 
@@ -1309,7 +1309,7 @@ Researchers have proposed other finite difference methods which are in many circ
 
 In what is known as the hopscotch method, we alternate between the explicit and implicit calculations as we move from node to node. This is illustrated in Figure 21.18. At each time, we first do all the calculations at the “explicit nodes” (E) in the usual way. The “implicit nodes” (I) can then be handled without solving a set of simultaneous equations because the values at the adjacent nodes have already been calculated.
 
-[^15]: 27 J. Hull and A. White, “Valuing Derivative Securities Using the Explicit Finite Difference Method,” Journal of Financial and Quantitative Analysis, 25 (March 1990): 87–100, show how this problem can be overcome. In the situation considered here it is sufficient to construct the grid in $\ln S$ rather than $S$ to ensure convergence.
+[^27]: J. Hull and A. White, “Valuing Derivative Securities Using the Explicit Finite Difference Method,” Journal of Financial and Quantitative Analysis, 25 (March 1990): 87–100, show how this problem can be overcome. In the situation considered here it is sufficient to construct the grid in $\ln S$ rather than $S$ to ensure convergence.
 
 <!-- page 511 -->
 

@@ -59,7 +59,7 @@ $$
 d\theta_{i}/\theta_{i}=m_{i}dt+s_{i}dz_{i}
 $$
 
-where $z_{i}$ is a Wiener process. Define $\lambda_{i}$ as the market price of risk of $\theta_{i}$. Risk-neutral valuation can be extended to show that any asset dependent on the $\theta_{i}$ can be valued by $^{1}$
+where $z_{i}$ is a Wiener process. Define $\lambda_{i}$ as the market price of risk of $\theta_{i}$. Risk-neutral valuation can be extended to show that any asset dependent on the $\theta_{i}$ can be valued by [^1]
 
 1. Reducing the expected growth rate of each $\theta_{i}$ from $m_{i}$ to $m_{i}-\lambda_{i}s_{i}$
 
@@ -99,7 +99,7 @@ $$
 
 The expected growth rate in the cost of commercial real estate in a risk-neutral world is $m-\lambda s$, where $m$ is the real-world growth rate, $s$ is the volatility, and $\lambda$ is the market price of risk. In this case, $m=0.12$, $s=0.2$, and $\lambda=0.3$, so that the expected risk-neutral growth rate is 0.06, or 6%, per year. It follows that $\hat{E}(V)=30e^{0.06\times2}=33.82$. Substituting this in the expression above gives the expected payoff in a risk-neutral world as $1.5015 million. Discounting at the
 
-[^20]: $^{1}$ To see that this is consistent with risk-neutral valuation for an investment asset, suppose that $\theta_{i}$ is the price of a non-dividend-paying stock. Since this is the price of a traded security, equation (35.1) implies that $(m_{i}-r)/s_{i}=\lambda_{i}$, or $m_{i}-\lambda_{i}s_{i}=r$. The expected growth-rate adjustment is therefore the same as setting the return on the stock equal to the risk-free rate. For a proof of the more general result, see Technical Note 20 at: www.rotman.utoronto.ca/~hull/TechnicalNotes.
+[^1]: To see that this is consistent with risk-neutral valuation for an investment asset, suppose that $\theta_{i}$ is the price of a non-dividend-paying stock. Since this is the price of a traded security, equation (35.1) implies that $(m_{i}-r)/s_{i}=\lambda_{i}$, or $m_{i}-\lambda_{i}s_{i}=r$. The expected growth-rate adjustment is therefore the same as setting the return on the stock equal to the risk-free rate. For a proof of the more general result, see Technical Note 20 at: www.rotman.utoronto.ca/~hull/TechnicalNotes.
 
 <!-- page 818 -->
 
@@ -123,7 +123,7 @@ $\sigma_{m}$: Volatility of return on the broad index of stock market prices
 
 r: Short-term risk-free rate
 
-Because the investment asset is dependent solely on the market variable, the instantaneous correlation between its return and the broad index of stock market prices is also $\rho$. From a continuous-time version of the capital asset pricing model, which is presented in the appendix to Chapter 3,$^{2}$
+Because the investment asset is dependent solely on the market variable, the instantaneous correlation between its return and the broad index of stock market prices is also $\rho$. From a continuous-time version of the capital asset pricing model, which is presented in the appendix to Chapter 3,[^2]
 
 $$
 \mu-r=\frac{\rho\sigma}{\sigma_{m}}(\mu_{m}-r)
@@ -151,7 +151,7 @@ $$
 \frac{0.3}{0.2}\times0.05=0.075
 $$
 
-[^22]: ² When the excess return on the asset is regressed against the excess on the market index, the slope of the regression, beta, is $\rho\sigma/\sigma_{m}$.
+[^2]: When the excess return on the asset is regressed against the excess on the market index, the slope of the regression, beta, is $\rho\sigma/\sigma_{m}$.
 
 <!-- page 819 -->
 
@@ -329,7 +329,7 @@ The expansion option in Figure 35.4 is relatively easy to value because, once th
 
 # Multiple Options
 
-When a project has two or more options, they are typically not independent. The value of having both option $A$ and option $B$, for example, is generally not the sum of the values of the two options. To illustrate this, suppose that the company we have been considering has both abandonment and expansion options. The project cannot be expanded if it has already been abandoned. Moreover, the value of the put option to abandon depends on whether the project has been expanded.$^{3}$
+When a project has two or more options, they are typically not independent. The value of having both option $A$ and option $B$, for example, is generally not the sum of the values of the two options. To illustrate this, suppose that the company we have been considering has both abandonment and expansion options. The project cannot be expanded if it has already been abandoned. Moreover, the value of the put option to abandon depends on whether the project has been expanded.[^3]
 
 These interactions between the options in our example can be handled by defining four states at each node:
 
@@ -337,7 +337,7 @@ These interactions between the options in our example can be handled by defining
 
 2. Not already abandoned; already expanded
 
-[^10]: $^{3}$ As it happens, the two options do not interact in Figures 35.3 and 35.4. However, the interactions between the options would become an issue if a larger tree with smaller time steps were built.
+[^3]: As it happens, the two options do not interact in Figures 35.3 and 35.4. However, the interactions between the options would become an issue if a larger tree with smaller time steps were built.
 
 <!-- page 826 -->
 
@@ -351,7 +351,7 @@ When we roll back through the tree we calculate the combined value of the option
 
 When there are several stochastic variables, the value of the base project is usually determined by Monte Carlo simulation. The valuation of the project's embedded options is then more difficult because a Monte Carlo simulation works from the beginning to the end of a project. When we reach a certain point, we do not have information on the present value of the project's future cash flows. However, the techniques mentioned in Section 27.8 for valuing American options using Monte Carlo simulation can sometimes be used.
 
-As an illustration of this point, Schwartz and Moon (2000) explain how their Amazon.com analysis outlined in Business Snapshot 35.1 could be extended to take account of the option to abandon (i.e. the option to declare bankruptcy) when the value of future cash flows is negative.$^{4}$ At each time step, a polynomial relationship between the value of not abandoning and variables such as the current revenue, revenue growth rate, volatilities, cash balances, and loss carry forwards is assumed. Each simulation trial provides an observation for obtaining a least-squares estimate of the relationship at each time. This is the Longstaff and Schwartz approach of Section 27.8.$^{5}$
+As an illustration of this point, Schwartz and Moon (2000) explain how their Amazon.com analysis outlined in Business Snapshot 35.1 could be extended to take account of the option to abandon (i.e. the option to declare bankruptcy) when the value of future cash flows is negative.[^4] At each time step, a polynomial relationship between the value of not abandoning and variables such as the current revenue, revenue growth rate, volatilities, cash balances, and loss carry forwards is assumed. Each simulation trial provides an observation for obtaining a least-squares estimate of the relationship at each time. This is the Longstaff and Schwartz approach of Section 27.8.[^5]
 
 # SUMMARY
 
@@ -363,9 +363,9 @@ Risk-neutral valuation provides an internally consistent approach to capital inv
 
 Amran, M., and N. Kulatilaka, Real Options, Boston, MA: Harvard Business School Press, 1999.
 
-[^11]: $^{4}$ The analysis in Section 35.4 assumed that bankruptcy occurs when the cash balance falls below zero, but this is not necessarily optimal for Amazon.com.
+[^4]: The analysis in Section 35.4 assumed that bankruptcy occurs when the cash balance falls below zero, but this is not necessarily optimal for Amazon.com.
 
-[^12]: $^{5}$ F. A. Longstaff and E. S. Schwartz, “Valuing American Options by Simulation: A Simple Least-Squares Approach,” Review of Financial Studies, 14, 1 (Spring 2001): 113–47.
+[^5]: F. A. Longstaff and E. S. Schwartz, “Valuing American Options by Simulation: A Simple Least-Squares Approach,” Review of Financial Studies, 14, 1 (Spring 2001): 113–47.
 
 <!-- page 827 -->
 

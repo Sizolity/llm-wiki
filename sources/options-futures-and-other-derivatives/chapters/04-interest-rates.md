@@ -26,7 +26,7 @@ yen; US Treasury rates are the rates at which the US government borrows in US do
 
 # LIBOR
 
-LIBOR is short for London Interbank Offered Rate. It is an unsecured short-term borrowing rate between banks. LIBOR rates have traditionally been calculated each business day for 10 currencies and 15 borrowing periods. The borrowing periods range from one day to one year. LIBOR rates are used as reference rates for hundreds of trillions of dollars of transactions throughout the world. One popular derivatives transaction that uses LIBOR as a reference interest rate is an interest rate swap (see Chapter 7). LIBOR rates are published by the British Bankers Association (BBA) at 11:30 a.m. (UK time). The BBA asks a number of different banks to provide quotes estimating the rate of interest at which they could borrow funds just prior to 11:00 a.m. (UK time). The top quarter and bottom quarter of the quotes for each currency/borrowing-period combination are discarded and the remaining ones are averaged to determine the LIBOR fixings for a day. Typically the banks submitting quotes have a AA credit rating.$^{1}$ LIBOR is therefore usually considered to be an estimate of the short-term unsecured borrowing rate for a AA-rated financial institution.
+LIBOR is short for London Interbank Offered Rate. It is an unsecured short-term borrowing rate between banks. LIBOR rates have traditionally been calculated each business day for 10 currencies and 15 borrowing periods. The borrowing periods range from one day to one year. LIBOR rates are used as reference rates for hundreds of trillions of dollars of transactions throughout the world. One popular derivatives transaction that uses LIBOR as a reference interest rate is an interest rate swap (see Chapter 7). LIBOR rates are published by the British Bankers Association (BBA) at 11:30 a.m. (UK time). The BBA asks a number of different banks to provide quotes estimating the rate of interest at which they could borrow funds just prior to 11:00 a.m. (UK time). The top quarter and bottom quarter of the quotes for each currency/borrowing-period combination are discarded and the remaining ones are averaged to determine the LIBOR fixings for a day. Typically the banks submitting quotes have a AA credit rating.[^1] LIBOR is therefore usually considered to be an estimate of the short-term unsecured borrowing rate for a AA-rated financial institution.
 
 In recent years there have been suggestions that some banks may have manipulated their LIBOR quotes. Two reasons have been suggested for manipulation. One is to make the banks' borrowing costs seem lower than they actually are, so that they appear healthier. Another is to profit from transactions such as interest rate swaps whose cash flows depend on LIBOR fixings. The underlying problem is that there is not enough interbank borrowing for banks to make accurate estimates of their borrowing rates for all the different currency/borrowing-period combinations that are used. It seems likely that over time the large number of LIBOR quotes that have been provided each day will be replaced by a smaller number of quotes based on actual transactions in a more liquid market.
 
@@ -34,13 +34,13 @@ In recent years there have been suggestions that some banks may have manipulated
 
 In the United States, financial institutions are required to maintain a certain amount of cash (known as reserves) with the Federal Reserve. The reserve requirement for a bank at any time depends on its outstanding assets and liabilities. At the end of a day, some financial institutions typically have surplus funds in their accounts with the Federal Reserve while others have requirements for funds. This leads to borrowing and lending overnight. In the United States, the overnight rate is called the federal funds rate. A broker usually matches borrowers and lenders. The weighted average of the rates in brokered transactions (with weights being determined by the size of the transaction) is termed the effective federal funds rate. This overnight rate is monitored by the central bank, which may intervene with its own transactions in an attempt to raise or lower it. Other countries have similar systems to the US. For example, in the UK the average of
 
-[^6]: $^{1}$ The best credit rating category is AAA. The second best is AA.
+[^1]: The best credit rating category is AAA. The second best is AA.
 
 <!-- page 102 -->
 
 brokered overnight rates is termed the sterling overnight index average (SONIA) and, in the euro zone, it is termed the euro overnight index average (EONIA).
 
-Both LIBOR and the federal funds rate are unsecured borrowing rates. On average, overnight LIBOR has been about 6 basis points (0.06%) higher than the effective federal funds rate except for the tumultuous period from August 2007 to December 2008. The observed differences between the rates can be attributed to timing effects, the composition of the pool of borrowers in London as compared to New York, and differences between the settlement mechanisms in London and New York.$^{2}$
+Both LIBOR and the federal funds rate are unsecured borrowing rates. On average, overnight LIBOR has been about 6 basis points (0.06%) higher than the effective federal funds rate except for the tumultuous period from August 2007 to December 2008. The observed differences between the rates can be attributed to timing effects, the composition of the pool of borrowers in London as compared to New York, and differences between the settlement mechanisms in London and New York.[^2]
 
 # Repo Rates
 
@@ -56,7 +56,7 @@ Derivatives are usually valued by setting up a riskless portfolio and arguing th
 
 A statement by a bank that the interest rate on one-year deposits is $10\%$ per annum sounds straightforward and unambiguous. In fact, its precise meaning depends on the way the interest rate is measured.
 
-[^9]: $^{2}$ See L. Bartolini, S. Hilton, and A. Prati, “Money Market Integration,” Journal of Money, Credit and Banking, 40, 1 (February 2008), 193–213.
+[^2]: See L. Bartolini, S. Hilton, and A. Prati, “Money Market Integration,” Journal of Money, Credit and Banking, 40, 1 (February 2008), 193–213.
 
 <!-- page 103 -->
 
@@ -104,7 +104,7 @@ When $m=1$, the rate is sometimes referred to as the equivalent annual interest 
 
 # Continuous Compounding
 
-The limit as the compounding frequency, $m$, tends to infinity is known as continuous compounding.$^{3}$ With continuous compounding, it can be shown that an amount $A$ invested for $n$ years at rate $R$ grows to
+The limit as the compounding frequency, $m$, tends to infinity is known as continuous compounding.[^3] With continuous compounding, it can be shown that an amount $A$ invested for $n$ years at rate $R$ grows to
 
 $$
 Ae^{Rn}\tag{4.2}
@@ -149,7 +149,7 @@ These equations can be used to convert a rate with a compounding frequency of $m
 
 Consider an interest rate that is quoted as $10\%$ per annum with semiannual compounding. From equation (4.3) with $m=2$ and $R_{m}=0.1$, the equivalent rate
 
-[^21]: $^{3}$ Actuaries sometimes refer to a continuously compounded rate as the force of interest.
+[^3]: Actuaries sometimes refer to a continuously compounded rate as the force of interest.
 
 <!-- page 105 -->
 
@@ -209,7 +209,7 @@ $$
 3e^{-y\times0.5}+3e^{-y\times1.0}+3e^{-y\times1.5}+103e^{-y\times2.0}=98.39
 $$
 
-This equation can be solved using an iterative (“trial and error”) procedure to give $y=6.76\%$. $^{4}$
+This equation can be solved using an iterative (“trial and error”) procedure to give $y=6.76\%$. [^4]
 
 # Par Yield
 
@@ -223,7 +223,7 @@ This equation can be solved in a straightforward way to give $c=6.87$. The 2-yea
 
 More generally, if $d$ is the present value of \$1 received at the maturity of the bond, $A$ is the value of an annuity that pays one dollar on each coupon payment date, and $m$
 
-[^15]: $^{4}$ One way of solving nonlinear equations of the form $f(y)=0$, such as this one, is to use the Newton–Raphson method. We start with an estimate $y_{0}$ of the solution and produce successively better estimates $y_{1}$, $y_{2}$, $y_{3}$, $\ldots$ using the formula $y_{i+1}=y_{i}-f(y_{i})/f'(y_{i})$, where $f'(y)$ denotes the derivative of $f$ with respect to $y$.
+[^4]: One way of solving nonlinear equations of the form $f(y)=0$, such as this one, is to use the Newton–Raphson method. We start with an estimate $y_{0}$ of the solution and produce successively better estimates $y_{1}$, $y_{2}$, $y_{3}$, $\ldots$ using the formula $y_{i+1}=y_{i}-f(y_{i})/f'(y_{i})$, where $f'(y)$ denotes the derivative of $f$ with respect to $y$.
 
 <!-- page 107 -->
 
@@ -430,7 +430,7 @@ Consider an FRA where company X is agreeing to lend money to company Y for the p
 
 $R_{K}$: The fixed rate of interest agreed to in the FRA
 
-$R_{F}$: The forward LIBOR interest rate for the period between times $T_{1}$ and $T_{2}$, calculated today$^{5}$
+$R_{F}$: The forward LIBOR interest rate for the period between times $T_{1}$ and $T_{2}$, calculated today[^5]
 
 $R_{M}$: The actual LIBOR interest rate observed in the market at time $T_{1}$ for the period between times $T_{1}$ and $T_{2}$
 
@@ -440,7 +440,7 @@ We will depart from our usual assumption of continuous compounding and assume th
 
 Normally company X would earn $R_{M}$ from the LIBOR loan. The FRA means that it will earn $R_{K}$. The extra interest rate (which may be negative) that it earns as a result of
 
-[^12]: $^{5}$ The calculation of forward LIBOR rates is discussed in Chapters 7 and 9.
+[^5]: The calculation of forward LIBOR rates is discussed in Chapters 7 and 9.
 
 <!-- page 113 -->
 
@@ -472,13 +472,13 @@ $$
 
 # Valuation
 
-An FRA is worth zero when the fixed rate $R_{K}$ equals the forward rate $R_{F}$.$^{6}$ When it is first entered into $R_{K}$ is set equal to the current value of $R_{F}$, so that the value of the contract to each side is zero.$^{7}$ As time passes, interest rates change, so that the value is no longer zero.
+An FRA is worth zero when the fixed rate $R_{K}$ equals the forward rate $R_{F}$.[^6] When it is first entered into $R_{K}$ is set equal to the current value of $R_{F}$, so that the value of the contract to each side is zero.$^{7}$ As time passes, interest rates change, so that the value is no longer zero.
 
 The market value of a derivative at a particular time is referred to as its mark-to-market, or MTM, value. To calculate the MTM value of an FRA where the fixed rate of interest is being received, we imagine a portfolio consisting of two FRAs. The first FRA states that $R_{K}$ will be received on a principal of $L$ between times $T_{1}$ and $T_{2}$. The second FRA states that $R_{F}$ will be paid on a principal of $L$ between times $T_{1}$ and $T_{2}$. The payoff from the first FRA at time $T_{2}$ is $L(R_{K}-R_{M})(T_{2}-T_{1})$ and the payoff from the second FRA at time $T_{2}$ is $L(R_{M}-R_{F})(T_{2}-T_{1})$. The total payoff is $L(R_{K}-R_{F})(T_{2}-T_{1})$ and is
 
-[^14]: 6 This can be regarded as the definition of what we mean by forward LIBOR. In an idealized situation where a bank can borrow or lend at LIBOR, it can artificially create a contract where it earns or pays forward LIBOR, as shown in Section 4.6. For example, it can ensure that it earns a forward rate between years 2 and 3 by borrowing a certain amount of money for 2 years and investing it for 3 years. Similarly, it can ensure that it pays a forward rate between years 2 and 3 by borrowing a certain amount of money for 3 years and lending it for 2 years.
+[^6]: This can be regarded as the definition of what we mean by forward LIBOR. In an idealized situation where a bank can borrow or lend at LIBOR, it can artificially create a contract where it earns or pays forward LIBOR, as shown in Section 4.6. For example, it can ensure that it earns a forward rate between years 2 and 3 by borrowing a certain amount of money for 2 years and investing it for 3 years. Similarly, it can ensure that it pays a forward rate between years 2 and 3 by borrowing a certain amount of money for 3 years and lending it for 2 years.
 
-[^15]: In practice, this is not quite true. A market maker such as a bank will quote a bid and offer for $R_{K}$, the bid corresponding to the situation where it is paying $R_{K}$ and the offer corresponding to the situation where it is receiving $R_{K}$. An FRA at inception will therefore have a small positive value to the bank and a small negative value to its counterparty.
+In practice, this is not quite true. A market maker such as a bank will quote a bid and offer for $R_{K}$, the bid corresponding to the situation where it is paying $R_{K}$ and the offer corresponding to the situation where it is receiving $R_{K}$. An FRA at inception will therefore have a small positive value to the bank and a small negative value to its counterparty.
 
 <!-- page 114 -->
 
@@ -488,7 +488,7 @@ $$
 L(R_{K}-R_{F})(T_{2}-T_{1})e^{-R_2T_2}
 $$
 
-where $R_{2}$ is the continuously compounded riskless zero rate for a maturity $T_{2}$. $^{8}$ Because the value of the second FRA, where $R_{F}$ is paid, is zero, the value of the first FRA, where $R_{K}$ is received, must be
+where $R_{2}$ is the continuously compounded riskless zero rate for a maturity $T_{2}$. [^8] Because the value of the second FRA, where $R_{F}$ is paid, is zero, the value of the first FRA, where $R_{K}$ is received, must be
 
 $$
 V_{\text{FRA}}=L(R_{K}-R_{F})(T_{2}-T_{1})e^{-R_2T_2}\tag{4.9}
@@ -526,7 +526,7 @@ $$
 B=\sum_{i=1}^{n}c_{i}e^{-yt_i}\tag{4.11}
 $$
 
-[^20]: ^8 Note that $R_{K}$, $R_{M}$, and $R_{F}$ are expressed with a compounding frequency corresponding to $T_{2}-T_{1}$, whereas $R_{2}$ is expressed with continuous compounding.
+[^8]: Note that $R_{K}$, $R_{M}$, and $R_{F}$ are expressed with a compounding frequency corresponding to $T_{2}-T_{1}$, whereas $R_{2}$ is expressed with continuous compounding.
 
 <!-- page 115 -->
 

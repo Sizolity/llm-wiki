@@ -24,7 +24,7 @@ The result of all this is that the financial institution bearing the credit risk
 
 # 25.1 CREDIT DEFAULT SWAPS
 
-The most popular credit derivative is a credit default swap (CDS). This was introduced in Section 7.12. It is a contract that provides insurance against the risk of a default by particular company. The company is known as the reference entity and a default by the company is known as a credit event. The buyer of the insurance obtains the right to sell bonds issued by the company for their face value when a credit event occurs and the seller of the insurance agrees to buy the bonds for their face value when a credit event occurs.$^{1}$ The total face value of the bonds that can be sold is known as the credit default swap’s notional principal.
+The most popular credit derivative is a credit default swap (CDS). This was introduced in Section 7.12. It is a contract that provides insurance against the risk of a default by particular company. The company is known as the reference entity and a default by the company is known as a credit event. The buyer of the insurance obtains the right to sell bonds issued by the company for their face value when a credit event occurs and the seller of the insurance agrees to buy the bonds for their face value when a credit event occurs.[^1] The total face value of the bonds that can be sold is known as the credit default swap’s notional principal.
 
 The buyer of the CDS makes periodic payments to the seller until the end of the life of the CDS or until a credit event occurs. These payments are typically made in arrears every quarter, but deals where payments are made every month, 6 months, or 12 months also occur and sometimes payments are made in advance. The settlement in the event of a default involves either physical delivery of the bonds or a cash payment.
 
@@ -32,9 +32,9 @@ An example will help to illustrate how a typical deal is structured. Suppose tha
 
 The CDS is shown in Figure 25.1. If the reference entity does not default (i.e., there is no credit event), the buyer receives no payoff and pays 22.5 basis points (a quarter of 90 basis points) on \$100 million on June 20, 2015, and every quarter thereafter until March 20, 2020. The amount paid each quarter is $0.00225\times100,000,000$, or \$225,000.^{2} If there is a credit event, a substantial payoff is likely. Suppose that the buyer notifies the seller of a credit event on May 20, 2018 (2 months into the fourth year). If the contract
 
-[^8]: $^{1}$ The face value (or par value) of a coupon-bearing bond is the principal amount that the issuer repays at maturity if it does not default.
+[^1]: The face value (or par value) of a coupon-bearing bond is the principal amount that the issuer repays at maturity if it does not default.
 
-[^9]: $^{2}$ The quarterly payments are liable to be slightly different from $225,000 because of the application of the day count conventions described in Chapter 6.
+The quarterly payments are liable to be slightly different from $225,000 because of the application of the day count conventions described in Chapter 6.
 
 <!-- page 596 -->
 
@@ -48,9 +48,9 @@ The regular quarterly, semiannual, or annual payments from the buyer of protecti
 
 The total amount paid per year, as a percent of the notional principal, to buy protection (90 basis points in our example) is known as the $CDS\ spread$. Several large banks are market makers in the credit default swap market. When quoting on a new 5-year credit default swap on a company, a market maker might bid 250 basis points and offer 260 basis points. This means that the market maker is prepared to buy protection by paying 250 basis points per year (i.e., 2.5% of the principal per year) and to sell protection for 260 basis points per year (i.e., 2.6% of the principal per year).
 
-Many different companies and countries are reference entities for the CDS contracts that trade. As mentioned, payments are usually made quarterly in arrears. Contracts with maturities of 5 years are most popular, but other maturities such as 1, 2, 3, 7, and 10 years are not uncommon. Usually contracts mature on one of the following standard dates: March 20, June 20, September 20, and December 20. The effect of this is that the actual time to maturity of a contract when it is initiated is close to, but not necessarily the same as, the number of years to maturity that is specified. Suppose you call a dealer on November 15, 2015, to buy 5-year protection on a company. The contract would probably last until December 20, 2020. Your first payment would be due on December 20, 2015, and would equal an amount covering the November 15, 2015, to December 20, 2015, period.$^{3}$ A key aspect of a CDS contract is the definition of a credit event (i.e., a default). Usually a credit event is defined as a failure to make a payment as it becomes due, a restructuring of debt, or a bankruptcy. Restructuring is sometimes excluded in North American contracts, particularly in situations where the yield on the company's debt is high. More information on the CDS market is given in Business Snapshot 25.2.
+Many different companies and countries are reference entities for the CDS contracts that trade. As mentioned, payments are usually made quarterly in arrears. Contracts with maturities of 5 years are most popular, but other maturities such as 1, 2, 3, 7, and 10 years are not uncommon. Usually contracts mature on one of the following standard dates: March 20, June 20, September 20, and December 20. The effect of this is that the actual time to maturity of a contract when it is initiated is close to, but not necessarily the same as, the number of years to maturity that is specified. Suppose you call a dealer on November 15, 2015, to buy 5-year protection on a company. The contract would probably last until December 20, 2020. Your first payment would be due on December 20, 2015, and would equal an amount covering the November 15, 2015, to December 20, 2015, period.[^3] A key aspect of a CDS contract is the definition of a credit event (i.e., a default). Usually a credit event is defined as a failure to make a payment as it becomes due, a restructuring of debt, or a bankruptcy. Restructuring is sometimes excluded in North American contracts, particularly in situations where the yield on the company's debt is high. More information on the CDS market is given in Business Snapshot 25.2.
 
-[^6]: $^{3}$ If the time to the first standard date is less than 1 month, then the first payment is typically made on the second standard payment date; otherwise it is made on the first standard payment date.
+[^3]: If the time to the first standard date is less than 1 month, then the first payment is typically made on the second standard payment date; otherwise it is made on the first standard payment date.
 
 <!-- page 597 -->
 
@@ -90,7 +90,7 @@ The arbitrage argument given above suggests that the CDS–bond basis should be 
 # The Cheapest-to-Deliver Bond
 
 As explained in Section 24.3, the recovery rate on a bond is defined as the value of the bond immediately after default as a percent of face value. This means that the payoff from a CDS is $L(1-R)$, where $L$ is the notional principal and $R$ is the recovery rate.
-Usually a CDS specifies that a number of different bonds can be delivered in the event of a default. The bonds typically have the same seniority, but they may not sell for the same percentage of face value immediately after a default.$^{4}$ This gives the holder of a CDS a cheapest-to-deliver bond option. As already mentioned, an auction process, organized by ISDA, is usually used to determine the value of the cheapest-to-deliver bond and, therefore, the payoff to the buyer of protection.
+Usually a CDS specifies that a number of different bonds can be delivered in the event of a default. The bonds typically have the same seniority, but they may not sell for the same percentage of face value immediately after a default.[^4] This gives the holder of a CDS a cheapest-to-deliver bond option. As already mentioned, an auction process, organized by ISDA, is usually used to determine the value of the cheapest-to-deliver bond and, therefore, the payoff to the buyer of protection.
 
 # 25.2 VALUATION OF CREDIT DEFAULT SWAPS
 
@@ -98,7 +98,7 @@ The CDS spread for a particular reference entity can be calculated from default 
 
 Suppose that the hazard rate of the reference entity is $2\%$ per annum for the whole of the 5-year life of the CDS. Table 25.1 shows survival probabilities and unconditional probabilities of default. From equation (24.1), the probability of survival to time $t$
 
-[^10]: $^{4}$ There are a number of reasons for this. The claim that is made in the event of a default is typically equal to the bond's face value plus accrued interest. Bonds with high accrued interest at the time of default therefore tend to have higher prices immediately after default. Also the market may judge that in the event of a reorganization of the company some bond holders will fare better than others.
+[^4]: There are a number of reasons for this. The claim that is made in the event of a default is typically equal to the bond's face value plus accrued interest. Bonds with high accrued interest at the time of default therefore tend to have higher prices immediately after default. Also the market may judge that in the event of a reorganization of the company some bond holders will fare better than others.
 
 <!-- page 599 -->
 
@@ -183,13 +183,13 @@ Participants in credit markets have developed indices to track credit default sw
 1. CDX NA IG, a portfolio of 125 investment grade companies in North America
 2. iTraxx Europe, a portfolio of 125 investment grade names in Europe
 
-These portfolios are updated on March 20 and September 20 each year. Companies that are no longer investment grade are dropped from the portfolios and new investment grade companies are added.$^{5}$
+These portfolios are updated on March 20 and September 20 each year. Companies that are no longer investment grade are dropped from the portfolios and new investment grade companies are added.[^5]
 
 Suppose that the 5-year CDX NA IG index is quoted by a market maker as bid 65 basis points, offer 66 basis points. (This is referred to as the index spread.) Roughly speaking, this means that a trader can buy CDS protection on all 125 companies in the index for 66 basis points per company. Suppose a trader wants $800,000 of protection on each company. The total cost is $0.0066\times800,000\times125$, or $660,000 per year. The trader can similarly sell $800,000 of protection on each of the 125 companies for a total of $650,000 per annum. When a company defaults, the protection buyer receives the usual CDS payoff and the annual payment is reduced by $660,000/125=$ $5,280. There is an active market in buying and selling CDS index protection for maturities of 3, 5, 7, and 10 years. The maturities for these types of contracts on the index are usually December 20 and June 20. (This means that a “5-year” contract actually lasts between $4\frac{3}{4}$ and $5\frac{1}{4}$ years.) Roughly speaking, the index is the average of the CDS spreads on the companies in the underlying portfolio.$^{6}$
 
-[^10]: $^{5}$ On September 20, 2013, the Series 20 iTraxx Europe portfolio and the Series 21 CDX NA IG portfolio were defined. The series numbers indicate that, by the end of September 2013, the iTraxx Europe portfolio had been updated 19 times and the CDX NA IG portfolio had been updated 20 times.
+[^5]: On September 20, 2013, the Series 20 iTraxx Europe portfolio and the Series 21 CDX NA IG portfolio were defined. The series numbers indicate that, by the end of September 2013, the iTraxx Europe portfolio had been updated 19 times and the CDX NA IG portfolio had been updated 20 times.
 
-[^11]: More precisely, the index is slightly lower than the average of the credit default swap spreads for the companies in the portfolio. To understand the reason for this consider a portfolio consisting of two companies, one with a spread of 1,000 basis points and the other with a spread of 10 basis points. To buy protection on the companies would cost slightly less than 505 basis points per company. This is because the 1,000 basis points is not expected to be paid for as long as the 10 basis points and should therefore carry less weight. Another complication for CDX NA IG, but not iTraxx Europe, is that the definition of default applicable to the index includes restructuring, whereas the definition for CDS contracts on the underlying companies may not.
+More precisely, the index is slightly lower than the average of the credit default swap spreads for the companies in the portfolio. To understand the reason for this consider a portfolio consisting of two companies, one with a spread of 1,000 basis points and the other with a spread of 10 basis points. To buy protection on the companies would cost slightly less than 505 basis points per company. This is because the 1,000 basis points is not expected to be paid for as long as the 10 basis points and should therefore carry less weight. Another complication for CDX NA IG, but not iTraxx Europe, is that the definition of default applicable to the index includes restructuring, whereas the definition for CDS contracts on the underlying companies may not.
 
 <!-- page 603 -->
 
@@ -201,7 +201,7 @@ The precise way in which CDS and CDS index transactions work is a little more co
 
 2. Imply a hazard rate from the quoted spread. This involves calculations similar to those in Section 25.2. An iterative search is used to determine the hazard rate that leads to the quoted spread.
 
-3. Calculate a “duration” $D$ for the CDS payments. This is the number that the spread is multiplied by to get the present value of the spread payments. (In the example in Section 25.2, it is 4.1130.)$^{7}$
+3. Calculate a “duration” $D$ for the CDS payments. This is the number that the spread is multiplied by to get the present value of the spread payments. (In the example in Section 25.2, it is 4.1130.)[^7]
 
 4. The price $P$ is given by $P=100-100\times D\times(s-c)$, where $s$ is the spread and $c$ is the coupon expressed in decimal form.
 
@@ -217,13 +217,13 @@ $$
 
 Consider a contract where protection is $1 million per name. Initially, the seller of protection would pay the buyer $1,000,000 \times 125 \times 0.0027. Thereafter, the buyer of protection would make quarterly payments in arrears at an annual rate of $1,000,000 \times 0.00406 \times n$, where $n$ is the number of companies that have not defaulted. When a company defaults, the payoff is calculated in the usual way and there is an accrual payment from the buyer to the seller calculated at the rate of 0.406% per year on $1 million.
 
-[^11]: $^{7}$ This use of the term “duration” is different from that in Chapter 4.
+[^7]: This use of the term “duration” is different from that in Chapter 4.
 
 <!-- page 604 -->
 
 # 25.5 CDS FORWARDS AND OPTIONS
 
-Once the CDS market was well established, it was natural for derivatives dealers to trade forwards and options on credit default swap spreads.$^{8}$
+Once the CDS market was well established, it was natural for derivatives dealers to trade forwards and options on credit default swap spreads.[^8]
 
 A forward credit default swap is the obligation to buy or sell a particular credit default swap on a particular reference entity at a particular future time $T$. If the reference entity defaults before time $T$, the forward contract ceases to exist. Thus a bank could enter into a forward contract to sell 5-year protection on a company for 280 basis points starting in 1 year. If the company defaulted before the 1-year point, the forward contract would cease to exist.
 
@@ -239,7 +239,7 @@ A total return swap is a type of credit derivative. It is an agreement to exchan
 
 An example of a total return swap is a 5-year agreement with a notional principal of $100 million to exchange the total return on a corporate bond for LIBOR plus 25 basis points. This is illustrated in Figure 25.2. On coupon payment dates the payer pays the
 
-[^9]: $^{8}$ The valuation of these instruments is discussed in J. C. Hull and A. White, “The Valuation of Credit Default Swap Options,” Journal of Derivatives, 10, 5 (Spring 2003): 40–50.
+[^8]: The valuation of these instruments is discussed in J. C. Hull and A. White, “The Valuation of Credit Default Swap Options,” Journal of Derivatives, 10, 5 (Spring 2003): 40–50.
 
 <!-- page 605 -->
 
@@ -410,11 +410,11 @@ $$
 \int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-F^2/2}g(F)dF\approx\sum_{k=1}^{M}w_{k}g(F_{k})\tag{25.12}
 $$
 
-As $M$ increases, accuracy increases. The values of $w_{k}$ and $F_{k}$ for different values of $M$ are given on the author's website.$^{10}$ The value of $M$ is twice the “number of integration
+As $M$ increases, accuracy increases. The values of $w_{k}$ and $F_{k}$ for different values of $M$ are given on the author's website.[^10] The value of $M$ is twice the “number of integration
 
-[^19]: $^{9}$ In the case of the equity tranche, the quote is the upfront payment that must be made in addition to 500 basis points per year. The breakeven upfront payment is $C-0.05(A+B)$.
+In the case of the equity tranche, the quote is the upfront payment that must be made in addition to 500 basis points per year. The breakeven upfront payment is $C-0.05(A+B)$.
 
-[^21]: $^{10}$ The parameters $w_{k}$ and $F_{k}$ are calculated from the roots of Hermite polynomials. For more information on Gaussian quadrature, see Technical Note 21 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
+[^10]: The parameters $w_{k}$ and $F_{k}$ are calculated from the roots of Hermite polynomials. For more information on Gaussian quadrature, see Technical Note 21 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
 
 <!-- page 611 -->
 
@@ -506,28 +506,28 @@ This section outlines a number of alternatives to the one-factor Gaussian copula
 
 # Heterogeneous Model
 
-The standard market model is a homogeneous model in the sense that the time-to-default probability distributions are assumed to be the same for all companies and the copula correlations for any pair of companies are the same. The homogeneity assumption can be relaxed so that a more general model is used. However, this model is more complicated to implement because each company has a different probability of defaulting by any given time and $P(k,t\mid F)$ can no longer be calculated using the binomial formula in equation (25.7). It is necessary to use a numerical procedure such as that described in Andersen et al. (2003) and Hull and White (2004).$^{11}$
+The standard market model is a homogeneous model in the sense that the time-to-default probability distributions are assumed to be the same for all companies and the copula correlations for any pair of companies are the same. The homogeneity assumption can be relaxed so that a more general model is used. However, this model is more complicated to implement because each company has a different probability of defaulting by any given time and $P(k,t\mid F)$ can no longer be calculated using the binomial formula in equation (25.7). It is necessary to use a numerical procedure such as that described in Andersen et al. (2003) and Hull and White (2004).[^11]
 
 # Other Copulas
 
-The one-factor Gaussian copula model is a particular model of the correlation between times to default. Many other one-factor copula models have been proposed. These include the Student $t$ copula, the Clayton copula, Archimedean copula, and Marshall–Olkin copula. We can also create new one-factor copulas by assuming that $F$ and the $Z_{i}$ in equation (24.10) have nonnormal distributions with mean $0$ and standard deviation $1$. Hull and White show that a good fit to the market is obtained when $F$ and the $Z_{i}$ have Student $t$ distributions with four degrees of freedom.$^{12}$ They call this the double $t$ copula.
+The one-factor Gaussian copula model is a particular model of the correlation between times to default. Many other one-factor copula models have been proposed. These include the Student $t$ copula, the Clayton copula, Archimedean copula, and Marshall–Olkin copula. We can also create new one-factor copulas by assuming that $F$ and the $Z_{i}$ in equation (24.10) have nonnormal distributions with mean $0$ and standard deviation $1$. Hull and White show that a good fit to the market is obtained when $F$ and the $Z_{i}$ have Student $t$ distributions with four degrees of freedom.[^12] They call this the double $t$ copula.
 Another approach is to increase the number of factors in the model. Unfortunately, the model is then much slower to run because it is necessary to integrate over several normal distributions instead of just one.
 
-[^9]: $^{11}$ See L. Andersen, J. Sidenius, and S. Basu, “All Your Hedges in One Basket,” Risk, November 2003; and J. C. Hull and A. White, “Valuation of a CDO and nth-to-Default Swap without Monte Carlo Simulation,” Journal of Derivatives, 12, 2 (Winter 2004), 8–23.
+[^11]: See L. Andersen, J. Sidenius, and S. Basu, “All Your Hedges in One Basket,” Risk, November 2003; and J. C. Hull and A. White, “Valuation of a CDO and nth-to-Default Swap without Monte Carlo Simulation,” Journal of Derivatives, 12, 2 (Winter 2004), 8–23.
 
-[^10]: $^{12}$ See J.C. Hull and A. White, “Valuation of a CDO and nth-to-Default Swap without Monte Carlo Simulation,” Journal of Derivatives, 12, 2 (Winter 2004), 8–23.
+[^12]: See J.C. Hull and A. White, “Valuation of a CDO and nth-to-Default Swap without Monte Carlo Simulation,” Journal of Derivatives, 12, 2 (Winter 2004), 8–23.
 
 <!-- page 616 -->
 
 # Random Factor Loadings
 
-Andersen and Sidenius have suggested a model where the copula correlation $\rho$ in equation (25.5) is a function of $F$.$^{13}$
+Andersen and Sidenius have suggested a model where the copula correlation $\rho$ in equation (25.5) is a function of $F$.[^13]
 
-In general, $\rho$ increases as $F$ decreases. This means that in states of the world where the default rate is high (i.e., states of the world where $F$ is low) the default correlation is also high. There is empirical evidence suggesting that this is the case.$^{14}$ Andersen and Sidenius find that this model fits market quotes much better than the standard market model.
+In general, $\rho$ increases as $F$ decreases. This means that in states of the world where the default rate is high (i.e., states of the world where $F$ is low) the default correlation is also high. There is empirical evidence suggesting that this is the case.[^14] Andersen and Sidenius find that this model fits market quotes much better than the standard market model.
 
 # The Implied Copula Model
 
-Hull and White show how a copula can be implied from market quotes.$^{15}$ The simplest version of the model assumes that a certain average hazard rate applies to all companies in a portfolio over the life of a CDO. That average hazard rate has a probability distribution that can be implied from the pricing of tranches. The calculation of the implied copula is similar in concept to the idea, discussed in Chapter 20, of calculating an implied probability distribution for a stock price from option prices.
+Hull and White show how a copula can be implied from market quotes.[^15] The simplest version of the model assumes that a certain average hazard rate applies to all companies in a portfolio over the life of a CDO. That average hazard rate has a probability distribution that can be implied from the pricing of tranches. The calculation of the implied copula is similar in concept to the idea, discussed in Chapter 20, of calculating an implied probability distribution for a stock price from option prices.
 
 # Dynamic Models
 
@@ -537,11 +537,11 @@ The models discussed so far can be characterized as static models. In essence th
 
 2. Reduced Form Models: In these models the hazard rates of companies are modeled. In order to build in a realistic amount of correlation, it is necessary to assume that there are jumps in the hazard rates.
 
-[^9]: $^{13}$ See L. Andersen and J. Sidenius, “Extension of the Gaussian Copula Model: Random Recovery and Random Factor Loadings,” Journal of Credit Risk, 1, 1 (Winter 2004), 29–70.
+[^13]: See L. Andersen and J. Sidenius, “Extension of the Gaussian Copula Model: Random Recovery and Random Factor Loadings,” Journal of Credit Risk, 1, 1 (Winter 2004), 29–70.
 
-[^12]: $^{14}$ See, for example, A. Sevigny and O. Renault, “Default Correlation: Empirical Evidence,” Working Paper, Standard and Poors, 2002; S. R. Das, L. Freed, G. Geng, and N. Kapadia, “Correlated Default Risk,” Journal of Fixed Income, 16 (2006), 2, 7–32, J. C. Hull, M. Predescu, and A. White, “The Valuation of Correlation-Dependent Credit Derivatives Using a Structural Model,” Journal of Credit Risk, 6 (2010), 99–132; and A. Ang and J. Chen, “Asymmetric Correlation of Equity Portfolios,” Journal of Financial Economics, 63 (2002), 443–494.
+[^14]: See, for example, A. Sevigny and O. Renault, “Default Correlation: Empirical Evidence,” Working Paper, Standard and Poors, 2002; S. R. Das, L. Freed, G. Geng, and N. Kapadia, “Correlated Default Risk,” Journal of Fixed Income, 16 (2006), 2, 7–32, J. C. Hull, M. Predescu, and A. White, “The Valuation of Correlation-Dependent Credit Derivatives Using a Structural Model,” Journal of Credit Risk, 6 (2010), 99–132; and A. Ang and J. Chen, “Asymmetric Correlation of Equity Portfolios,” Journal of Financial Economics, 63 (2002), 443–494.
 
-[^14]: $^{15}$ See J. C. Hull and A. White, “Valuing Credit Derivatives Using an Implied Copula Approach,” Journal of Derivatives, 14 (2006), 8–28; and J. C. Hull and A. White, “An Improved Implied Copula Model and its Application to the Valuation of Bespoke CDO Tranches,” Journal of Investment Management, 8, 3 (2010), 11–31.
+[^15]: See J. C. Hull and A. White, “Valuing Credit Derivatives Using an Implied Copula Approach,” Journal of Derivatives, 14 (2006), 8–28; and J. C. Hull and A. White, “An Improved Implied Copula Model and its Application to the Valuation of Bespoke CDO Tranches,” Journal of Investment Management, 8, 3 (2010), 11–31.
 
 <!-- page 617 -->
 

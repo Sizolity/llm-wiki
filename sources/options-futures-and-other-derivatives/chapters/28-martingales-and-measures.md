@@ -30,7 +30,7 @@ $$
 
 where $dz$ is a Wiener process. The parameters $m$ and $s$ are the expected growth rate in $\theta$ and the volatility of $\theta$, respectively. We assume that they depend only on $\theta$ and time $t$. The variable $\theta$ need not be the price of an investment asset. It could be something as far removed from financial markets as the temperature in the center of New Orleans.
 
-Suppose that $f_{1}$ and $f_{2}$ are the prices of two derivatives dependent only on $\theta$ and $t$. These can be options or other instruments that provide a payoff equal to some function of $\theta$ at some future time. Assume that during the time period under consideration $f_{1}$ and $f_{2}$ provide no income.$^{1}$
+Suppose that $f_{1}$ and $f_{2}$ are the prices of two derivatives dependent only on $\theta$ and $t$. These can be options or other instruments that provide a payoff equal to some function of $\theta$ at some future time. Assume that during the time period under consideration $f_{1}$ and $f_{2}$ provide no income.[^1]
 
 Suppose that the processes followed by $f_{1}$ and $f_{2}$ are
 
@@ -74,7 +74,7 @@ $$
 \Delta\Pi=(\mu_{1}\sigma_{2}f_{1}f_{2}-\mu_{2}\sigma_{1}f_{1}f_{2})\Delta t\tag{28.5}
 $$
 
-[^26]: $^{1}$ The analysis can be extended to derivatives that provide income (see Problem 28.7).
+[^1]: The analysis can be extended to derivatives that provide income (see Problem 28.7).
 
 <!-- page 680 -->
 
@@ -234,11 +234,11 @@ $$
 
 or 6.0% per annum. If variables other than those considered affect the stock price, this result is still true provided that the market price of risk for each of these other variables is zero.
 
-Equation (28.13) is closely related to arbitrage pricing theory, developed by Stephen Ross in 1976.$^{2}$ The continuous-time version of the capital asset pricing model (CAPM) can be regarded as a particular case of the equation. CAPM (see appendix to Chapter 3) argues that an investor requires excess returns to compensate for any risk that is correlated to the risk in the return from the stock market, but requires no excess return for other risks. Risks that are correlated with the return from the stock market are referred to as systematic; other risks are referred to as nonsystematic. If CAPM is true, then $\lambda_{i}$ is proportional to the correlation between changes in $\theta_{i}$ and the return from the market. When $\theta_{i}$ is uncorrelated with the return from the market, $\lambda_{i}$ is zero.
+Equation (28.13) is closely related to arbitrage pricing theory, developed by Stephen Ross in 1976.[^2] The continuous-time version of the capital asset pricing model (CAPM) can be regarded as a particular case of the equation. CAPM (see appendix to Chapter 3) argues that an investor requires excess returns to compensate for any risk that is correlated to the risk in the return from the stock market, but requires no excess return for other risks. Risks that are correlated with the return from the stock market are referred to as systematic; other risks are referred to as nonsystematic. If CAPM is true, then $\lambda_{i}$ is proportional to the correlation between changes in $\theta_{i}$ and the return from the market. When $\theta_{i}$ is uncorrelated with the return from the market, $\lambda_{i}$ is zero.
 
 # 28.3 MARTINGALES
 
-A martingale is a zero-drift stochastic process.$^{3}$ A variable $\theta$ follows a martingale if its process has the form
+A martingale is a zero-drift stochastic process.[^3] A variable $\theta$ follows a martingale if its process has the form
 
 $$
 d\theta=\sigma dz
@@ -254,13 +254,13 @@ where $\theta_{0}$ and $\theta_{T}$ denote the values of $\theta$ at times zero 
 
 # The Equivalent Martingale Measure Result
 
-Suppose that $f$ and $g$ are the prices of traded securities dependent on a single source of uncertainty. Assume that the securities provide no income during the time period under consideration and define $\phi=f/g$.$^{4}$ The variable $\phi$ is the relative price of $f$ with respect to $g$. It can be thought of as measuring the price of $f$ in units of $g$ rather than dollars. The security price $g$ is referred to as the numeraire.
+Suppose that $f$ and $g$ are the prices of traded securities dependent on a single source of uncertainty. Assume that the securities provide no income during the time period under consideration and define $\phi=f/g$.[^4] The variable $\phi$ is the relative price of $f$ with respect to $g$. It can be thought of as measuring the price of $f$ in units of $g$ rather than dollars. The security price $g$ is referred to as the numeraire.
 
-[^12]: $^{2}$ See S. A. Ross, “The Arbitrage Theory of Capital Asset Pricing,” Journal of Economic Theory, 13 (December 1976): 343–62.
+[^2]: See S. A. Ross, “The Arbitrage Theory of Capital Asset Pricing,” Journal of Economic Theory, 13 (December 1976): 343–62.
 
-[^13]: $^{3}$ More formally, a sequence of random variables $X_{0}$, $X_{1}$, . . . is a martingale if $E(X_{i}|X_{i-1},X_{i-2},,X_{0})=X_{i-1}$, for all $i>0$, where $E$ denotes expectation.
+[^3]: More formally, a sequence of random variables $X_{0}$, $X_{1}$, . . . is a martingale if $E(X_{i}|X_{i-1},X_{i-2},,X_{0})=X_{i-1}$, for all $i>0$, where $E$ denotes expectation.
 
-[^14]: $^{4}$ Problem 28.8 extends the analysis to situations where the securities provide income.
+[^4]: Problem 28.8 extends the analysis to situations where the securities provide income.
 
 <!-- page 684 -->
 
@@ -330,7 +330,7 @@ used in earlier chapters. The other examples prepare the way for the valuation o
 
 # Money Market Account as the Numeraire
 
-The dollar money market account is a security that is worth $1 at time zero and earns the instantaneous risk-free rate $r$ at any given time.$^{5}$ The variable $r$ may be stochastic. If we set $g$ equal to the money market account, it grows at rate $r$ so that
+The dollar money market account is a security that is worth $1 at time zero and earns the instantaneous risk-free rate $r$ at any given time.[^5] The variable $r$ may be stochastic. If we set $g$ equal to the money market account, it grows at rate $r$ so that
 
 $$
 dg=rgdt\tag{28.16}
@@ -380,13 +380,13 @@ $$
 f_{0}=P(0,T)E_{T}(f_{T})\tag{28.20}
 $$
 
-[^26]: $^{5}$ The money account is the limit as $\Delta t$ approaches zero of the following security. For the first short period of time of length $\Delta t$, it is invested at the initial $\Delta t$ period rate; at time $\Delta t$, it is reinvested for a further period of time $\Delta t$ at the new $\Delta t$ period rate; at time $2\Delta t$, it is again reinvested for a further period of time $\Delta t$ at the new $\Delta t$ period rate; and so on. The money market accounts in other currencies are defined analogously to the dollar money market account.
+[^5]: The money account is the limit as $\Delta t$ approaches zero of the following security. For the first short period of time of length $\Delta t$, it is invested at the initial $\Delta t$ period rate; at time $\Delta t$, it is reinvested for a further period of time $\Delta t$ at the new $\Delta t$ period rate; at time $2\Delta t$, it is again reinvested for a further period of time $\Delta t$ at the new $\Delta t$ period rate; and so on. The money market accounts in other currencies are defined analogously to the dollar money market account.
 
 <!-- page 686 -->
 
 Notice the difference between equations (28.20) and (28.19). In equation (28.19), the discounting is inside the expectations operator. In equation (28.20) the discounting, as represented by the $P(0,T)$ term, is outside the expectations operator. The use of $P(t,T)$ as the numeraire therefore considerably simplifies things for a security that provides a payoff solely at time $T$.
 
-Consider any variable $\theta$ that is not an interest rate.$^{6}$ A forward contract on $\theta$ with maturity $T$ is defined as a contract that pays off $\theta_{T}-K$ at time $T$, where $\theta_{T}$ is the value $\theta$ at time $T$. Define $f$ as the value of this forward contract. From equation (28.20),
+Consider any variable $\theta$ that is not an interest rate.[^6] A forward contract on $\theta$ with maturity $T$ is defined as a contract that pays off $\theta_{T}-K$ at time $T$, where $\theta_{T}$ is the value $\theta$ at time $T$. Define $f$ as the value of this forward contract. From equation (28.20),
 
 $$
 f_{0}=P(0,T)[E_{T}(\theta_{T})-K]
@@ -428,7 +428,7 @@ $$
 R(t,T,T^{*})=\frac{1}{T^{*}-T}\left[\frac{P(t,T)}{P(t,T^{*})}-1\right]
 $$
 
-[^18]: $^{6}$ The analysis given here does not apply to interest rates because forward contracts for interest rates are defined differently from forward contracts for other variables. A forward interest rate is the interest rate implied by the corresponding forward bond price.
+[^6]: The analysis given here does not apply to interest rates because forward contracts for interest rates are defined differently from forward contracts for other variables. A forward interest rate is the interest rate implied by the corresponding forward bond price.
 
 or
 
@@ -506,7 +506,7 @@ This result, when combined with the result in equation (28.24), will be critical
 
 # 28.5 EXTENSION TO SEVERAL FACTORS
 
-The results presented in Sections 28.3 and 28.4 can be extended to cover the situation when there are many independent factors.$^{7}$ Assume that there are $n$ independent factors and that the processes for $f$ and $g$ in the traditional risk-neutral world are
+The results presented in Sections 28.3 and 28.4 can be extended to cover the situation when there are many independent factors.[^7] Assume that there are $n$ independent factors and that the processes for $f$ and $g$ in the traditional risk-neutral world are
 
 $$
 df=rf\,dt+\sum_{i=1}^{n}\sigma_{f,i}f\,dz_{i}
@@ -534,7 +534,7 @@ where the $\lambda_{i}$ ($1\leq i\leq n$) are the $n$ market prices of risk. One
 
 The definition of forward risk neutrality can be extended so that a world is forward risk neutral with respect to $g$, where $\lambda_{i}=\sigma_{g,i}$ for all $i$. It can be shown from Itô's lemma, using the fact that the $dz_{i}$ are uncorrelated, that the process followed by $f/g$ in
 
-[^23]: 7 The independence condition is not critical. If factors are not independent they can be orthogonalized.
+[^7]: The independence condition is not critical. If factors are not independent they can be orthogonalized.
 
 <!-- page 689 -->
 
@@ -727,7 +727,7 @@ $$
 \alpha_{v}=\rho\sigma_{v}\sigma_{w}\tag{28.35}
 $$
 
-where $\sigma_{v}$ is the total volatility of $v$, $\sigma_{w}$ is the total volatility of $w$, and $\rho$ is the instantaneous correlation between changes in $v$ and $w$.$^{8}$
+where $\sigma_{v}$ is the total volatility of $v$, $\sigma_{w}$ is the total volatility of $w$, and $\rho$ is the instantaneous correlation between changes in $v$ and $w$.[^8]
 
 This is a surprisingly simple result. The adjustment to the expected growth rate of a variable $v$ when we change from one numeraire to another is the instantaneous covariance between the percentage change in $v$ and the percentage change in the numeraire ratio. This result will be used when timing and quanto adjustments are considered in Chapter 30.
 
@@ -739,7 +739,7 @@ The market price of risk of a variable defines the trade-offs between risk and r
 
 A powerful tool in the valuation of derivatives is risk-neutral valuation. This was introduced in Chapters 13 and 15. The principle of risk-neutral valuation shows that, if we assume that the world is risk neutral when valuing derivatives, we get the right answer—not just in a risk-neutral world, but in all other worlds as well. In the
 
-$^{8}$ To see this, note that the changes $\Delta v$ and $\Delta w$ in $v$ and $w$ in a short period of time $\Delta t$ are given by
+[^8]: To see this, note that the changes $\Delta v$ and $\Delta w$ in $v$ and $w$ in a short period of time $\Delta t$ are given by
 
 $$
 \Delta v=\cdots+\sum\sigma_{v,i}v\epsilon_{i}\sqrt{\Delta t}

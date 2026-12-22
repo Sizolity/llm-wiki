@@ -16,7 +16,7 @@ Toward the end of the chapter, we will consider the creation of options syntheti
 
 # 19.1 ILLUSTRATION
 
-In the next few sections we use as an example the position of a financial institution that has sold for $300,000 a European call option on 100,000 shares of a non-dividend-paying stock. We assume that the stock price is $49, the strike price is $50, the risk-free interest rate is 5% per annum, the stock price volatility is 20% per annum, the time to maturity is 20 weeks (0.3846 years), and the expected return from the stock is 13% per annum.$^{1}$ With our usual notation, this means that
+In the next few sections we use as an example the position of a financial institution that has sold for $300,000 a European call option on 100,000 shares of a non-dividend-paying stock. We assume that the stock price is $49, the strike price is $50, the risk-free interest rate is 5% per annum, the stock price volatility is 20% per annum, the time to maturity is 20 weeks (0.3846 years), and the expected return from the stock is 13% per annum.[^1] With our usual notation, this means that
 
 $$
 S_{0}=49,\quad K=50,\quad r=0.05,\quad\sigma=0.20,\quad T=0.3846,\quad\mu=0.13
@@ -24,29 +24,29 @@ $$
 
 The Black–Scholes–Merton price of the option is about $240,000. (This is because the
 
-[^10]: $^{1}$ As shown in Chapters 13 and 15, the expected return is irrelevant to the pricing of an option. It is given here because it can have some bearing on the effectiveness of a hedging scheme.
+[^1]: As shown in Chapters 13 and 15, the expected return is irrelevant to the pricing of an option. It is given here because it can have some bearing on the effectiveness of a hedging scheme.
 
 <!-- page 423 -->
 
-value of an option to buy one share is $2.40.) The financial institution has therefore sold a product for $60,000 more than its theoretical value. But it is faced with the problem of hedging the risks.$^{2}$
+value of an option to buy one share is $2.40.) The financial institution has therefore sold a product for $60,000 more than its theoretical value. But it is faced with the problem of hedging the risks.[^2]
 
 # 19.2 NAKED AND COVERED POSITIONS
 
 One strategy open to the financial institution is to do nothing. This is sometimes referred to as a naked position. It is a strategy that works well if the stock price is below $50 at the end of the 20 weeks. The option then costs the financial institution nothing and it makes a profit of $300,000. A naked position works less well if the call is exercised because the financial institution then has to buy 100,000 shares at the market price prevailing in 20 weeks to cover the call. The cost to the financial institution is 100,000 times the amount by which the stock price exceeds the strike price. For example, if after 20 weeks the stock price is $60, the option costs the financial institution $1,000,000. This is considerably greater than the $300,000 charged for the option.
 
-As an alternative to a naked position, the financial institution can adopt a covered position. This involves buying 100,000 shares as soon as the option has been sold. If the option is exercised, this strategy works well, but in other circumstances it could lead to a significant loss. For example, if the stock price drops to $40, the financial institution loses $900,000 on its stock position. This is considerably greater than the $300,000 charged for the option.$^{3}$
+As an alternative to a naked position, the financial institution can adopt a covered position. This involves buying 100,000 shares as soon as the option has been sold. If the option is exercised, this strategy works well, but in other circumstances it could lead to a significant loss. For example, if the stock price drops to $40, the financial institution loses $900,000 on its stock position. This is considerably greater than the $300,000 charged for the option.[^3]
 
-Neither a naked position nor a covered position provides a good hedge. If the assumptions underlying the Black–Scholes–Merton formula hold, the cost to the financial institution should always be $240,000 on average for both approaches.$^{4}$ But on any one occasion the cost is liable to range from zero to over $1,000,000. A good hedge would ensure that the cost is always close to $240,000.
+Neither a naked position nor a covered position provides a good hedge. If the assumptions underlying the Black–Scholes–Merton formula hold, the cost to the financial institution should always be $240,000 on average for both approaches.[^4] But on any one occasion the cost is liable to range from zero to over $1,000,000. A good hedge would ensure that the cost is always close to $240,000.
 
 # 19.3 A STOP-LOSS STRATEGY
 
 One interesting hedging procedure that is sometimes proposed involves a stop-loss strategy. To illustrate the basic idea, consider an institution that has written a call option with strike price $K$ to buy one unit of a stock. The hedging procedure involves buying one unit of the stock as soon as its price rises above $K$ and selling it as soon as its price falls below $K$. The objective is to hold a naked position whenever the stock price is less than $K$ and a covered position whenever the stock price is greater than $K$. The procedure is designed to ensure that at time $T$ the institution owns the stock if the option closes in the money and does not own it if the option closes out of the money. In the situation illustrated in Figure 19.1, it involves buying the stock at time $t_{1}$, selling it at time $t_{2}$, buying it at time $t_{3}$, selling it at time $t_{4}$, buying it at time $t_{5}$, and delivering it at time $T$.
 
-[^7]: $^{2}$ A call option on a non-dividend-paying stock is a convenient example with which to develop our ideas. The points that will be made apply to other types of options and to other derivatives.
+[^2]: A call option on a non-dividend-paying stock is a convenient example with which to develop our ideas. The points that will be made apply to other types of options and to other derivatives.
 
-[^8]: $^{3}$ Put-call parity shows that the exposure from writing a covered call is the same as the exposure from writing a naked put.
+[^3]: Put-call parity shows that the exposure from writing a covered call is the same as the exposure from writing a naked put.
 
-[^9]: $^{4}$ More precisely, the present value of the expected cost is $240,000 for both approaches assuming that appropriate risk-adjusted discount rates are used.
+[^4]: More precisely, the present value of the expected cost is $240,000 for both approaches assuming that appropriate risk-adjusted discount rates are used.
 
 <!-- page 424 -->
 
@@ -64,9 +64,9 @@ This is because all purchases and sales subsequent to time 0 are made at price $
 
 There are two key reasons why equation (19.1) is incorrect. The first is that the cash flows to the hedger occur at different times and must be discounted. The second is that purchases and sales cannot be made at exactly the same price $K$. This second point is critical. If we assume a risk-neutral world with zero interest rates, we can justify ignoring the time value of money. But we cannot legitimately assume that both purchases and sales are made at the same price. If markets are efficient, the hedger cannot know whether, when the stock price equals $K$, it will continue above or below $K$.
 
-As a practical matter, purchases must be made at a price $K+\epsilon$ and sales must be made at a price $K-\epsilon$, for some small positive number $\epsilon$. Thus, every purchase and subsequent sale involves a cost (apart from transaction costs) of $2\epsilon$. A natural response on the part of the hedger is to monitor price movements more closely, so that $\epsilon$ is reduced. Assuming that stock prices change continuously, $\epsilon$ can be made arbitrarily small by monitoring the stock prices closely. But as $\epsilon$ is made smaller, trades tend to occur more frequently. Thus, the lower cost per trade is offset by the increased frequency of trading. As $\epsilon\to0$, the expected number of trades tends to infinity.$^{5}$
+As a practical matter, purchases must be made at a price $K+\epsilon$ and sales must be made at a price $K-\epsilon$, for some small positive number $\epsilon$. Thus, every purchase and subsequent sale involves a cost (apart from transaction costs) of $2\epsilon$. A natural response on the part of the hedger is to monitor price movements more closely, so that $\epsilon$ is reduced. Assuming that stock prices change continuously, $\epsilon$ can be made arbitrarily small by monitoring the stock prices closely. But as $\epsilon$ is made smaller, trades tend to occur more frequently. Thus, the lower cost per trade is offset by the increased frequency of trading. As $\epsilon\to0$, the expected number of trades tends to infinity.[^5]
 
-[^8]: $^{5}$ As mentioned in Section 14.2, the expected number of times a Wiener process equals any particular value in a given time interval is infinite.
+[^5]: As mentioned in Section 14.2, the expected number of times a Wiener process equals any particular value in a given time interval is infinite.
 
 <!-- page 425 -->
 
@@ -74,7 +74,7 @@ As a practical matter, purchases must be made at a price $K+\epsilon$ and sales 
 
 <table><tr><td>Δ t (weeks)</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0.5</td><td>0.25</td></tr><tr><td>Hedge performance</td><td>0.98</td><td>0.93</td><td>0.83</td><td>0.79</td><td>0.77</td><td>0.76</td></tr></table>
 
-A stop-loss strategy, although superficially attractive, does not work particularly well as a hedging procedure. Consider its use for an out-of-the-money option. If the stock price never reaches the strike price $K$, the hedging procedure costs nothing. If the path of the stock price crosses the strike price level many times, the procedure is quite expensive. Monte Carlo simulation can be used to assess the overall performance of stop-loss hedging. This involves randomly sampling paths for the stock price and observing the results of using the procedure. Table 19.1 shows the results for the option considered in Section 19.1. It assumes that the stock price is observed at the end of time intervals of length $\Delta t$.$^{6}$ The hedge performance measure in Table 19.1 is the ratio of the standard deviation of the cost of hedging the option to the Black–Scholes–Merton price. (The cost of hedging was calculated as the cumulative cost excluding the impact of interest payments and discounting.) Each result is based on one million sample paths for the stock price. An effective hedging scheme should have a hedge performance measure close to zero. In this case, it seems to stay above 0.7 regardless of how small $\Delta t$ is. This emphasizes that the stop-loss strategy is not a good hedging procedure.
+A stop-loss strategy, although superficially attractive, does not work particularly well as a hedging procedure. Consider its use for an out-of-the-money option. If the stock price never reaches the strike price $K$, the hedging procedure costs nothing. If the path of the stock price crosses the strike price level many times, the procedure is quite expensive. Monte Carlo simulation can be used to assess the overall performance of stop-loss hedging. This involves randomly sampling paths for the stock price and observing the results of using the procedure. Table 19.1 shows the results for the option considered in Section 19.1. It assumes that the stock price is observed at the end of time intervals of length $\Delta t$.[^6] The hedge performance measure in Table 19.1 is the ratio of the standard deviation of the cost of hedging the option to the Black–Scholes–Merton price. (The cost of hedging was calculated as the cumulative cost excluding the impact of interest payments and discounting.) Each result is based on one million sample paths for the stock price. An effective hedging scheme should have a hedge performance measure close to zero. In this case, it seems to stay above 0.7 regardless of how small $\Delta t$ is. This emphasizes that the stop-loss strategy is not a good hedging procedure.
 
 # 19.4 DELTA HEDGING
 
@@ -90,7 +90,7 @@ where $c$ is the price of the call option and $S$ is the stock price.
 
 Suppose that, in Figure 19.2, the stock price is $100 and the option price is $10. Imagine an investor who has sold call options to buy 2,000 shares of a stock (i.e., he or
 
-[^9]: $^{6}$ The precise hedging rule used was as follows. If the stock price moves from below $K$ to above $K$ in a time interval of length $\Delta t$, it is bought at the end of the interval. If it moves from above $K$ to below $K$ in the time interval, it is sold at the end of the interval; otherwise, no action is taken.
+[^6]: The precise hedging rule used was as follows. If the stock price moves from below $K$ to above $K$ in a time interval of length $\Delta t$, it is bought at the end of the interval. If it moves from above $K$ to below $K$ in the time interval, it is sold at the end of the interval; otherwise, no action is taken.
 
 <!-- page 426 -->
 
@@ -287,13 +287,13 @@ The theta is $-4.31/365=-0.0118$ per calendar day, or $-4.31/252=-0.0171$ per tr
 
 ![](../images/7d7a22eb59d64136463d5748.png)
 
-Theta is usually negative for an option.$^{7}$ This is because, as time passes with all else remaining the same, the option tends to become less valuable. The variation of $\Theta$ with stock price for a call option on a stock is shown in Figure 19.5. When the stock price is very low, theta is close to zero. For an at-the-money call option, theta is large and negative. As the stock price becomes larger, theta tends to $-rKe^{-rT}$. Figure 19.6 shows typical patterns for the variation of $\Theta$ with the time to maturity for in-the-money, at-the-money, and out-of-the-money call options.
+Theta is usually negative for an option.[^7] This is because, as time passes with all else remaining the same, the option tends to become less valuable. The variation of $\Theta$ with stock price for a call option on a stock is shown in Figure 19.5. When the stock price is very low, theta is close to zero. For an at-the-money call option, theta is large and negative. As the stock price becomes larger, theta tends to $-rKe^{-rT}$. Figure 19.6 shows typical patterns for the variation of $\Theta$ with the time to maturity for in-the-money, at-the-money, and out-of-the-money call options.
 
 *Figure 19.6 Typical patterns for variation of theta of a European call option with time to maturity.*
 
 ![](../images/13660708b4c00ac9b6763dc5.png)
 
-[^5]: $^{7}$ An exception to this could be an in-the-money European put option on a non-dividend-paying stock or an in-the-money European call option on a currency with a very high interest rate.
+[^7]: An exception to this could be an in-the-money European put option on a non-dividend-paying stock or an in-the-money European call option on a currency with a very high interest rate.
 
 <!-- page 434 -->
 
@@ -438,7 +438,7 @@ This shows that, when $\Theta$ is large and positive, gamma of a portfolio tends
 
 Up to now we have implicitly assumed that the volatility of the asset underlying a derivative is constant. In practice, volatilities change over time. This means that the value of a derivative is liable to change because of movements in volatility as well as because of changes in the asset price and the passage of time.
 
-The vega of a portfolio of derivatives, $\mathcal{V}$, is the rate of change of the value of the portfolio with respect to the volatility of the underlying asset.$^{8}$
+The vega of a portfolio of derivatives, $\mathcal{V}$, is the rate of change of the value of the portfolio with respect to the volatility of the underlying asset.[^8]
 
 $$
 \mathcal{V}=\frac{\partial\Pi}{\partial\sigma}
@@ -452,7 +452,7 @@ A position in the underlying asset has zero vega. However, the vega of a portfol
 
 Consider a portfolio that is delta neutral, with a gamma of $-5,000$ and a vega of $-8,000$. The options shown in the following table can be traded. The portfolio can
 
-[^19]: ^{8} Vega is the name given to one of the “Greek letters” in option pricing, but it is not one of the letters in the Greek alphabet.
+[^8]: Vega is the name given to one of the “Greek letters” in option pricing, but it is not one of the letters in the Greek alphabet.
 
 <!-- page 439 -->
 
@@ -494,9 +494,9 @@ $$
 
 Thus a 1% (0.01) increase in the volatility from (20% to 21%) increases the value of the option by approximately $0.01\times12.1=0.121$.
 
-Calculating vega from the Black–Scholes–Merton model and its extensions may seem strange because one of the assumptions underlying the model is that volatility is constant. It would be theoretically more correct to calculate vega from a model in which volatility is assumed to be stochastic. However, it turns out that the vega calculated from a stochastic volatility model is very similar to the Black–Scholes–Merton vega, so the practice of calculating vega from a model in which volatility is constant works reasonably well.$^{9}$
+Calculating vega from the Black–Scholes–Merton model and its extensions may seem strange because one of the assumptions underlying the model is that volatility is constant. It would be theoretically more correct to calculate vega from a model in which volatility is assumed to be stochastic. However, it turns out that the vega calculated from a stochastic volatility model is very similar to the Black–Scholes–Merton vega, so the practice of calculating vega from a model in which volatility is constant works reasonably well.[^9]
 
-[^17]: $^{9}$ See J. C. Hull and A. White, “The Pricing of Options on Assets with Stochastic Volatilities,” Journal of Finance 42 (June 1987): 281–300; J. C. Hull and A. White, “An Analysis of the Bias in Option Pricing Caused by a Stochastic Volatility,” Advances in Futures and Options Research 3 (1988): 27–61.
+[^9]: See J. C. Hull and A. White, “The Pricing of Options on Assets with Stochastic Volatilities,” Journal of Finance 42 (June 1987): 281–300; J. C. Hull and A. White, “An Analysis of the Bias in Option Pricing Caused by a Stochastic Volatility,” Advances in Futures and Options Research 3 (1988): 27–61.
 
 <!-- page 440 -->
 
@@ -504,7 +504,7 @@ Calculating vega from the Black–Scholes–Merton model and its extensions may 
 
 ![](../images/b12a3ec9b307d2a4b2581b87.png)
 
-Gamma neutrality protects against large changes in the price of the underlying asset between hedge rebalancing. Vega neutrality protects against a variable $\sigma$. As might be expected, whether it is best to use an available traded option for vega or gamma hedging depends on the time between hedge rebalancing and the volatility of the volatility.$^{10}$
+Gamma neutrality protects against large changes in the price of the underlying asset between hedge rebalancing. Vega neutrality protects against a variable $\sigma$. As might be expected, whether it is best to use an available traded option for vega or gamma hedging depends on the time between hedge rebalancing and the volatility of the volatility.[^10]
 
 When volatilities change, the implied volatilities of short-dated options tend to change by more than the implied volatilities of long-dated options. The vega of a portfolio is therefore often calculated by changing the volatilities of long-dated options by less than that of short-dated options. One way of doing this is discussed in Section 23.6.
 
@@ -532,7 +532,7 @@ $$
 
 As in Example 19.1, consider a call option on a non-dividend-paying stock where the stock price is $49, the strike price is $50, the risk-free rate is $5\%$, the time to maturity is $20$ weeks ($=0.3846$ years), and the volatility is $20\%$. In this case, $S_{0}=49$, $K=50$, $r=0.05$, $\sigma=0.2$, and $T=0.3846$.
 
-[^13]: $^{10}$ For a discussion of this issue, see J.C. Hull and A. White, “Hedging the Risks from Writing Foreign Currency Options,” Journal of International Money and Finance 6 (June 1987): 131–52.
+[^10]: For a discussion of this issue, see J.C. Hull and A. White, “Hedging the Risks from Writing Foreign Currency Options,” Journal of International Money and Finance 6 (June 1987): 131–52.
 
 <!-- page 441 -->
 
@@ -562,7 +562,7 @@ As already mentioned, there are big economies of scale in trading derivatives. M
 
 <!-- page 442 -->
 
-daily is usually not economically feasible because of trading costs.$^{11}$ But when a derivatives dealer maintains delta neutrality for a large portfolio of options on an asset, the trading costs per option hedged are likely to be much more reasonable.
+daily is usually not economically feasible because of trading costs.[^11] But when a derivatives dealer maintains delta neutrality for a large portfolio of options on an asset, the trading costs per option hedged are likely to be much more reasonable.
 
 # 19.11 SCENARIO ANALYSIS
 
@@ -580,7 +580,7 @@ The formulas produced so far for delta, theta, gamma, vega, and rho have been fo
 
 <table><tr><td rowspan="2">Volatility</td><td colspan="7">Exchange rate</td></tr><tr><td>0.94</td><td>0.96</td><td>0.98</td><td>1.00</td><td>1.02</td><td>1.04</td><td>1.06</td></tr><tr><td>8%</td><td>+102</td><td>+55</td><td>+25</td><td>+6</td><td>-10</td><td>-34</td><td>-80</td></tr><tr><td>10%</td><td>+80</td><td>+40</td><td>+17</td><td>+2</td><td>-14</td><td>-38</td><td>-85</td></tr><tr><td>12%</td><td>+60</td><td>+25</td><td>+9</td><td>-2</td><td>-18</td><td>-42</td><td>-90</td></tr></table>
 
-[^10]: $^{11}$ The trading costs arise from the fact that each day the hedger buys some of the underlying asset at the offer price or sells some of the underlying asset at the bid price.
+[^11]: The trading costs arise from the fact that each day the hedger buys some of the underlying asset at the offer price or sells some of the underlying asset at the bid price.
 
 <!-- page 443 -->
 
@@ -612,7 +612,7 @@ The concept of delta can be applied to financial instruments other than options.
 
 <!-- page 444 -->
 
-means that a long forward contract on one share can be hedged by shorting one share; a short forward contract on one share can be hedged by purchasing one share.$^{12}$
+means that a long forward contract on one share can be hedged by shorting one share; a short forward contract on one share can be hedged by purchasing one share.[^12]
 
 For an asset providing a dividend yield at rate $q$, equation (5.7) shows that the forward contract's delta is $e^{-qT}$. For the delta of a forward contract on a stock index, $q$ is set equal to the dividend yield on the index in this expression. For the delta of a forward foreign exchange contract, it is set equal to the foreign risk-free rate, $r_{f}$.
 
@@ -658,7 +658,7 @@ $$
 
 or £468,442. Since each futures contract is for the purchase or sale of £62,500, seven contracts would be shorted. (Seven is the nearest whole number to 468,442/62,500.)
 
-[^23]: 12 These are hedge-and-forget schemes. Since delta is always 1.0, no changes need to be made to the position in the stock during the life of the contract.
+[^12]: These are hedge-and-forget schemes. Since delta is always 1.0, no changes need to be made to the position in the stock during the life of the contract.
 
 <!-- page 445 -->
 

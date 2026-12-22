@@ -50,13 +50,13 @@ If a call option is exercised at some future time, the payoff will be the amount
 
 Now consider the effect of the expiration date. Both put and call American options become more valuable (or at least do not decrease in value) as the time to expiration increases. Consider two American options that differ only as far as the expiration date is concerned. The owner of the long-life option has all the exercise opportunities open to the owner of the short-life option—and more. The long-life option must therefore always be worth at least as much as the short-life option.
 
-Although European put and call options usually become more valuable as the time to expiration increases (see Figure 11.1e,f), this is not always the case. Consider two European call options on a stock: one with an expiration date in 1 month, the other with an expiration date in 2 months. Suppose that a very large dividend is expected in 6 weeks. The dividend will cause the stock price to decline, so that the short-life option could be worth more than the long-life option.$^{1}$
+Although European put and call options usually become more valuable as the time to expiration increases (see Figure 11.1e,f), this is not always the case. Consider two European call options on a stock: one with an expiration date in 1 month, the other with an expiration date in 2 months. Suppose that a very large dividend is expected in 6 weeks. The dividend will cause the stock price to decline, so that the short-life option could be worth more than the long-life option.[^1]
 
 # Volatility
 
 The precise way in which volatility is defined is discussed in Chapter 15. Roughly speaking, the volatility of a stock price is a measure of how uncertain we are about
 
-[^10]: $^{1}$ We assume that, when the life of the option is changed, the dividends on the stock and their timing remain unchanged.
+[^1]: We assume that, when the life of the option is changed, the dividends on the stock and their timing remain unchanged.
 
 <!-- page 259 -->
 
@@ -485,7 +485,7 @@ In this section, we first show that it is never optimal to exercise an American 
 
 To illustrate the general nature of the argument, consider an American call option on a non-dividend-paying stock with one month to expiration when the stock price is $70 and the strike price is $40. The option is deep in the money, and the investor who owns the option might well be tempted to exercise it immediately. However, if the investor plans to hold the stock obtained by exercising the option for more than one month, this is not the best strategy. A better course of action is to keep the option and exercise it at the end of the month. The $40 strike price is then paid out one month later than it would be if the option were exercised immediately, so that interest is earned on the $40 for one month. Because the stock pays no dividends, no income from the stock is sacrificed. A further advantage of waiting rather than exercising immediately is that there is some chance (however remote) that the stock price will fall below $40 in one month. In this case the investor will not exercise in one month and will be glad that the decision to exercise early was not taken!
 
-This argument shows that there are no advantages to exercising early if the investor plans to keep the stock for the remaining life of the option (one month, in this case). What if the investor thinks the stock is currently overpriced and is wondering whether to exercise the option and sell the stock? In this case, the investor is better off selling the option than exercising it.$^{2}$ The option will be bought by another investor who does want to hold the stock. Such investors must exist. Otherwise the current stock price would not be $70. The price obtained for the option will be greater than its intrinsic value of $30, for the reasons mentioned earlier.
+This argument shows that there are no advantages to exercising early if the investor plans to keep the stock for the remaining life of the option (one month, in this case). What if the investor thinks the stock is currently overpriced and is wondering whether to exercise the option and sell the stock? In this case, the investor is better off selling the option than exercising it.[^2] The option will be bought by another investor who does want to hold the stock. Such investors must exist. Otherwise the current stock price would not be $70. The price obtained for the option will be greater than its intrinsic value of $30, for the reasons mentioned earlier.
 
 For a more formal argument, we can use equation (11.4):
 
@@ -501,7 +501,7 @@ $$
 
 Given $r>0$, it follows that $C>S_{0}-K$ when $T>0$. This means that $C$ is always greater
 
-[^15]: $^{2}$ As an alternative strategy, the investor can keep the option and short the stock to lock in a better profit than $10.
+[^2]: As an alternative strategy, the investor can keep the option and short the stock to lock in a better profit than $10.
 
 <!-- page 269 -->
 

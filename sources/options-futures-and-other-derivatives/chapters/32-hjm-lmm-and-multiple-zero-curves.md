@@ -22,11 +22,11 @@ This chapter also covers the agency mortgage-backed security market in the Unite
 
 # 32.1 THE HEATH, JARROW, AND MORTON MODEL
 
-In 1990 David Heath, Bob Jarrow, and Andy Morton (HJM) published an important paper describing the no-arbitrage conditions that must be satisfied by a model of the yield curve.$^{1}$ To describe their model, we will use the following notation:
+In 1990 David Heath, Bob Jarrow, and Andy Morton (HJM) published an important paper describing the no-arbitrage conditions that must be satisfied by a model of the yield curve.[^1] To describe their model, we will use the following notation:
 
 $P(t,T)$: Price at time $t$ of a risk-free zero-coupon bond with principal $1$ maturing at time $T$
 
-[^12]: ¹ See D. Heath, R. A. Jarrow, and A. Morton, “Bond Pricing and the Term Structure of Interest Rates: A New Methodology,” Econometrica, 60, 1 (1992): 77–105.
+[^1]: See D. Heath, R. A. Jarrow, and A. Morton, “Bond Pricing and the Term Structure of Interest Rates: A New Methodology,” Econometrica, 60, 1 (1992): 77–105.
 
 <!-- page 764 -->
 
@@ -50,7 +50,7 @@ $$
 dP(t,T)=r(t)P(t,T)dt+v(t,T,\Omega_{t})P(t,T)dz(t)\tag{32.1}
 $$
 
-As the argument $\Omega_{t}$ indicates, the zero-coupon bond's volatility $v$ can be, in the most general form of the model, any well-behaved function of past and present interest rates and bond prices. Because a bond's price volatility declines to zero at maturity, we must have$^{2}$
+As the argument $\Omega_{t}$ indicates, the zero-coupon bond's volatility $v$ can be, in the most general form of the model, any well-behaved function of past and present interest rates and bond prices. Because a bond's price volatility declines to zero at maturity, we must have[^2]
 
 $$
 v(t,t,\Omega_{t})=0
@@ -82,7 +82,7 @@ $$
 
 Equation (32.3) shows that the risk-neutral process for $f$ depends solely on the $v$'s. It depends on $r$ and the $P$'s only to the extent that the $v$'s themselves depend on these variables.
 
-[^24]: $^{2}$ The $v(t,t,\Omega_{t})=0$ condition is equivalent to the assumption that all discount bonds have finite drifts at all times. If the volatility of the bond does not decline to zero at maturity, an infinite drift may be necessary to ensure that the bond's price equals its face value at maturity.
+[^2]: The $v(t,t,\Omega_{t})=0$ condition is equivalent to the assumption that all discount bonds have finite drifts at all times. If the volatility of the bond does not decline to zero at maturity, an infinite drift may be necessary to ensure that the bond's price equals its face value at maturity.
 
 <!-- page 765 -->
 
@@ -126,11 +126,11 @@ $$
 
 This is the HJM result.
 
-The process for the short rate $r$ in the general HJM model is non-Markov. This means that the process for $r$ at a future time $t$ depends on the path followed by $r$ between now and time $t$ as well as on the the value of $r$ at time $t$.$^{3}$ This is the key problem in implementing a general HJM model. Monte Carlo simulation has to be used. It is difficult to use a tree to represent term structure movements because the tree is usually nonrecombining. Assuming the model has one factor and the tree is binomial as in Figure 32.1, there are $2^{n}$ nodes after $n$ time steps (when $n=30$, $2^{n}$ is about 1 billion).
+The process for the short rate $r$ in the general HJM model is non-Markov. This means that the process for $r$ at a future time $t$ depends on the path followed by $r$ between now and time $t$ as well as on the the value of $r$ at time $t$.[^3] This is the key problem in implementing a general HJM model. Monte Carlo simulation has to be used. It is difficult to use a tree to represent term structure movements because the tree is usually nonrecombining. Assuming the model has one factor and the tree is binomial as in Figure 32.1, there are $2^{n}$ nodes after $n$ time steps (when $n=30$, $2^{n}$ is about 1 billion).
 
 The HJM model in equation (32.4) is deceptively complex. A particular forward rate $F(t,T)$ is Markov in most applications of the model and can be represented by a recombining tree. However, the same tree cannot be used for all forward rates. Setting $s(t,T,\Omega_{t})$ equal to a constant, $\sigma$, leads to the Ho–Lee model (see Problem 32.3); setting $s(t,T,\Omega_{t})=\sigma e^{-a(T-t)}$ leads to the Hull–White model (see Problem 32.4). These are particular Markov cases of HJM where the same recombining tree can be used to represent the short rate, $r$, and all forward rates.
 
-[^19]: $^{3}$ For more details, see Technical Note 17 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
+[^3]: For more details, see Technical Note 17 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
 
 <!-- page 766 -->
 
@@ -154,9 +154,9 @@ $$
 
 # 32.2 THE LIBOR MARKET MODEL
 
-One drawback of the HJM model is that it is expressed in terms of instantaneous forward rates and these are not directly observable in the market. Another related drawback is that it is difficult to calibrate the model to prices of actively traded instruments. This has led Brace, Gatarek, and Musiela (BGM), Jamshidian, and Miltersen, Sandmann, and Sondermann to propose an alternative.$^{4}$ It is known as the LIBOR market model (LMM) or the BGM model and it is expressed in terms of the forward rates that traders use in conjunction with LIBOR discounting.
+One drawback of the HJM model is that it is expressed in terms of instantaneous forward rates and these are not directly observable in the market. Another related drawback is that it is difficult to calibrate the model to prices of actively traded instruments. This has led Brace, Gatarek, and Musiela (BGM), Jamshidian, and Miltersen, Sandmann, and Sondermann to propose an alternative.[^4] It is known as the LIBOR market model (LMM) or the BGM model and it is expressed in terms of the forward rates that traders use in conjunction with LIBOR discounting.
 
-[^11]: $^{4}$ See A. Brace, D. Gatarek, and M. Musiela “The Market Model of Interest Rate Dynamics,” Mathematical Finance 7, 2 (1997): 127–55; F. Jamshidian, “LIBOR and Swap Market Models and Measures,” Finance and Stochastics, 1 (1997): 293–330; and K. Miltersen, K. Sandmann, and D. Sondermann, “Closed Form Solutions for Term Structure Derivatives with LogNormal Interest Rate,” Journal of Finance, 52, 1 (March 1997): 409–30.
+[^4]: See A. Brace, D. Gatarek, and M. Musiela “The Market Model of Interest Rate Dynamics,” Mathematical Finance 7, 2 (1997): 127–55; F. Jamshidian, “LIBOR and Swap Market Models and Measures,” Finance and Stochastics, 1 (1997): 293–330; and K. Miltersen, K. Sandmann, and D. Sondermann, “Closed Form Solutions for Term Structure Derivatives with LogNormal Interest Rate,” Journal of Finance, 52, 1 (March 1997): 409–30.
 
 <!-- page 767 -->
 
@@ -187,7 +187,7 @@ $$
 $$
 
 where $v_{k}(t)$ is negative because bond prices and interest rates are negatively related.
-In practice, it is often most convenient to value interest rate derivatives by working in a world that is always forward risk neutral with respect to a bond maturing at the next reset date. We refer to this as a rolling forward risk-neutral world.$^{5}$ In this world we can discount from time $t_{k+1}$ to time $t_{k}$ using the zero rate observed at time $t_{k}$ for a maturity $t_{k+1}$. We do not have to worry about what happens to interest rates between times $t_{k}$ and $t_{k+1}$.
+In practice, it is often most convenient to value interest rate derivatives by working in a world that is always forward risk neutral with respect to a bond maturing at the next reset date. We refer to this as a rolling forward risk-neutral world.[^5] In this world we can discount from time $t_{k+1}$ to time $t_{k}$ using the zero rate observed at time $t_{k}$ for a maturity $t_{k+1}$. We do not have to worry about what happens to interest rates between times $t_{k}$ and $t_{k+1}$.
 
 At time $t$ the rolling forward risk-neutral world is a world that is forward risk neutral with respect to the bond price, $P(t,t_{m(t)})$. Equation (32.7) gives the process followed by $F_{k}(t)$ in a world that is forward risk neutral with respect to $P(t,t_{k+1})$. From Section 28.8, it follows that the process followed by $F_{k}(t)$ in the rolling forward risk-neutral world is
 
@@ -209,11 +209,11 @@ $$
 
 Itô's lemma can be used to calculate the process followed by both the left-hand side and
 
-[^22]: $^{5}$ In the terminology of Section 28.4, this world corresponds to using a “rolling CD” as the numeraire. A rolling CD (certificate of deposit) is one where we start with $1$, buy a bond maturing at time $t_{1}$, reinvest the proceeds at time $t_{1}$ in a bond maturing at time $t_{2}$, reinvest the proceeds at time $t_{2}$ in a bond maturing at time $t_{3}$, and so on. (Strictly speaking, the interest rate trees we constructed in Chapter 31 are in a rolling forward risk-neutral world rather than the traditional risk-neutral world.) The numeraire is a CD rolled over at the end of each time step.
+[^5]: In the terminology of Section 28.4, this world corresponds to using a “rolling CD” as the numeraire. A rolling CD (certificate of deposit) is one where we start with $1$, buy a bond maturing at time $t_{1}$, reinvest the proceeds at time $t_{1}$ in a bond maturing at time $t_{2}$, reinvest the proceeds at time $t_{2}$ in a bond maturing at time $t_{3}$, and so on. (Strictly speaking, the interest rate trees we constructed in Chapter 31 are in a rolling forward risk-neutral world rather than the traditional risk-neutral world.) The numeraire is a CD rolled over at the end of each time step.
 
 <!-- page 768 -->
 
-the right-hand side of this equation. Equating the coefficients of $dz$ gives$^{6}$
+the right-hand side of this equation. Equating the coefficients of $dz$ gives[^6]
 
 $$
 v_{i}(t)-v_{i+1}(t)=\frac{\delta_{i}F_{i}(t)\zeta_{i}(t)}{1+\delta_{i}F_{i}(t)}\tag{32.9}
@@ -231,7 +231,7 @@ The HJM result in equation (32.4) is the limiting case of this as the $\delta_{i
 
 The model can be simplified by assuming that $\zeta_{k}(t)$ is a function only of the number of whole accrual periods between the next reset date and time $t_{k}$. Define $\Lambda_{i}$ as the value of $\zeta_{k}(t)$ when there are $i$ such accrual periods. This means that $\zeta_{k}(t)=\Lambda_{k-m(t)}$ is a step function.
 
-The $\Lambda_{i}$ can (at least in theory) be estimated from the volatilities used to value caplets in Black’s model (i.e., from the spot volatilities in Figure 29.3).$^{7}$ Suppose that $\sigma_{k}$ is the Black volatility for the caplet that corresponds to the period between times $t_{k}$ and $t_{k+1}$. Equating variances, we must have
+The $\Lambda_{i}$ can (at least in theory) be estimated from the volatilities used to value caplets in Black’s model (i.e., from the spot volatilities in Figure 29.3).[^7] Suppose that $\sigma_{k}$ is the Black volatility for the caplet that corresponds to the period between times $t_{k}$ and $t_{k+1}$. Equating variances, we must have
 
 $$
 \sigma_{k}^{2}t_{k}=\sum_{i=1}^{k}\Lambda_{k-i}^{2}\delta_{i-1}\tag{32.11}
@@ -259,9 +259,9 @@ $\Lambda_{2}$ is 15.23%.
 
 Consider the data in Table 32.1 on caplet volatilities $\sigma_{k}$. These exhibit the hump discussed in Section 29.2. The $\Lambda$'s are shown in the second row. Notice that the hump in the $\Lambda$'s is more pronounced than the hump in the $\sigma$'s.
 
-[^21]: $^{6}$ Since the $v$'s and $\zeta$'s have opposite signs, the bond price volatility becomes larger (in absolute terms) as the time to maturity increases. This is as expected.
+[^6]: Since the $v$'s and $\zeta$'s have opposite signs, the bond price volatility becomes larger (in absolute terms) as the time to maturity increases. This is as expected.
 
-[^22]: $^{7}$ In practice the $\Lambda$'s are determined using a least-squares calibration, as we will discuss later.
+[^7]: In practice the $\Lambda$'s are determined using a least-squares calibration, as we will discuss later.
 
 <!-- page 769 -->
 
@@ -313,7 +313,7 @@ where the $\epsilon_{q}$ are random samples from a normal distribution with mean
 
 The approximation that the drift of a forward rate remains constant within each accrual period allows us to jump from one reset date to the next in the simulation. This is convenient because as already mentioned the rolling forward risk-neutral world allows us to discount from one reset date to the next. Suppose that we wish to simulate a zero curve for $N$ accrual periods. On each trial we start with the forward rates at time zero. These are $F_{0}(0)$, $F_{1}(0)$, $\ldots$, $F_{N-1}(0)$ and are calculated from the initial zero curve. Equation (32.16) is used to calculate $F_{1}(t_{1})$, $F_{2}(t_{1})$, $\ldots$, $F_{N-1}(t_{1})$. Equation (32.16) is then used again to calculate $F_{2}(t_{2})$, $F_{3}(t_{2})$, $\ldots$, $F_{N-1}(t_{2})$, and so on, until $F_{N-1}(t_{N-1})$ is obtained. Note that as we move through time the zero curve gets shorter and shorter. For example, suppose each accrual period is 3 months and $N=40$. We start with a 10-year zero curve. At the 6-year point (at time $t_{24}$), the simulation gives us information on a 4-year zero curve.
 
-The drift approximation that we have used (i.e., $F_{i}(t)=F_{i}(t_{j})$ for $t_{j}<t<t_{j+1}$) can be tested by valuing caplets using equation (32.16) and comparing the prices to those given by Black's model. The value of $F_{k}(t_{k})$ is the realized rate for the time period between $t_{k}$ and $t_{k+1}$ and enables the caplet payoff at time $t_{k+1}$ to be calculated. This payoff is discounted back to time zero, one accrual period at a time. The caplet value is the average of the discounted payoffs. The results of this type of analysis show that the cap values from Monte Carlo simulation are not significantly different from those given by Black's model. This is true even when the accrual periods are 1 year in length and a very large number of trials is used.$^{8}$ This suggests that the drift approximation is innocuous in most situations.
+The drift approximation that we have used (i.e., $F_{i}(t)=F_{i}(t_{j})$ for $t_{j}<t<t_{j+1}$) can be tested by valuing caplets using equation (32.16) and comparing the prices to those given by Black's model. The value of $F_{k}(t_{k})$ is the realized rate for the time period between $t_{k}$ and $t_{k+1}$ and enables the caplet payoff at time $t_{k+1}$ to be calculated. This payoff is discounted back to time zero, one accrual period at a time. The caplet value is the average of the discounted payoffs. The results of this type of analysis show that the cap values from Monte Carlo simulation are not significantly different from those given by Black's model. This is true even when the accrual periods are 1 year in length and a very large number of trials is used.[^8] This suggests that the drift approximation is innocuous in most situations.
 
 # Ratchet Caps, Sticky Caps, and Flexi Caps
 
@@ -321,7 +321,7 @@ The LIBOR market model can be used to value some types of nonstandard caps. Cons
 
 Tables 32.2 and 32.3 provide valuations of a ratchet cap and sticky cap using the LIBOR market model with one, two, and three factors, and LIBOR discounting. The principal is $100. The term structure is assumed to be flat at 5% per annum continuously compounded, or 5.127% annually compounded, and the caplet volatilities are
 
-[^8]: $^{8}$ See J. C. Hull and A. White, “Forward Rate Volatilities, Swap Rate Volatilities, and the Implementation of the LIBOR Market Model,” Journal of Fixed Income, 10, 2 (September 2000): 46–62. The only exception is when the cap volatilities are very high.
+[^8]: See J. C. Hull and A. White, “Forward Rate Volatilities, Swap Rate Volatilities, and the Implementation of the LIBOR Market Model,” Journal of Fixed Income, 10, 2 (September 2000): 46–62. The only exception is when the cap volatilities are very high.
 
 <!-- page 771 -->
 
@@ -347,7 +347,7 @@ The pricing of a plain vanilla cap depends only on the total volatility and is i
 
 # Valuing European Swap Options
 
-There is an analytic approximation for valuing European swap options in the LIBOR market model.$^{9}$ Assume that LIBOR discounting is used. Let $T_{0}$ be the maturity of the swap option and assume that the payment dates for the swap are $T_{1},T_{2},\ldots,T_{N}$. Define $\tau_{i}=T_{i+1}-T_{i}$. From equation (28.23), the swap rate at time $t$ is given by
+There is an analytic approximation for valuing European swap options in the LIBOR market model.[^9] Assume that LIBOR discounting is used. Let $T_{0}$ be the maturity of the swap option and assume that the payment dates for the swap are $T_{1},T_{2},\ldots,T_{N}$. Define $\tau_{i}=T_{i+1}-T_{i}$. From equation (28.23), the swap rate at time $t$ is given by
 
 $$
 s(t)=\frac{P(t,T_{0})-P(t,T_{N})}{\sum_{i=0}^{N-1}\tau_{i}P(t,T_{i+1})}
@@ -363,7 +363,7 @@ $$
 
 <table><tr><td>Year, k:</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><td>$\lambda_{k-1,1}$ (%):</td><td>13.65</td><td>19.28</td><td>16.72</td><td>16.98</td><td>14.85</td><td>13.95</td><td>12.61</td><td>12.90</td><td>11.97</td><td>10.97</td></tr><tr><td>$\lambda_{k-1,2}$ (%):</td><td>-6.62</td><td>-7.02</td><td>-4.06</td><td>-2.06</td><td>0.00</td><td>1.69</td><td>3.06</td><td>4.70</td><td>5.81</td><td>6.66</td></tr><tr><td>$\lambda_{k-1,3}$ (%):</td><td>3.19</td><td>2.25</td><td>0.00</td><td>-1.98</td><td>-3.47</td><td>-1.63</td><td>0.00</td><td>1.51</td><td>2.80</td><td>3.84</td></tr><tr><td>Total volatility (%):</td><td>15.50</td><td>20.64</td><td>17.21</td><td>17.22</td><td>15.25</td><td>14.15</td><td>12.98</td><td>13.81</td><td>13.60</td><td>13.40</td></tr></table>
 
-[^11]: $^{9}$ See J. C. Hull and A. White, “Forward Rate Volatilities, Swap Rate Volatilities, and the Implementation of the LIBOR Market Model,” Journal of Fixed Income, 10, 2 (September 2000): 46–62. Other analytic approximations have been suggested by A. Brace, D. Gatarek, and M. Musiela “The Market Model of Interest Rate Dynamics,” Mathematical Finance, 7, 2 (1997): 127–55 and L. Andersen and J. Andreasen, “Volatility Skews and Extensions of the LIBOR Market Model,” Applied Mathematical Finance, 7, 1 (March 2000), 1–32.
+[^9]: See J. C. Hull and A. White, “Forward Rate Volatilities, Swap Rate Volatilities, and the Implementation of the LIBOR Market Model,” Journal of Fixed Income, 10, 2 (September 2000): 46–62. Other analytic approximations have been suggested by A. Brace, D. Gatarek, and M. Musiela “The Market Model of Interest Rate Dynamics,” Mathematical Finance, 7, 2 (1997): 127–55 and L. Andersen and J. Andreasen, “Volatility Skews and Extensions of the LIBOR Market Model,” Applied Mathematical Finance, 7, 1 (March 2000), 1–32.
 
 <!-- page 773 -->
 
@@ -472,17 +472,17 @@ $$
 dF_{i}(t)=\cdots+\sum_{q=1}^{p}\zeta_{i,q}(t)F_{i}(t)^{\alpha}dz_{q}\tag{32.21}
 $$
 
-where $\alpha$ is a constant ($0<\alpha<1$). It turns out that this model can be handled very similarly to the lognormal model. Caps and floors can be valued analytically using the cumulative noncentral $\chi^{2}$ distribution. There are similar analytic approximations to those given above for the prices of European swap options.$^{10}$
+where $\alpha$ is a constant ($0<\alpha<1$). It turns out that this model can be handled very similarly to the lognormal model. Caps and floors can be valued analytically using the cumulative noncentral $\chi^{2}$ distribution. There are similar analytic approximations to those given above for the prices of European swap options.[^10]
 
 # Bermudan Swap Options
 
 A popular interest rate derivative is a Bermudan swap option. This is a swap option that can be exercised on some or all of the payment dates of the underlying swap. Bermudan swap options are difficult to value using the LIBOR market model because the LIBOR market model relies on Monte Carlo simulation and it is difficult to evaluate early exercise decisions when Monte Carlo simulation is used. Fortunately, the procedures described in Section 27.8 can be used. Longstaff and Schwartz apply the least-squares approach when there are a large number of factors. The value of not exercising on a particular payment date is assumed to be a polynomial function of the
 
-[^12]: $^{10}$ For details, see L. Andersen and J. Andreasen, “Volatility Skews and Extensions of the LIBOR Market Model,” Applied Mathematical Finance, 7, 1 (2000): 1–32; J.C. Hull and A. White, “Forward Rate Volatilities, Swap Rate Volatilities, and the Implementation of the LIBOR Market Model,” Journal of Fixed Income, 10, 2 (September 2000): 46–62.
+[^10]: For details, see L. Andersen and J. Andreasen, “Volatility Skews and Extensions of the LIBOR Market Model,” Applied Mathematical Finance, 7, 1 (2000): 1–32; J.C. Hull and A. White, “Forward Rate Volatilities, Swap Rate Volatilities, and the Implementation of the LIBOR Market Model,” Journal of Fixed Income, 10, 2 (September 2000): 46–62.
 
 <!-- page 776 -->
 
-values of the factors.$^{11}$ Andersen shows that the optimal early exercise boundary approach can be used. He experiments with a number of ways of parameterizing the early exercise boundary and finds that good results are obtained when the early exercise decision is assumed to depend only on the intrinsic value of the option.$^{12}$ Most traders value Bermudan options using one of the one-factor no-arbitrage models discussed in Chapter 31. However, the accuracy of one-factor models for pricing Bermudan swap options has been a controversial issue.$^{13}$
+values of the factors.[^11] Andersen shows that the optimal early exercise boundary approach can be used. He experiments with a number of ways of parameterizing the early exercise boundary and finds that good results are obtained when the early exercise decision is assumed to depend only on the intrinsic value of the option.[^12] Most traders value Bermudan options using one of the one-factor no-arbitrage models discussed in Chapter 31. However, the accuracy of one-factor models for pricing Bermudan swap options has been a controversial issue.[^13]
 
 # 32.3 HANDLING MULTIPLE ZERO CURVES
 
@@ -490,19 +490,19 @@ The models in Chapters 29 to 31 and those considered so far in this chapter assu
 
 If we model both the OIS zero curve and the LIBOR/swap zero curve, and assume that banks can risklessly borrow or lend at the rates given by either curve, it is not possible to assume, as we have done up to now, that there is no arbitrage in financial markets. Banks can borrow at the OIS rate and lend at LIBOR to lock in a profit. The alternative is to model credit risk and liquidity risk so that the spread between LIBOR and OIS is explained. Unfortunately, this adds a huge layer of complexity and makes models very difficult to use. Practitioners have therefore decided to model LIBOR and OIS separately, without explicitly considering default risk and liquidity risk, and ignoring the arbitrage opportunities created by the use of more than one zero curve.
 
-It might be thought that there is a single LIBOR curve. If we knew what the process for the instantaneous LIBOR short rate was, we would, as explained in Chapter 31, know the complete LIBOR zero curve. Prior to the credit crisis, this was a reasonable assumption. Since the crisis, as mentioned in Section 9.3, practitioners calculate separate zero curves from instruments dependent on 1-month, 3-month, 6-month, and 12-month LIBOR rates. These zero curves are not the same.$^{14}$ This means that in practice at least five different zero curves are used by derivatives desks for LIBOR-based products.
+It might be thought that there is a single LIBOR curve. If we knew what the process for the instantaneous LIBOR short rate was, we would, as explained in Chapter 31, know the complete LIBOR zero curve. Prior to the credit crisis, this was a reasonable assumption. Since the crisis, as mentioned in Section 9.3, practitioners calculate separate zero curves from instruments dependent on 1-month, 3-month, 6-month, and 12-month LIBOR rates. These zero curves are not the same.[^14] This means that in practice at least five different zero curves are used by derivatives desks for LIBOR-based products.
 
-[^5]: $^{11}$ See F.A. Longstaff and E.S. Schwartz, “Valuing American Options by Simulation: A Simple Least Squares Approach,” Review of Financial Studies, 14, 1 (2001): 113–47.
+[^11]: See F.A. Longstaff and E.S. Schwartz, “Valuing American Options by Simulation: A Simple Least Squares Approach,” Review of Financial Studies, 14, 1 (2001): 113–47.
 
-[^6]: $^{12}$ L. Andersen, “A Simple Approach to the Pricing of Bermudan Swaptions in the Multifactor LIBOR Market Model,” Journal of Computational Finance, 3, 2 (Winter 2000): 5–32.
+[^12]: L. Andersen, “A Simple Approach to the Pricing of Bermudan Swaptions in the Multifactor LIBOR Market Model,” Journal of Computational Finance, 3, 2 (Winter 2000): 5–32.
 
-[^7]: $^{13}$ For opposing viewpoints, see “Factor Dependence of Bermudan Swaptions: Fact or Fiction,” by L. Andersen and J. Andreasen, and “Throwing Away a Billion Dollars: The Cost of Suboptimal Exercise Strategies in the Swaption Market,” by F. A. Longstaff, P. Santa-Clara, and E. S. Schwartz. Both articles are in Journal of Financial Economics, 62, 1 (October 2001).
+[^13]: For opposing viewpoints, see “Factor Dependence of Bermudan Swaptions: Fact or Fiction,” by L. Andersen and J. Andreasen, and “Throwing Away a Billion Dollars: The Cost of Suboptimal Exercise Strategies in the Swaption Market,” by F. A. Longstaff, P. Santa-Clara, and E. S. Schwartz. Both articles are in Journal of Financial Economics, 62, 1 (October 2001).
 
-[^8]: $^{14}$ For a discussion of this and illustration of the differences, see, for example, M. Bianchetti, “Two Curves, One Price,” Risk, 23, 8 (August 2010): 66–72. The use of multiple LIBOR zero curves reflects credit risk. A 12-month LIBOR loan has more risk than 12 continually refreshed 1-month LIBOR loans.
+[^14]: For a discussion of this and illustration of the differences, see, for example, M. Bianchetti, “Two Curves, One Price,” Risk, 23, 8 (August 2010): 66–72. The use of multiple LIBOR zero curves reflects credit risk. A 12-month LIBOR loan has more risk than 12 continually refreshed 1-month LIBOR loans.
 
 <!-- page 777 -->
 
-Modeling the OIS zero curve is in principle straightforward. Either the model-of-short-rate approach in Chapter 31 or the HJM/LMM framework discussed in this chapter can be used. (The “LIBOR market model” then becomes the “OIS market model.”) In Section 9.3, we explained that forward LIBOR rates calculated when OIS discounting is used are not the same as forward LIBOR rates when LIBOR discounting is used. This is an important point, sometimes overlooked by practitioners. Define $F_{\text{LD}}(t,t_{1},t_{2})$ as the forward LIBOR at time $t$ for the period between $t_{1}$ and $t_{2}$ when LIBOR discounting is used and $F_{\text{OD}}(t,t_{1},t_{2})$ as the same when OIS discounting is used. Examples 9.2 and 9.3 indicate how the $F_{\text{LD}}(t,t_{1},t_{2})$ and $F_{\text{OD}}(t,t_{1},t_{2})$ can be bootstrapped from LIBOR-for-fixed swap quotes.$^{15}$ Define $P_{\text{LD}}(t,T)$ as the price at time $t$ of a zero-coupon bond maturing at time $T$ when LIBOR discounting is used and $P_{\text{OD}}(t,T)$ as the same when OIS discounting is used. From Section 28.4, $F_{\text{LD}}(t,t_{1},t_{2})$ is a martingale in a world that is forward risk-neutral with respect to $P_{\text{LD}}(t,t_{2})$, so that it equals the expected LIBOR rate between $t_{1}$ and $t_{2}$ in this world. We have used this result to value caplets under LIBOR discounting (see Section 29.2). However, $F_{\text{LD}}(t,t_{1},t_{2})$ is not in general a martingale in a world that is forward risk-neutral with respect to $P_{\text{OD}}(t,t_{2})$. When using OIS discounting it is necessary to work with $F_{\text{OD}}(t,t_{1},t_{2})$, not $F_{\text{LD}}(t,t_{1},t_{2})$. This is because $F_{\text{OD}}(t,t_{1},t_{2})$ is a martingale in a world that is forward risk-neutral with respect to $P_{\text{OD}}(t,t_{2})$, so that it equals the expected LIBOR rate between $t_{1}$ and $t_{2}$ in this world.
+Modeling the OIS zero curve is in principle straightforward. Either the model-of-short-rate approach in Chapter 31 or the HJM/LMM framework discussed in this chapter can be used. (The “LIBOR market model” then becomes the “OIS market model.”) In Section 9.3, we explained that forward LIBOR rates calculated when OIS discounting is used are not the same as forward LIBOR rates when LIBOR discounting is used. This is an important point, sometimes overlooked by practitioners. Define $F_{\text{LD}}(t,t_{1},t_{2})$ as the forward LIBOR at time $t$ for the period between $t_{1}$ and $t_{2}$ when LIBOR discounting is used and $F_{\text{OD}}(t,t_{1},t_{2})$ as the same when OIS discounting is used. Examples 9.2 and 9.3 indicate how the $F_{\text{LD}}(t,t_{1},t_{2})$ and $F_{\text{OD}}(t,t_{1},t_{2})$ can be bootstrapped from LIBOR-for-fixed swap quotes.[^15] Define $P_{\text{LD}}(t,T)$ as the price at time $t$ of a zero-coupon bond maturing at time $T$ when LIBOR discounting is used and $P_{\text{OD}}(t,T)$ as the same when OIS discounting is used. From Section 28.4, $F_{\text{LD}}(t,t_{1},t_{2})$ is a martingale in a world that is forward risk-neutral with respect to $P_{\text{LD}}(t,t_{2})$, so that it equals the expected LIBOR rate between $t_{1}$ and $t_{2}$ in this world. We have used this result to value caplets under LIBOR discounting (see Section 29.2). However, $F_{\text{LD}}(t,t_{1},t_{2})$ is not in general a martingale in a world that is forward risk-neutral with respect to $P_{\text{OD}}(t,t_{2})$. When using OIS discounting it is necessary to work with $F_{\text{OD}}(t,t_{1},t_{2})$, not $F_{\text{LD}}(t,t_{1},t_{2})$. This is because $F_{\text{OD}}(t,t_{1},t_{2})$ is a martingale in a world that is forward risk-neutral with respect to $P_{\text{OD}}(t,t_{2})$, so that it equals the expected LIBOR rate between $t_{1}$ and $t_{2}$ in this world.
 
 As explained in Chapter 9, to value a swap under OIS discounting we assume that the forward rates, $F_{OD}(t,t_{1},t_{2})$, are realized and discount at OIS rates. To value caplets and floorlets, we can use equations (29.7) and (29.8), but, as explained in Section 29.4, we have to be careful to define variables appropriately. The variable $F_{k}$ in these equations is $F_{OD}(0,t_{k},t_{k+1})$ and the variable $P(0,t_{k+1})$ in the equations is $P_{OD}(0,t_{k+1})$. The volatility $\sigma_{k}$, which is usually implied from market prices, may depend on whether LIBOR or OIS discounting is used.
 
@@ -517,13 +517,13 @@ DerivaGem 3.00 values swaps, caps/floors, and swaptions with either LIBOR or OIS
 
 To value more complex products, it is often necessary to model the LIBOR and OIS zero curves simultaneously. A number of researchers have suggested ways this can be done. One approach is to model the evolution of the two curves separately, e.g., by assuming that LIBOR and OIS short rates follow correlated stochastic processes. This has the disadvantage that OIS rates can exceed the corresponding LIBOR rates. A better idea is to use either the model-of-short-rate approach in Chapter 31 or the HJM/LMM framework discussed in this chapter to model OIS rates. The term structure of the spread of LIBOR over OIS can then be modeled separately as a nonnegative variable. The
 
-[^9]: $^{15}$ As already explained, several LIBOR zero curves are now used in practice. In what follows, we assume that the LIBOR curve used corresponds to the tenor of the LIBOR rate being considered.
+[^15]: As already explained, several LIBOR zero curves are now used in practice. In what follows, we assume that the LIBOR curve used corresponds to the tenor of the LIBOR rate being considered.
 
 <!-- page 778 -->
 
 simplest approach is to assume that the spread equals the forward spread. For a stochastic spread model, we know that the forward LIBOR, $F_{OD}(t,t_{i},t_{i+1})$, is a martingale in a world that is forward risk-neutral with respect to $P_{OD}(t,t_{i+1})$. The forward OIS between $t_{i}$ and $t_{i+1}$ is also a martingale in this world. The spread (i.e., difference between the two) is therefore a martingale in the world.
 
-The model for forward spreads can be based on one or more factors similarly to the models in equations (32.10) and (32.15) for forward interest rates, so that$^{16}$
+The model for forward spreads can be based on one or more factors similarly to the models in equations (32.10) and (32.15) for forward interest rates, so that[^16]
 
 $$
 \frac{dF_{k}(t)}{F_{k}(t)}=\cdots+\sum_{q=1}^{p}\zeta_{k,q}(t)dz_{q}
@@ -541,7 +541,7 @@ Prepayments on mortgages occur for a variety of reasons. Sometimes interest rate
 
 A prepayment function is very unreliable as a predictor of actual prepayment experience for an individual mortgage. When many similar mortgage loans are combined in the same pool, there is a “law of large numbers” effect at work and prepayments can be predicted more accurately from an analysis of historical data. As mentioned, prepayments are not always motivated by pure interest rate considerations. Nevertheless, there is a tendency for prepayments to be more likely when interest rates are low than when they are high. This means that investors require a higher rate of interest on an agency MBS than on other fixed-income securities to compensate for the prepayment options they have written.
 
-[^9]: $^{16}$ See, for example, F. Mercurio and Z. Xie, “The Basis Goes Stochastic,” Risk, 25, 12 (December 2012): 78–83.
+[^16]: See, for example, F. Mercurio and Z. Xie, “The Basis Goes Stochastic,” Risk, 25, 12 (December 2012): 78–83.
 
 <!-- page 779 -->
 

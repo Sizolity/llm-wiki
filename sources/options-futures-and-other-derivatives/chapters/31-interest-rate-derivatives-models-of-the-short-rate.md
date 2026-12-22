@@ -10,7 +10,7 @@
 
 The models for pricing interest rate options that we have presented so far make the assumption that the probability distribution of an interest rate, a bond price, or some other variable at a future point in time is lognormal. They are widely used for valuing instruments such as caps, European bond options, and European swap options. However, they have limitations. They do not provide a description of how interest rates evolve through time. Consequently, they cannot be used for valuing interest rate derivatives that are American-style or structured notes.
 
-This chapter and the next discuss alternative approaches for overcoming these limitations. These involve building what is known as a term structure model. This is a model describing the evolution of all zero-coupon interest rates.$^{1}$ This chapter focuses on term structure models constructed by specifying the behavior of the short-term interest rate, $r$.
+This chapter and the next discuss alternative approaches for overcoming these limitations. These involve building what is known as a term structure model. This is a model describing the evolution of all zero-coupon interest rates.[^1] This chapter focuses on term structure models constructed by specifying the behavior of the short-term interest rate, $r$.
 
 This chapter is concerned with modeling a single risk-free zero curve. The trend toward OIS discounting, discussed in Chapter 9, means that it is often necessary to model two zero curves simultaneously. The models in this chapter are then applied to the OIS rate and a separate model of the spread between OIS and LIBOR rates is developed. Section 32.3 discusses how this can be done.
 
@@ -18,7 +18,7 @@ This chapter is concerned with modeling a single risk-free zero curve. The trend
 
 The risk-free short rate, $r$, at time $t$ is the rate that applies to an infinitesimally short period of time at time $t$. It is sometimes referred to as the instantaneous short rate. Bond prices, option prices, and other derivative prices depend only on the process followed by $r$ in a risk-neutral world. The process for $r$ in the real world is not used. As explained in Chapter 28, the traditional risk-neutral world is a world where, in a very short time period between $t$ and $t+\Delta t$, investors earn on average $r(t)\Delta t$. All processes for $r$ that will be considered in this chapter, except where otherwise stated, are processes in this risk-neutral world.
 
-[^8]: $^{1}$ An advantage of term structure models is that the convexity and timing adjustments discussed in the previous chapter are not required.
+[^1]: An advantage of term structure models is that the convexity and timing adjustments discussed in the previous chapter are not required.
 
 <!-- page 730 -->
 
@@ -110,13 +110,13 @@ $m(r)=a(b-r);s(r)=\sigma\sqrt{r}$ (Cox, Ingersoll, and Ross model)
 
 # The Rendleman and Bartter Model
 
-In Rendleman and Bartter's model, the risk-neutral process for $r$ is$^{2}$
+In Rendleman and Bartter's model, the risk-neutral process for $r$ is[^2]
 
 $$
 dr=\mu rdt+\sigma rdz
 $$
 
-where $\mu$ and $\sigma$ are constants. This means that $r$ follows geometric Brownian motion. The process for $r$ is of the same type as that assumed for a stock price in Chapter 15. It can be represented using a binomial tree similar to the one used for stocks in Chapter 13.$^{3}$
+where $\mu$ and $\sigma$ are constants. This means that $r$ follows geometric Brownian motion. The process for $r$ is of the same type as that assumed for a stock price in Chapter 15. It can be represented using a binomial tree similar to the one used for stocks in Chapter 13.[^3]
 
 The assumption that the short-term interest rate behaves like a stock price is a natural starting point but is less than ideal. One important difference between interest rates and stock prices is that interest rates appear to be pulled back to some long-run average level over time. This phenomenon is known as mean reversion. When $r$ is high, mean reversion tends to cause it to have a negative drift; when $r$ is low, mean reversion tends to cause it to have a positive drift. Mean reversion is illustrated in Figure 31.1. The Rendleman and Bartter model does not incorporate mean reversion.
 
@@ -130,10 +130,10 @@ $$
 dr=a(b-r)dt+\sigma dz
 $$
 
-[^19]: where $a$, $b$, and $\sigma$ are nonnegative constants.$^{4}$ This model incorporates mean reversion.
-$^{2}$ See R. Rendleman and B. Bartter, “The Pricing of Options on Debt Securities,” Journal of Financial and Quantitative Analysis, 15 (March 1980): 11–24.
-$^{3}$ The way that the interest rate tree is used is explained later in the chapter.
-$^{4}$ See O. A. Vasicek, “An Equilibrium Characterization of the Term Structure,” Journal of Financial Economics, 5 (1977): 177–88.
+where $a$, $b$, and $\sigma$ are nonnegative constants.[^4] This model incorporates mean reversion.
+[^2]: See R. Rendleman and B. Bartter, “The Pricing of Options on Debt Securities,” Journal of Financial and Quantitative Analysis, 15 (March 1980): 11–24.
+[^3]: The way that the interest rate tree is used is explained later in the chapter.
+[^4]: See O. A. Vasicek, “An Equilibrium Characterization of the Term Structure,” Journal of Financial Economics, 5 (1977): 177–88.
 
 <!-- page 732 -->
 
@@ -187,7 +187,7 @@ where subscripts denote derivatives. The expressions for $A(t,T)$ and $B(t,T)$ i
 
 # The Cox, Ingersoll, and Ross Model
 
-Cox, Ingersoll, and Ross (CIR) have proposed the following alternative model:$^{5}$
+Cox, Ingersoll, and Ross (CIR) have proposed the following alternative model:[^5]
 
 $$
 dr=a(b-r)dt+\sigma\sqrt{r}dz
@@ -249,7 +249,7 @@ $$
 R(t,T)=-\frac{1}{T-t}\ln A(t,T)+\frac{1}{T-t}B(t,T)r(t)
 $$
 
-[^24]: $^{5}$ See J.C. Cox, J.E. Ingersoll, and S.A. Ross, “A Theory of the Term Structure of Interest Rates,” Econometrica, 53 (1985): 385–407.
+[^5]: See J.C. Cox, J.E. Ingersoll, and S.A. Ross, “A Theory of the Term Structure of Interest Rates,” Econometrica, 53 (1985): 385–407.
 
 <!-- page 734 -->
 
@@ -257,7 +257,7 @@ $$
 
 ![](../images/098a19be0ccff671fd7febb7.png)
 
-This shows that the entire term structure at time $t$ can be determined as a function of $r(t)$ once $a$, $b$, and $\sigma$ have been chosen. The rate $R(t,T)$ is linearly dependent on $r(t)$.$^{6}$ This means that the value of $r(t)$ determines the level of the term structure at time $t$. The shape of the term structure at time $t$ is independent of $r(t)$, but does depend on $t$. As shown in Figure 31.2, the shape at a particular time can be upward sloping, downward sloping, or slightly “humped.”
+This shows that the entire term structure at time $t$ can be determined as a function of $r(t)$ once $a$, $b$, and $\sigma$ have been chosen. The rate $R(t,T)$ is linearly dependent on $r(t)$.[^6] This means that the value of $r(t)$ determines the level of the term structure at time $t$. The shape of the term structure at time $t$ is independent of $r(t)$, but does depend on $t$. As shown in Figure 31.2, the shape at a particular time can be upward sloping, downward sloping, or slightly “humped.”
 
 In Chapter 4, we saw that the modified duration $D$ of a bond or other instrument dependent on interest rates, which has a price of $Q$, is defined by
 
@@ -267,7 +267,7 @@ $$
 
 where $y$ denotes the size of a parallel shift in the yield curve. An alternative duration measure $\hat{D}$, which can be used in conjunction with Vasicek or CIR, is defined as
 
-[^6]: $^{6}$ Some researchers have developed two-factor equilibrium models that give a richer set of possible movements in the term structure than either Vasicek or CIR. See, for example, F. A. Longstaff and E. S. Schwartz, “Interest Rate Volatility and the Term Structure: A Two-Factor General Equilibrium Model,” Journal of Finance, 47, 4 (September 1992): 1259-82.
+[^6]: Some researchers have developed two-factor equilibrium models that give a richer set of possible movements in the term structure than either Vasicek or CIR. See, for example, F. A. Longstaff and E. S. Schwartz, “Interest Rate Volatility and the Term Structure: A Two-Factor General Equilibrium Model,” Journal of Finance, 47, 4 (September 1992): 1259-82.
 
 <!-- page 735 -->
 
@@ -307,9 +307,9 @@ $$
 \text{CIR}:dP(t,T)=r(t)P(t,T)dt-\sigma\sqrt{r(t)}B(t,T)P(t,T)dz(t)
 $$
 
-To compare the term structure of interest rates given by Vasicek and CIR for a particular value of $r$, it makes sense to use the same $a$ and $b$. However, the Vasicek $\sigma$, $\sigma_{\text{vas}}$, should be chosen to be approximately equal to the CIR $\sigma$, $\sigma_{\text{cir}}$, times $\sqrt{r(t)}$. For example, if $r$ is $4\%$ and $\sigma_{\text{vas}}=0.01$, an appropriate value for the $\sigma_{\text{cir}}$ would be $0.01/\sqrt{0.04}=0.05$. Software for experimenting with the models can be found at www.rotman.utoronto.ca/~hull/VasicekCIR. Under Vasicek, $r$ can become negative. This is not possible under CIR.$^{7}$
+To compare the term structure of interest rates given by Vasicek and CIR for a particular value of $r$, it makes sense to use the same $a$ and $b$. However, the Vasicek $\sigma$, $\sigma_{\text{vas}}$, should be chosen to be approximately equal to the CIR $\sigma$, $\sigma_{\text{cir}}$, times $\sqrt{r(t)}$. For example, if $r$ is $4\%$ and $\sigma_{\text{vas}}=0.01$, an appropriate value for the $\sigma_{\text{cir}}$ would be $0.01/\sqrt{0.04}=0.05$. Software for experimenting with the models can be found at www.rotman.utoronto.ca/~hull/VasicekCIR. Under Vasicek, $r$ can become negative. This is not possible under CIR.[^7]
 
-[^15]: $^{7}$ In CIR, when interest rates get close to zero, the variability of interest rates becomes very small. In all circumstances, negative interest rates are not possible. Zero interest rates are not possible when $2ab\geq\sigma^{2}$.
+[^7]: In CIR, when interest rates get close to zero, the variability of interest rates becomes very small. In all circumstances, negative interest rates are not possible. Zero interest rates are not possible when $2ab\geq\sigma^{2}$.
 
 <!-- page 736 -->
 
@@ -321,7 +321,7 @@ Once one of the models we have discussed has been chosen, one approach is to det
 
 There is an important difference between the two approaches. The first approach (fitting historical data) provides parameter estimates in the real world. The second approach (fitting bond prices) provides parameter estimates in the risk-neutral world. When carrying out a scenario analysis, we are interested in modeling the behavior of the short rate in the real world. However, we are also likely to be interested in knowing the complete term structure of interest rates at different times during the life of the Monte Carlo simulation. For this we need risk-neutral parameter estimates.
 
-When we move from the real world to the risk-neutral world, the volatility of the short rate does not change, but the drift does. To determine the change in the drift, it is necessary to make an estimate of the market price of interest rate risk. Ahmad and Wilmott do this by comparing the slope of the zero-coupon yield curve with the real-world drift of the short-term interest rate.$^{8}$ Their estimate of the long-term average market price of interest rate risk for US interest rates is about $-1.2$. There is a considerable variation in their estimate of the market price of interest rate risk through time. During stressed market conditions, when the “fear factor” is high (for example, during the 2007–2009 credit crisis), the market price of interest rate risk was found to be a much larger negative number than $-1.2$.
+When we move from the real world to the risk-neutral world, the volatility of the short rate does not change, but the drift does. To determine the change in the drift, it is necessary to make an estimate of the market price of interest rate risk. Ahmad and Wilmott do this by comparing the slope of the zero-coupon yield curve with the real-world drift of the short-term interest rate.[^8] Their estimate of the long-term average market price of interest rate risk for US interest rates is about $-1.2$. There is a considerable variation in their estimate of the market price of interest rate risk through time. During stressed market conditions, when the “fear factor” is high (for example, during the 2007–2009 credit crisis), the market price of interest rate risk was found to be a much larger negative number than $-1.2$.
 To realize this, we find that the market price of interest rate is $-1.2$.
 
 # Example 31.2
@@ -334,7 +334,7 @@ $$
 
 is used to fit weekly data on a short-term interest rate over a period of 10 years for the purposes of a Monte Carlo simulation. Assume that when $\Delta r$ (the change in the short rate in 1 week) is regressed against $r$, the slope is $-0.004$, the intercept is $0.00016$, and the standard error of the estimate is $0.001$. In this case, $\Delta t=1/52$, so that $a/52=0.004$, $ab/52=0.00016$, and $\sigma/\sqrt{52}=0.001$. This means that
 
-[^10]: $^{8}$ See R. Ahmad and P. Wilmott, “The Market Price of Interest-Rate Risk: Measuring and Modeling Fear and Greed in the Fixed-Income Markets,” Wilmott, January 2007, 64–70.
+[^8]: See R. Ahmad and P. Wilmott, “The Market Price of Interest-Rate Risk: Measuring and Modeling Fear and Greed in the Fixed-Income Markets,” Wilmott, January 2007, 64–70.
 
 <!-- page 737 -->
 
@@ -374,13 +374,13 @@ $$
 dr=[a(b-r)+\lambda\sigma\sqrt{r}]dt+\sigma\sqrt{r}dz
 $$
 
-This can be used to simulate the process for the short rate in the real world.$^{9}$ At any given time longer rates can be determined using the risk-neutral process and analytic results. As before, we might choose to set $\lambda=-1.2$.
+This can be used to simulate the process for the short rate in the real world.[^9] At any given time longer rates can be determined using the risk-neutral process and analytic results. As before, we might choose to set $\lambda=-1.2$.
 
 # 31.3 NO-ARBITRAGE MODELS
 
 The disadvantage of the equilibrium models we have presented is that they do not automatically fit today's term structure of interest rates. By choosing the parameters judiciously, they can be made to provide an approximate fit to many of the term structures that are encountered in practice. But the fit is not an exact one. Most traders
 
-[^17]: $^{9}$ In moving between the real world and the risk-neutral world for the Cox–Ingersoll–Ross model, it can be convenient to assume that $\lambda$ is proportional to $\sqrt{r}$ or $1/\sqrt{r}$, so as to preserve the functional form for the drift.
+[^9]: In moving between the real world and the risk-neutral world for the Cox–Ingersoll–Ross model, it can be convenient to assume that $\lambda$ is proportional to $\sqrt{r}$ or $1/\sqrt{r}$, so as to preserve the functional form for the drift.
 
 <!-- page 738 -->
 
@@ -394,7 +394,7 @@ It turns out that some equilibrium models can be converted to no-arbitrage model
 
 # The Ho-Lee Model
 
-Ho and Lee proposed the first no-arbitrage model of the term structure in a paper in 1986.$^{10}$ They presented the model in the form of a binomial tree of bond prices with two parameters: the short-rate standard deviation and the market price of risk of the short rate. It has since been shown that the continuous-time limit of the model in the traditional risk-neutral world is
+Ho and Lee proposed the first no-arbitrage model of the term structure in a paper in 1986.[^10] They presented the model in the form of a binomial tree of bond prices with two parameters: the short-rate standard deviation and the market price of risk of the short rate. It has since been shown that the continuous-time limit of the model in the traditional risk-neutral world is
 
 $$
 dr=\theta(t)dt+\sigma dz\tag{31.10}
@@ -410,7 +410,7 @@ $$
 
 where $F(0,t)$ is the instantaneous forward rate for a maturity $t$ as seen at time zero and the subscript $t$ denotes a partial derivative with respect to $t$. As an approximation, $\theta(t)$ equals $F_{t}(0,t)$. This means that the average direction that the short rate will be moving in the future is approximately equal to the slope of the instantaneous forward curve. The Ho–Lee model is illustrated in Figure 31.3. Superimposed on the average movement in the short rate is the normally distributed random outcome.
 
-[^13]: ^{10} See T. S. Y. Ho and S.-B. Lee, “Term Structure Movements and Pricing Interest Rate Contingent Claims,” Journal of Finance, 41 (December 1986): 1011–29.
+[^10]: See T. S. Y. Ho and S.-B. Lee, “Term Structure Movements and Pricing Interest Rate Contingent Claims,” Journal of Finance, 41 (December 1986): 1011–29.
 
 <!-- page 739 -->
 
@@ -434,7 +434,7 @@ From Section 4.6, $F(0,t)=-\partial\ln P(0,t)/\partial t$. The zero-coupon bond 
 
 # The Hull–White (One-Factor) Model
 
-In a paper published in 1990, Hull and White explored extensions of the Vasicek model that provide an exact fit to the initial term structure.$^{11}$ One version of the extended Vasicek model that they consider is
+In a paper published in 1990, Hull and White explored extensions of the Vasicek model that provide an exact fit to the initial term structure.[^11] One version of the extended Vasicek model that they consider is
 
 $$
 dr=[\theta(t)-ar]dt+\sigma dz\tag{31.13}
@@ -448,7 +448,7 @@ $$
 
 where $a$ and $\sigma$ are constants. This is known as the Hull–White model. It can be characterized as the Ho–Lee model with mean reversion at rate $a$. Alternatively, it
 
-[^16]: $^{11}$ See J. Hull and A. White, “Pricing Interest Rate Derivative Securities,” Review of Financial Studies, 3, 4 (1990): 573–92.
+[^11]: See J. Hull and A. White, “Pricing Interest Rate Derivative Securities,” Review of Financial Studies, 3, 4 (1990): 573–92.
 
 <!-- page 740 -->
 
@@ -492,7 +492,7 @@ form of a trinomial tree is given later in this chapter. This is useful when Ame
 
 # The Black-Derman-Toy Model
 
-In 1990, Black, Derman, and Toy proposed a binomial-tree model for a lognormal short-rate process.$^{12}$ Their procedure for building the binomial tree is explained in Technical Note 23 at www.rotman.utoronto.ca/~hull/TechnicalNotes. It can be shown that the stochastic process corresponding to the model is
+In 1990, Black, Derman, and Toy proposed a binomial-tree model for a lognormal short-rate process.[^12] Their procedure for building the binomial tree is explained in Technical Note 23 at www.rotman.utoronto.ca/~hull/TechnicalNotes. It can be shown that the stochastic process corresponding to the model is
 
 $$
 d\ln r=[\theta(t)-a(t)\ln r]dt+\sigma(t)dz
@@ -530,7 +530,7 @@ $$
 
 As in the case of all the models we are considering, the $\theta(t)$ function is determined to provide an exact fit to the initial term structure of interest rates. The model has no analytic tractability, but later in this chapter we will describe a convenient way of
 
-[^19]: 12 See F. Black, E. Derman, and W. Toy, “A One-Factor Model of Interest Rates and Its Application to Treasury Bond Prices,” Financial Analysts Journal, January/February (1990): 33–39.
+[^12]: See F. Black, E. Derman, and W. Toy, “A One-Factor Model of Interest Rates and Its Application to Treasury Bond Prices,” Financial Analysts Journal, January/February (1990): 33–39.
 13 See F. Black and P. Karasinski, “Bond and Option Pricing When Short Rates are Lognormal,” Financial Analysts Journal, July/August (1991): 52–59.
 
 <!-- page 742 -->
@@ -539,7 +539,7 @@ simultaneously determining $\theta(t)$ and representing the process for $r$ in t
 
 # The Hull–White Two-Factor Model
 
-Hull and White have developed a two-factor model:$^{14}$
+Hull and White have developed a two-factor model:[^14]
 
 $$
 df(r)=[\theta(t)+u-af(r)]dt+\sigma_{1}dz_{1}\tag{31.19}
@@ -581,7 +581,7 @@ $$
 \sigma_{P}=\frac{\sigma}{a}[1-e^{-a(s-T)}]\sqrt{\frac{1-e^{-2aT}}{2a}}
 $$
 
-[^19]: $^{14}$ See J. Hull and A. White, “Numerical Procedures for Implementing Term Structure Models II: Two-Factor Models,” Journal of Derivatives, 2, 2 (Winter 1994): 37–48.
+[^14]: See J. Hull and A. White, “Numerical Procedures for Implementing Term Structure Models II: Two-Factor Models,” Journal of Derivatives, 2, 2 (Winter 1994): 37–48.
 
 <!-- page 743 -->
 
@@ -645,7 +645,7 @@ To illustrate how trinomial interest rate trees are used to value derivatives, c
 
 ![](../images/cd472141ed05e3586f060f54.png)
 
-probabilities are 0.25, 0.50, and 0.25, respectively, at each node. The assumed $\Delta t$-period rate is shown as the upper number at each node.$^{15}$
+probabilities are 0.25, 0.50, and 0.25, respectively, at each node. The assumed $\Delta t$-period rate is shown as the upper number at each node.[^15]
 
 The tree is used to value a derivative that provides a payoff at the end of the second time step of
 
@@ -675,7 +675,7 @@ $$
 
 It sometimes proves convenient to modify the standard trinomial branching pattern that is used at all nodes in Figure 31.6. Three alternative branching possibilities are shown in
 
-[^13]: $^{15}$ We explain later how the probabilities and rates on an interest rate tree are determined.
+[^15]: We explain later how the probabilities and rates on an interest rate tree are determined.
 
 <!-- page 746 -->
 
@@ -697,7 +697,7 @@ It sometimes proves convenient to modify the standard trinomial branching patter
 
 # 31.7 A GENERAL TREE-BUILDING PROCEDURE
 
-Hull and White have proposed a robust two-stage procedure for constructing trinomial trees to represent a wide range of one-factor models.$^{16}$ This section first explains how the procedure can be used for the Hull–White model in equation (31.13) and then shows how it can be extended to represent other models, such as Black–Karasinski.
+Hull and White have proposed a robust two-stage procedure for constructing trinomial trees to represent a wide range of one-factor models.[^16] This section first explains how the procedure can be used for the Hull–White model in equation (31.13) and then shows how it can be extended to represent other models, such as Black–Karasinski.
 
 # First Stage
 
@@ -720,9 +720,9 @@ $$
 dR^{*}=-aR^{*}dt+\sigma dz
 $$
 
-[^18]: $^{16}$ See J. Hull and A. White, “Numerical Procedures for Implementing Term Structure Models I: Single-Factor Models,” Journal of Derivatives, 2, 1 (1994): 7–16; and J. Hull and A. White, “Using Hull–White Interest Rate Trees,” Journal of Derivatives, (Spring 1996): 26–36.
+[^16]: See J. Hull and A. White, “Numerical Procedures for Implementing Term Structure Models I: Single-Factor Models,” Journal of Derivatives, 2, 1 (1994): 7–16; and J. Hull and A. White, “Using Hull–White Interest Rate Trees,” Journal of Derivatives, (Spring 1996): 26–36.
 
-[^19]: $^{17}$ See Technical Note 16 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a discussion of how nonconstant time steps can be used.
+See Technical Note 16 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a discussion of how nonconstant time steps can be used.
 
 <!-- page 747 -->
 
@@ -750,7 +750,7 @@ Define $(i,j)$ as the node where $t=i\Delta t$ and $R^{*}=j\Delta R$. (The varia
 
 <!-- page 748 -->
 
-to the smallest integer greater than $0.184/(a\Delta t)$ and $j_{min}$ is set equal to $-j_{max}$. $^{18}$ Define $p_{u}$, $p_{m}$, and $p_{d}$ as the probabilities of the highest, middle, and lowest branches emanating from the node. The probabilities are chosen to match the expected change and variance of the change in $R^{*}$ over the next time interval $\Delta t$. The probabilities must also sum to unity. This leads to three equations in the three probabilities.
+to the smallest integer greater than $0.184/(a\Delta t)$ and $j_{min}$ is set equal to $-j_{max}$. [^18] Define $p_{u}$, $p_{m}$, and $p_{d}$ as the probabilities of the highest, middle, and lowest branches emanating from the node. The probabilities are chosen to match the expected change and variance of the change in $R^{*}$ over the next time interval $\Delta t$. The probabilities must also sum to unity. This leads to three equations in the three probabilities.
 
 As already mentioned, the mean change in $R^{*}$ in time $\Delta t$ is $-aR^{*}\Delta t$ and the variance of the change is $\sigma^{2}\Delta t$. At node $(i,j)$, $R^{*}=j\Delta R$. If the branching has the form shown in Figure 31.7a, the $p_{u}$, $p_{m}$, and $p_{d}$ at node $(i,j)$ must satisfy the following three equations to match the mean and standard deviation:
 
@@ -812,7 +812,7 @@ To illustrate the first stage of the tree construction, suppose that $\sigma=0.0
 
 Note that the probabilities at each node in Figure 31.8 depend only on $j$. For example, the probabilities at node B are the same as the probabilities at node F. Furthermore, the tree is symmetrical. The probabilities at node D are the mirror image of the probabilities at node B.
 
-[^20]: $^{18}$ The probabilities are positive for any value of $j_{max}$ between $0.184/(a\Delta t)$ and $0.816/(a\Delta t)$ and for any value of $j_{min}$ between $-0.184/(a\Delta t)$ and $-0.816/(a\Delta t)$. Changing the branching at the first possible node proves to be computationally most efficient.
+[^18]: The probabilities are positive for any value of $j_{max}$ between $0.184/(a\Delta t)$ and $0.816/(a\Delta t)$ and for any value of $j_{min}$ between $-0.184/(a\Delta t)$ and $-0.816/(a\Delta t)$. Changing the branching at the first possible node proves to be computationally most efficient.
 
 <!-- page 749 -->
 
@@ -824,7 +824,7 @@ $$
 \alpha(t)=R(t)-R^{*}(t)
 $$
 
-The $\alpha(t)$'s that apply as the time step $\Delta t$ on the tree becomes infinitesimally small can be calculated analytically from equation (31.14).$^{19}$ However, we want a tree with a finite $\Delta t$ to match the term structure exactly. We therefore use an iterative procedure to determine the $\alpha$'s.
+The $\alpha(t)$'s that apply as the time step $\Delta t$ on the tree becomes infinitesimally small can be calculated analytically from equation (31.14).[^19] However, we want a tree with a finite $\Delta t$ to match the term structure exactly. We therefore use an iterative procedure to determine the $\alpha$'s.
 
 Define $\alpha_{i}$ as $\alpha(i\Delta t)$, the value of $R$ at time $i\Delta t$ on the $R$-tree minus the corresponding value of $R^{*}$ at time $i\Delta t$ on the $R^{*}$-tree. Define $Q_{i,j}$ as the present value of a security that pays off $1 if node (i,j)$ is reached and zero otherwise. The $\alpha_{i}$ and $Q_{i,j}$ can be calculated using forward induction in such a way that the initial term structure is matched exactly.
 
@@ -837,7 +837,7 @@ Once $Q_{1,1}$, $Q_{1,0}$, and $Q_{1,-1}$ have been calculated, $\alpha_{1}$ can
 
 <table><tr><td>Maturity</td><td>Rate (%)</td></tr><tr><td>0.5</td><td>3.430</td></tr><tr><td>1.0</td><td>3.824</td></tr><tr><td>1.5</td><td>4.183</td></tr><tr><td>2.0</td><td>4.512</td></tr><tr><td>2.5</td><td>4.812</td></tr><tr><td>3.0</td><td>5.086</td></tr></table>
 
-$^{19}$ To estimate the instantaneous $\alpha(t)$ analytically, we note that
+[^19]: To estimate the instantaneous $\alpha(t)$ analytically, we note that
 
 $$
 dR=[\theta(t)-aR]dt+\sigma dz\text{ and }dR^{*}=-aR^{*}dt+\sigma dz
@@ -926,9 +926,9 @@ $$
 df(r)=[\theta(t)-af(r)]dt+\sigma dz\tag{31.23}
 $$
 
-where $f$ is a montonic function of $r$. This family of models has the property that they can fit any term structure.$^{20}$
+where $f$ is a montonic function of $r$. This family of models has the property that they can fit any term structure.[^20]
 
-[^20]: ^{20} Not all no-arbitrage models have this property. For example, the extended-CIR model, considered by Cox, Ingersoll, and Ross (1985) and Hull and White (1990), which has the form
+[^20]: Not all no-arbitrage models have this property. For example, the extended-CIR model, considered by Cox, Ingersoll, and Ross (1985) and Hull and White (1990), which has the form
 $
 dr = [\theta(t) - ar]dt + \sigma\sqrt{r}dz
 $
@@ -990,7 +990,7 @@ Setting $f(r)=r$ leads to the Hull–White model in equation (31.13); setting $f
 
 # Handling Low Interest Rate Environments
 
-When interest rates are very low, it is not easy to choose a satisfactory model. The probability of negative interest rates in the Hull–White model is no longer negligible. Also, the Black–Karasinski model does not work well because the same volatility is not appropriate for both low and high rates. One idea to avoid negative rates is to choose $f(r)$ as proportional to $\ln r$ when $r$ is low and proportional to $r$ when it is higher.$^{21}$ Another idea is to choose the short rate as the absolute value of the rate given by a Vasicek-type model. A better idea, suggested by Alexander Sokol, may be to construct a model where both the reversion rate and the volatility of $r$ are functions of $r$. The variable $r$ can then be transformed to a new variable $x$ that has a constant $dz$ coefficient and the tree-building approach with more general trinomial branching than in Figure 31.7 can be used to implement the model.
+When interest rates are very low, it is not easy to choose a satisfactory model. The probability of negative interest rates in the Hull–White model is no longer negligible. Also, the Black–Karasinski model does not work well because the same volatility is not appropriate for both low and high rates. One idea to avoid negative rates is to choose $f(r)$ as proportional to $\ln r$ when $r$ is low and proportional to $r$ when it is higher.[^21] Another idea is to choose the short rate as the absolute value of the rate given by a Vasicek-type model. A better idea, suggested by Alexander Sokol, may be to construct a model where both the reversion rate and the volatility of $r$ are functions of $r$. The variable $r$ can then be transformed to a new variable $x$ that has a constant $dz$ coefficient and the tree-building approach with more general trinomial branching than in Figure 31.7 can be used to implement the model.
 
 # Using Analytic Results in Conjunction with Trees
 
@@ -1002,7 +1002,7 @@ $$
 P(t,T)=\hat{A}(t,T)e^{-\hat{B}(t,T)R}\tag{31.25}
 $$
 
-[^14]: $^{21}$ See J. Hull and A. White, “Taking Rates to the Limit,” Risk, December (1997): 168–69.
+[^21]: See J. Hull and A. White, “Taking Rates to the Limit,” Risk, December (1997): 168–69.
 
 <!-- page 754 -->
 
@@ -1067,9 +1067,9 @@ the model for this instrument. The objective of calibration is to choose the mod
 
 The number of volatility parameters should not be greater than the number of calibrating instruments. If $a$ and $\sigma$ are constant, there are only two volatility parameters. The models can be extended so that $a$ or $\sigma$, or both, are functions of time. Step functions can be used. Suppose, for example, that $a$ is constant and $\sigma$ is a function of time. We might choose times $t_{1}$, $t_{2},\ldots$, $t_{n}$ and assume $\sigma(t)=\sigma_{0}$ for $t\leq t_{1}$, $\sigma(t)=\sigma_{i}$ for $t_{i}<t\leq t_{i+1}$ ($1\leq i\leq n-1$), and $\sigma(t)=\sigma_{n}$ for $t>t_{n}$. There would then be a total of $n+2$ volatility parameters: $a$, $\sigma_{0}$, $\sigma_{1},\ldots$, and $\sigma_{n}$.
 
-The minimization of the goodness-of-fit measure can be accomplished using the Levenberg–Marquardt procedure.$^{22}$ When $a$ or $\sigma$, or both, are functions of time, a penalty function is often added to the goodness-of-fit measure so that the functions are
+The minimization of the goodness-of-fit measure can be accomplished using the Levenberg–Marquardt procedure.[^22] When $a$ or $\sigma$, or both, are functions of time, a penalty function is often added to the goodness-of-fit measure so that the functions are
 
-[^6]: 22 For a good description of this procedure, see W. H. Press, B. P. Flannery, S. A. Teukolsky, and W. T. Vetterling, Numerical Recipes: The Art of Scientific Computing, 3rd edn. Cambridge University Press, 2007.
+[^22]: For a good description of this procedure, see W. H. Press, B. P. Flannery, S. A. Teukolsky, and W. T. Vetterling, Numerical Recipes: The Art of Scientific Computing, 3rd edn. Cambridge University Press, 2007.
 
 <!-- page 757 -->
 
@@ -1085,7 +1085,7 @@ The calibrating instruments chosen should be as similar as possible to the instr
 
 The advantage of making $a$ or $\sigma$, or both, functions of time is that the models can be fitted more precisely to the prices of instruments that trade actively in the market. The disadvantage is that the volatility structure becomes nonstationary. The volatility term structure given by the model in the future is liable to be quite different from that existing in the market today.$^{23}$
 
-A somewhat different approach to calibration is to use all available calibrating instruments to calculate “global-best-fit” $a$ and $\sigma$ parameters. The parameter $a$ is held fixed at its best-fit value. The model can then be used in the same way as Black–Scholes–Merton. There is a one-to-one relationship between options prices and the $\sigma$ parameter. The model can be used to convert tables such as Tables 29.1 and 29.2 into tables of implied $\sigma$'s.$^{24}$ These tables can be used to assess the $\sigma$ most appropriate for pricing the instrument under consideration.
+A somewhat different approach to calibration is to use all available calibrating instruments to calculate “global-best-fit” $a$ and $\sigma$ parameters. The parameter $a$ is held fixed at its best-fit value. The model can then be used in the same way as Black–Scholes–Merton. There is a one-to-one relationship between options prices and the $\sigma$ parameter. The model can be used to convert tables such as Tables 29.1 and 29.2 into tables of implied $\sigma$'s.[^24] These tables can be used to assess the $\sigma$ most appropriate for pricing the instrument under consideration.
 
 # 31.9 HEDGING USING A ONE-FACTOR MODEL
 
@@ -1093,14 +1093,14 @@ Section 29.5 outlined some general approaches to hedging a portfolio of interest
 
 Note that, although one factor is often assumed when pricing interest rate derivatives, it is not appropriate to assume only one factor when hedging. For example, the deltas calculated should allow for many different movements in the yield curve, not just those that are possible under the model chosen. The practice of taking account of changes that
 
-[^9]: 23 For a discussion of the implementation of a model where $a$ and $\sigma$ are functions of time, see Technical Note 16 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
+For a discussion of the implementation of a model where $a$ and $\sigma$ are functions of time, see Technical Note 16 at www.rotman.utoronto.ca/~hull/TechnicalNotes.
 
-[^10]: $^{24}$ Note that in a term structure model the implied $\sigma$'s are not the same as the implied volatilities calculated from Black's model in Tables 29.1 and 29.2. The procedure for computing implied $\sigma$'s is as follows. The Black volatilities are converted to prices using Black's model. An iterative procedure is then used to imply the $\sigma$ parameter in the term structure model from the price.
+[^24]: Note that in a term structure model the implied $\sigma$'s are not the same as the implied volatilities calculated from Black's model in Tables 29.1 and 29.2. The procedure for computing implied $\sigma$'s is as follows. The Black volatilities are converted to prices using Black's model. An iterative procedure is then used to imply the $\sigma$ parameter in the term structure model from the price.
 $^{23}$
 
 <!-- page 758 -->
 
-cannot happen under the model considered, as well as those that can, is known as outside model hedging and is standard practice for traders.$^{25}$ The reality is that relatively simple one-factor models if used carefully usually give reasonable prices for instruments, but good hedging procedures must explicitly or implicitly assume many factors.
+cannot happen under the model considered, as well as those that can, is known as outside model hedging and is standard practice for traders.[^25] The reality is that relatively simple one-factor models if used carefully usually give reasonable prices for instruments, but good hedging procedures must explicitly or implicitly assume many factors.
 
 # SUMMARY
 
@@ -1130,7 +1130,7 @@ Brigo, D., and F. Mercurio, Interest Rate Models: Theory and Practice, 2nd edn. 
 
 Ho, T. S. Y., and S.-B. Lee, “Term Structure Movements and Pricing Interest Rate Contingent Claims,” Journal of Finance, 41 (December 1986): 1011–29.
 
-[^16]: $^{25}$ A simple example of outside model hedging is in the way that the Black–Scholes–Merton model is used. The Black–Scholes–Merton model assumes that volatility is constant—but traders regularly calculate vega and hedge against volatility changes.
+[^25]: A simple example of outside model hedging is in the way that the Black–Scholes–Merton model is used. The Black–Scholes–Merton model assumes that volatility is constant—but traders regularly calculate vega and hedge against volatility changes.
 
 <!-- page 759 -->
 

@@ -22,7 +22,7 @@ Thus, although banks originated the mortgages, they did not keep them on their b
 
 <!-- page 209 -->
 
-deposits were growing. GNMA’s guarantee protected MBS investors against defaults by borrowers.$^{1}$
+deposits were growing. GNMA’s guarantee protected MBS investors against defaults by borrowers.[^1]
 
 In the 1980s, the securitization techniques developed for the mortgage market were applied to asset classes such as automobile loans and credit card receivables in the United States. Securitization also become popular in other parts of the world. As the securitization market developed, investors became comfortable with situations where they did not have a guarantee against defaults by borrowers.
 
@@ -34,7 +34,7 @@ A securitization arrangement of the type used during the 2000 to 2007 period is 
 
 ![](../images/29d30cbe464a7357dca870f3.png)
 
-[^6]: $^{1}$ However, MBS investors do face uncertainty about mortgage prepayments. Prepayments tend to be greatest when interest rates are low and the reinvestment opportunities open to investors are not particularly attractive. In the early days of MBSs, many MBS investors realized lower returns than they expected because they did not take this into account.
+[^1]: However, MBS investors do face uncertainty about mortgage prepayments. Prepayments tend to be greatest when interest rates are low and the reinvestment opportunities open to investors are not particularly attractive. In the early days of MBSs, many MBS investors realized lower returns than they expected because they did not take this into account.
 
 <!-- page 210 -->
 
@@ -52,7 +52,7 @@ The description of ABSs that we have given so far is somewhat simplified. Typica
 
 <!-- page 211 -->
 
-rules, as we have described them, the allocation of cash flows to tranches is sequential in that they always flow first to the most senior tranche, then to the next most senior tranche, and so on. In practice, the rules are somewhat more complicated than this and are described in a legal document that is several hundred pages long. Another complication is that there was often some overcollateralization where the total principal of the tranches was less than the total principal of the underlying assets. Also, the weighted average return promised to the tranches was less than the weighted average return payable on the assets.$^{2}$
+rules, as we have described them, the allocation of cash flows to tranches is sequential in that they always flow first to the most senior tranche, then to the next most senior tranche, and so on. In practice, the rules are somewhat more complicated than this and are described in a legal document that is several hundred pages long. Another complication is that there was often some overcollateralization where the total principal of the tranches was less than the total principal of the underlying assets. Also, the weighted average return promised to the tranches was less than the weighted average return payable on the assets.[^2]
 
 # ABS CDOs
 
@@ -66,7 +66,7 @@ In the example in Figure 8.3, the AAA-rated tranche of the ABS can expect to rec
 
 ![](../images/d39bd4dc3f08d43fa25b24b9.png)
 
-[^7]: $^{2}$ Both this feature and overcollateralization had the potential to increase the profitability of the structure for its creator.
+[^2]: Both this feature and overcollateralization had the potential to increase the profitability of the structure for its creator.
 
 <!-- page 212 -->
 
@@ -96,25 +96,25 @@ The relaxation of lending standards and the growth of subprime mortgages made ho
 
 for real estate and prices rose. To mortgage brokers and mortgage lenders, it was attractive to make more loans, particularly when higher house prices resulted. More lending meant bigger profits. Higher house prices meant that the lending was well covered by the underlying collateral. If the borrower defaulted, it was less likely that the resulting foreclosure would lead to a loss.
 
-Mortgage brokers and mortgage lenders naturally wanted to keep increasing their profits. Their problem was that, as house prices rose, it was more difficult for first-time buyers to afford a house. In order to continue to attract new entrants to the housing market, they had to find ways to relax their lending standards even more—and this is exactly what they did. The amount lent as a percentage of the house price increased. Adjustable-rate mortgages (ARMS) were developed where there was a low “teaser” rate of interest that would last for two or three years and be followed by a rate that was much higher.$^{3}$ A typical teaser rate was about 6% and the interest rate after the end of the teaser rate period was typically six-month LIBOR plus 6%.$^{4}$ However, teaser rates as low as 1% or 2% have been reported. Lenders also became more cavalier in the way they reviewed mortgage applications. Indeed, the applicant's income and other information reported on the application form were frequently not checked.
+Mortgage brokers and mortgage lenders naturally wanted to keep increasing their profits. Their problem was that, as house prices rose, it was more difficult for first-time buyers to afford a house. In order to continue to attract new entrants to the housing market, they had to find ways to relax their lending standards even more—and this is exactly what they did. The amount lent as a percentage of the house price increased. Adjustable-rate mortgages (ARMS) were developed where there was a low “teaser” rate of interest that would last for two or three years and be followed by a rate that was much higher.[^3] A typical teaser rate was about 6% and the interest rate after the end of the teaser rate period was typically six-month LIBOR plus 6%.[^4] However, teaser rates as low as 1% or 2% have been reported. Lenders also became more cavalier in the way they reviewed mortgage applications. Indeed, the applicant's income and other information reported on the application form were frequently not checked.
 
 # Subprime Mortgage Securitization
 
 Subprime mortgages were frequently securitized in the way indicated in Figures 8.1 to 8.3. The investors in tranches created from subprime mortgages usually had no guarantees that interest and principal would be paid. Securitization played a part in the
 
-[^6]: $^{3}$ If real estate prices increased, lenders expected the borrowers to prepay and take out a new mortgage at the end of the teaser rate period. However, prepayment penalties, often zero on prime mortgages, were quite high on subprime mortgages.
+[^3]: If real estate prices increased, lenders expected the borrowers to prepay and take out a new mortgage at the end of the teaser rate period. However, prepayment penalties, often zero on prime mortgages, were quite high on subprime mortgages.
 
-[^7]: $^{4}$ A “2/28” ARM, for example, is an ARM where the rate is fixed for two years and then floats for the remaining 28 years.
+[^4]: A “2/28” ARM, for example, is an ARM where the rate is fixed for two years and then floats for the remaining 28 years.
 
 <!-- page 214 -->
 
-crisis. The behavior of mortgage originators was influenced by their knowledge that mortgages would be securitized.$^{5}$ When considering new mortgage applications, the question was not “Is this a credit risk we want to assume?” Instead it was “Is this a mortgage we can make money on by selling it to someone else?”
+crisis. The behavior of mortgage originators was influenced by their knowledge that mortgages would be securitized.[^5] When considering new mortgage applications, the question was not “Is this a credit risk we want to assume?” Instead it was “Is this a mortgage we can make money on by selling it to someone else?”
 
-When a portfolio of mortgages was securitized, the buyers of the products that were created felt they had enough information if they knew, for each mortgage in the portfolio, the loan-to-value ratio (i.e., the ratio of the size of the loan to the assessed value of the house) and the borrower's FICO score.$^{6}$ Other information on the mortgage application forms was considered irrelevant and, as already mentioned, was often not even checked by lenders. The most important thing for the lender was whether the mortgage could be sold to others—and this depended largely on the loan-to-value ratio and the applicant's FICO score.
+When a portfolio of mortgages was securitized, the buyers of the products that were created felt they had enough information if they knew, for each mortgage in the portfolio, the loan-to-value ratio (i.e., the ratio of the size of the loan to the assessed value of the house) and the borrower's FICO score.[^6] Other information on the mortgage application forms was considered irrelevant and, as already mentioned, was often not even checked by lenders. The most important thing for the lender was whether the mortgage could be sold to others—and this depended largely on the loan-to-value ratio and the applicant's FICO score.
 
-It is interesting to note in passing that both the loan-to-value ratio and the FICO score were of doubtful quality. The property assessors who determined the value of a house at the time of a mortgage application sometimes succumbed to pressure from the lenders to come up with high values. Potential borrowers were sometimes counseled to take certain actions that would improve their FICO scores.$^{7}$
+It is interesting to note in passing that both the loan-to-value ratio and the FICO score were of doubtful quality. The property assessors who determined the value of a house at the time of a mortgage application sometimes succumbed to pressure from the lenders to come up with high values. Potential borrowers were sometimes counseled to take certain actions that would improve their FICO scores.[^7]
 
-Why was the government not regulating the behavior of mortgage lenders? The answer is that the US government had since the 1990s been trying to expand home ownership and had been applying pressure to mortgage lenders to increase loans to low-and moderate-income people. Some state legislators, such as those in Ohio and Georgia, were concerned about what was going on and wanted to curtail predatory lending.$^{8}$ However, the courts decided that national standards should prevail.
+Why was the government not regulating the behavior of mortgage lenders? The answer is that the US government had since the 1990s been trying to expand home ownership and had been applying pressure to mortgage lenders to increase loans to low-and moderate-income people. Some state legislators, such as those in Ohio and Georgia, were concerned about what was going on and wanted to curtail predatory lending.[^8] However, the courts decided that national standards should prevail.
 
 A number of terms have been used to describe mortgage lending during the period leading up to the credit crunch. One is “liar loans” because individuals applying for a mortgage, knowing that no checks would be carried out, sometimes chose to lie on the application form. Another term used to describe some borrowers is “NINJA” (no income, no job, no assets).
 
@@ -124,13 +124,13 @@ All bubbles burst eventually and this one was no exception. In 2007, many mortga
 
 One of the features of the US housing market is that mortgages are nonrecourse in many states. This means that, when there is a default, the lender is able to take possession of the house, but other assets of the borrower are off-limits. Consequently, the borrower has a free American-style put option. He or she can at any time sell the
 
-[^8]: $^{5}$ See B. J. Keys, T. Mukherjee, A. Seru, and V. Vig, “Did Securitization Lead to Lax Screening? Evidence from Subprime Loans,” Quarterly Journal of Economics, 125, 1 (February 2010): 307–62
+[^5]: See B. J. Keys, T. Mukherjee, A. Seru, and V. Vig, “Did Securitization Lead to Lax Screening? Evidence from Subprime Loans,” Quarterly Journal of Economics, 125, 1 (February 2010): 307–62
 
-[^9]: $^{6}$ FICO is a credit score developed by the Fair Isaac Corporation and is widely used in the US. It ranges from 300 to 850.
+[^6]: FICO is a credit score developed by the Fair Isaac Corporation and is widely used in the US. It ranges from 300 to 850.
 
-[^10]: $^{7}$ One such action might be to make regular payments on a new credit card for a few months.
+[^7]: One such action might be to make regular payments on a new credit card for a few months.
 
-[^11]: $^{8}$ Predatory lending describes the situation where a lender deceptively convinces borrowers to agree to unfair and abusive loan terms.
+[^8]: Predatory lending describes the situation where a lender deceptively convinces borrowers to agree to unfair and abusive loan terms.
 
 <!-- page 215 -->
 
@@ -166,7 +166,7 @@ If mortgages exhibit moderate default correlation (as they do in normal times), 
 
 <!-- page 217 -->
 
-There was a tendency to assume that a tranche with a particular rating could be equated to a bond with the that rating. The rating agencies published the criteria they used for rating tranches. S&P and Fitch rated a tranche so as to ensure that the probability of the tranche experiencing a loss was the same as the probability of a similarly rated bond experiencing a loss. Moody's rated a tranche so that the expected loss from the tranche was the same as the expected loss from a similarly rated bond.$^{9}$ The procedures used by rating agencies were therefore designed to ensure that one aspect of the loss distributions of tranches and bonds were matched. However, other aspects of the distributions were liable to be quite different.
+There was a tendency to assume that a tranche with a particular rating could be equated to a bond with the that rating. The rating agencies published the criteria they used for rating tranches. S&P and Fitch rated a tranche so as to ensure that the probability of the tranche experiencing a loss was the same as the probability of a similarly rated bond experiencing a loss. Moody's rated a tranche so that the expected loss from the tranche was the same as the expected loss from a similarly rated bond.[^9] The procedures used by rating agencies were therefore designed to ensure that one aspect of the loss distributions of tranches and bonds were matched. However, other aspects of the distributions were liable to be quite different.
 
 The differences between tranches and bonds were accentuated by the fact tranches were often quite thin. The AAA tranches often accounted for about 80% of the principal as in Figure 8.1, but it was not unusual for there to be 15 to 20 other tranches. Each of these tranches would be 1% or 2% wide. Such thin tranches are likely to either incur no losses or be totally wiped out. The chance of investors recovering part of their principal (as bondholders usually do) is small. Consider, for example, a BBB tranche that is responsible for losses in the range 5% to 6%. If losses on the underlying portfolio are less than 5%, the tranche is safe. If losses are greater than 6%, the tranche is wiped out. Only in the case where losses are between 5% and 6% is a partial recovery made by investors.
 
@@ -180,7 +180,7 @@ Many of the mortgages were originated by banks and it was banks that were the ma
 
 One of the lessons from the crisis is the importance of incentives. Economists use the term “agency costs” to describe the situation where incentives are such that the interests of two parties in a business relationship are not perfectly aligned. The process by which mortgages were originated, securitized, and sold to investors was unfortunately riddled with agency costs.
 
-[^7]: $^{9}$ For a discussion of the criteria used by rating agencies and the reasonableness of the ratings given the criteria used, see J. Hull and A. White, “Ratings Arbitrage and Structured Products,” Journal of Derivatives, 20, 1 (Fall 2012): 80–86, and “The Risk of Tranches Created from Mortgages,” Financial Analysts Journal, 66, 5 (September/October 2010): 54–67.
+[^9]: For a discussion of the criteria used by rating agencies and the reasonableness of the ratings given the criteria used, see J. Hull and A. White, “Ratings Arbitrage and Structured Products,” Journal of Derivatives, 20, 1 (Fall 2012): 80–86, and “The Risk of Tranches Created from Mortgages,” Financial Analysts Journal, 66, 5 (September/October 2010): 54–67.
 
 <!-- page 218 -->
 
@@ -206,13 +206,13 @@ As the activities of banks became more global in the 1980s, it became necessary 
 
 similar activities of deposit-taking institutions are being made more difficult. (This is known as the “Volcker rule” in the US because it was proposed by former Federal Reserve chairman Paul Volcker. An independent committee in the UK chaired by Sir John Vickers has similarly proposed that the retail operations of banks be ring fenced. The Likanen committee in the European Union wants trading and other high-risk trading to be separated from other banking activities.) Another rule requires every financial institution that is designated as systemically important to prepare what is known as a “living will” mapping out how it can be safely wound up in the event of failure. A further rule requires issuers of securitized products (with some exceptions) to keep 5% of each product created.
 
-Banks throughout the world are regulated by the Basel Committee on Banking Supervision.$^{10}$ Prior to the crisis, the committee implemented regulations known as Basel I and Basel II. These are summarized in Business Snapshot 8.1. Following the crisis, it has implemented what is known as “Basel II.5.” This increases the capital requirements for market risk. Basel III was published in 2010 and will be implemented over a period lasting until 2019. It increases the amount of capital and quality of capital that banks are required to keep. It also requires banks to satisfy certain liquidity requirements. As discussed in Business Snapshot 4.2, one cause of problems during the crisis was the tendency of banks to place too much reliance on the use of short-term liabilities for long-term funding needs. The liquidity requirements are designed to make it more difficult for them to do this.
+Banks throughout the world are regulated by the Basel Committee on Banking Supervision.[^10] Prior to the crisis, the committee implemented regulations known as Basel I and Basel II. These are summarized in Business Snapshot 8.1. Following the crisis, it has implemented what is known as “Basel II.5.” This increases the capital requirements for market risk. Basel III was published in 2010 and will be implemented over a period lasting until 2019. It increases the amount of capital and quality of capital that banks are required to keep. It also requires banks to satisfy certain liquidity requirements. As discussed in Business Snapshot 4.2, one cause of problems during the crisis was the tendency of banks to place too much reliance on the use of short-term liabilities for long-term funding needs. The liquidity requirements are designed to make it more difficult for them to do this.
 
 # SUMMARY
 
 Securitization is a process used by banks to create securities from loans and other income-producing assets. The securities are sold to investors. This removes the loans
 
-[^6]: $^{10}$ For more details on the work of the Basel Committee and bank regulatory requirements, see J. Hull, Risk Management and Financial Institutions, 3rd edition, Wiley, 2012.
+[^10]: For more details on the work of the Basel Committee and bank regulatory requirements, see J. Hull, Risk Management and Financial Institutions, 3rd edition, Wiley, 2012.
 
 <!-- page 220 -->
 

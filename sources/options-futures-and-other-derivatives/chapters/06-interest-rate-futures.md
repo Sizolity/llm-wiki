@@ -186,7 +186,7 @@ In addition to the cheapest-to-deliver bond option, the party with a short posit
 
 # Determining the Futures Price
 
-An exact theoretical futures price for the Treasury bond contract is difficult to determine because the short party's options concerned with the timing of delivery and choice of the bond that is delivered cannot easily be valued. However, if we assume that both the cheapest-to-deliver bond and the delivery date are known, the Treasury bond futures contract is a futures contract on a traded security (the bond) that provides the holder with known income.$^{1}$ Equation (5.2) then shows that the futures price, $F_{0}$, is related to the spot price, $S_{0}$, by
+An exact theoretical futures price for the Treasury bond contract is difficult to determine because the short party's options concerned with the timing of delivery and choice of the bond that is delivered cannot easily be valued. However, if we assume that both the cheapest-to-deliver bond and the delivery date are known, the Treasury bond futures contract is a futures contract on a traded security (the bond) that provides the holder with known income.[^1] Equation (5.2) then shows that the futures price, $F_{0}$, is related to the spot price, $S_{0}$, by
 
 $$
 F_{0}=(S_{0}-I)e^{rT}\tag{6.1}
@@ -198,7 +198,7 @@ where $I$ is the present value of the coupons during the life of the futures con
 
 Suppose that, in a Treasury bond futures contract, it is known that the cheapest-to-deliver bond will be a 12% coupon bond with a conversion factor of 1.6000. Suppose also that it is known that delivery will take place in 270 days. Coupons are payable semiannually on the bond. As illustrated in Figure 6.1, the last coupon date was 60 days ago, the next coupon date is in 122 days, and the coupon date thereafter is in 305 days. The term structure is flat, and the rate of interest (with
 
-[^17]: $^{1}$ In practice, for the purposes of estimating the cheapest-to-deliver bond, analysts usually assume that zero rates at the maturity of the futures contract will equal today's forward rates.
+[^1]: In practice, for the purposes of estimating the cheapest-to-deliver bond, analysts usually assume that zero rates at the maturity of the futures contract will equal today's forward rates.
 
 <!-- page 162 -->
 
@@ -320,11 +320,11 @@ Other contracts similar to the CME Group’s Eurodollar futures contracts trade 
 
 # Forward vs. Futures Interest Rates
 
-The Eurodollar futures contract is similar to a forward rate agreement (FRA: see Section 4.7) in that it locks in an interest rate for a future period. For short maturities (up to a year or so), the Eurodollar futures interest rate can be assumed to be the same as the corresponding forward interest rate. For longer-dated contracts, differences between the contracts become important. Compare a Eurodollar futures contract on an interest rate for the period between times $T_{1}$ and $T_{2}$ with an FRA for the same period. The Eurodollar futures contract is settled daily. The final settlement is at time $T_{1}$ and reflects the realized interest rate for the period between times $T_{1}$ and $T_{2}$. By contrast the FRA is not settled daily and the final settlement reflecting the realized interest rate between times $T_{1}$ and $T_{2}$ is made at time $T_{2}$.$^{2}$
+The Eurodollar futures contract is similar to a forward rate agreement (FRA: see Section 4.7) in that it locks in an interest rate for a future period. For short maturities (up to a year or so), the Eurodollar futures interest rate can be assumed to be the same as the corresponding forward interest rate. For longer-dated contracts, differences between the contracts become important. Compare a Eurodollar futures contract on an interest rate for the period between times $T_{1}$ and $T_{2}$ with an FRA for the same period. The Eurodollar futures contract is settled daily. The final settlement is at time $T_{1}$ and reflects the realized interest rate for the period between times $T_{1}$ and $T_{2}$. By contrast the FRA is not settled daily and the final settlement reflecting the realized interest rate between times $T_{1}$ and $T_{2}$ is made at time $T_{2}$.[^2]
 
 There are therefore two differences between a Eurodollar futures contract and an
 
-[^8]: $^{2}$ As mentioned in Section 4.7, settlement may occur at time $T_{1}$, but it is then equal to the present value of what the forward contract payoff would be at time $T_{2}$.
+[^2]: As mentioned in Section 4.7, settlement may occur at time $T_{1}$, but it is then equal to the present value of what the forward contract payoff would be at time $T_{2}$.
 
 <!-- page 166 -->
 
@@ -336,23 +336,23 @@ FRA. These are:
 
 These two components to the difference between the contracts cause some confusion in practice. Both decrease the forward rate relative to the futures rate, but for long-dated contracts the reduction caused by the second difference is much smaller than that caused by the first. The reason why the first difference (daily settlement) decreases the forward rate follows from the arguments in Section 5.8. Suppose you have a contract where the payoff is $R_{M}-R_{F}$ at time $T_{1}$, where $R_{F}$ is a predetermined rate for the period between $T_{1}$ and $T_{2}$ and $R_{M}$ is the realized rate for this period, and you have the option to switch to daily settlement. In this case daily settlement tends to lead to cash inflows when rates are high and cash outflows when rates are low. You would therefore find switching to daily settlement to be attractive because you tend to have more money in your margin account when rates are high. As a result the market would therefore set $R_{F}$ higher for the daily settlement alternative (reducing your cumulative expected payoff). To put this the other way round, switching from daily settlement to settlement at time $T_{1}$ reduces $R_{F}$.
 
-To understand the reason why the second difference reduces the forward rate, suppose that the payoff of $R_{M}-R_{F}$ is at time $T_{2}$ instead of $T_{1}$ (as it is for a regular FRA). If $R_{M}$ is high, the payoff is positive. Because rates are high, the cost to you of having the payoff that you receive at time $T_{2}$ rather than time $T_{1}$ is relatively high. If $R_{M}$ is low, the payoff is negative. Because rates are low, the benefit to you of having the payoff you make at time $T_{2}$ rather than time $T_{1}$ is relatively low. Overall you would rather have the payoff at time $T_{1}$. If it is at time $T_{2}$ rather than $T_{1}$, you must be compensated by a reduction in $R_{F}$.$^{3}$
+To understand the reason why the second difference reduces the forward rate, suppose that the payoff of $R_{M}-R_{F}$ is at time $T_{2}$ instead of $T_{1}$ (as it is for a regular FRA). If $R_{M}$ is high, the payoff is positive. Because rates are high, the cost to you of having the payoff that you receive at time $T_{2}$ rather than time $T_{1}$ is relatively high. If $R_{M}$ is low, the payoff is negative. Because rates are low, the benefit to you of having the payoff you make at time $T_{2}$ rather than time $T_{1}$ is relatively low. Overall you would rather have the payoff at time $T_{1}$. If it is at time $T_{2}$ rather than $T_{1}$, you must be compensated by a reduction in $R_{F}$.[^3]
 
 # Convexity Adjustment
 
-Analysts make what is known as a convexity adjustment to account for the total difference between the two rates. One popular adjustment is$^{4}$
+Analysts make what is known as a convexity adjustment to account for the total difference between the two rates. One popular adjustment is[^4]
 
 $$
 Forwardrate=Futuresrate-\frac{1}{2}\sigma^{2}T_{1}T_{2}\tag{6.3}
 $$
 
-where, as above, $T_{1}$ is the time to maturity of the futures contract and $T_{2}$ is the time to the maturity of the rate underlying the futures contract. The variable $\sigma$ is the standard deviation of the change in the short-term interest rate in 1 year. Both rates are expressed with continuous compounding.$^{5}$
+where, as above, $T_{1}$ is the time to maturity of the futures contract and $T_{2}$ is the time to the maturity of the rate underlying the futures contract. The variable $\sigma$ is the standard deviation of the change in the short-term interest rate in 1 year. Both rates are expressed with continuous compounding.[^5]
 
-[^10]: $^{3}$ Quantifying the effect of this type of timing difference on the value of a derivative is discussed further in Chapter 30.
+[^3]: Quantifying the effect of this type of timing difference on the value of a derivative is discussed further in Chapter 30.
 
-[^11]: $^{4}$ See Technical Note 1 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a proof of this.
+[^4]: See Technical Note 1 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a proof of this.
 
-[^12]: $^{5}$ This formula is based on the Ho–Lee interest rate model, which will be discussed in Chapter 31. See T. S. Y. Ho and S.-B. Lee, “Term structure movements and pricing interest rate contingent claims,” Journal of Finance, 41 (December 1986), 1011–29.
+[^5]: This formula is based on the Ho–Lee interest rate model, which will be discussed in Chapter 31. See T. S. Y. Ho and S.-B. Lee, “Term structure movements and pricing interest rate contingent claims,” Journal of Finance, 41 (December 1986), 1011–29.
 
 <!-- page 167 -->
 
@@ -439,7 +439,7 @@ $$
 
 <!-- page 169 -->
 
-This is the duration-based hedge ratio. It is sometimes also called the price sensitivity hedge ratio.$^{6}$ Using it has the effect of making the duration of the entire position zero.
+This is the duration-based hedge ratio. It is sometimes also called the price sensitivity hedge ratio.[^6] Using it has the effect of making the duration of the entire position zero.
 
 When the hedging instrument is a Treasury bond futures contract, the hedger must base $D_{F}$ on an assumption that one particular bond will be delivered. This means that the hedger must estimate which of the available bonds is likely to be cheapest to deliver at the time the hedge is put in place. If, subsequently, the interest rate environment changes so that it looks as though a different bond will be cheapest to deliver, then the hedge has to be adjusted and as a result its performance may be worse than anticipated.
 
@@ -461,7 +461,7 @@ $$
 
 To the nearest whole number, the portfolio manager should short 79 contracts.
 
-[^11]: $^{6}$ For a more detailed discussion of equation (6.5), see R. J. Rendleman, “Duration-Based Hedging with Treasury Bond Futures,” Journal of Fixed Income 9, 1 (June 1999): 84–91.
+[^6]: For a more detailed discussion of equation (6.5), see R. J. Rendleman, “Duration-Based Hedging with Treasury Bond Futures,” Journal of Fixed Income 9, 1 (June 1999): 84–91.
 
 <!-- page 170 -->
 

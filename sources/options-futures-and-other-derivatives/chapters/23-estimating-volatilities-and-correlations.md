@@ -35,13 +35,13 @@ $$
 
 For the purposes of monitoring daily volatility, the formula in equation (23.1) is usually changed in a number of ways:
 
-1. $u_{i}$ is defined as the percentage change in the market variable between the end of day $i-1$ and the end of day $i$, so that:$^{1}$
+1. $u_{i}$ is defined as the percentage change in the market variable between the end of day $i-1$ and the end of day $i$, so that:[^1]
 
 $$
 u_{i}=\frac{S_{i}-S_{i-1}}{S_{i-1}}\tag{23.2}
 $$
 
-2. $\bar{u}$ is assumed to be zero.$^{2}$
+2. $\bar{u}$ is assumed to be zero.[^2]
 
 3. $m-1$ is replaced by $m.^{3}$
 
@@ -51,7 +51,7 @@ $$
 \sigma_{n}^{2}=\frac{1}{m}\sum_{i=1}^{m}u_{n-i}^{2}\tag{23.3}
 $$
 
-where $u_{i}$ is given by equation (23.2).$^{4}$
+where $u_{i}$ is given by equation (23.2).[^4]
 
 # Weighting Schemes
 
@@ -67,13 +67,13 @@ $$
 \sum_{i=1}^{m}\alpha_{i}=1
 $$
 
-$^{1}$ This is consistent with the point made in Section 22.3 about the way that volatility is defined for the purposes of VaR calculations.
+[^1]: This is consistent with the point made in Section 22.3 about the way that volatility is defined for the purposes of VaR calculations.
 
-[^21]: $^{2}$ As explained in Section 22.3, this assumption usually has very little effect on estimates of the variance because the expected change in a variable in one day is very small when compared with the standard deviation of changes.
+[^2]: As explained in Section 22.3, this assumption usually has very little effect on estimates of the variance because the expected change in a variable in one day is very small when compared with the standard deviation of changes.
 
-[^23]: $^{3}$ Replacing $m-1$ by $m$ moves us from an unbiased estimate of the variance to a maximum likelihood estimate. Maximum likelihood estimates are discussed later in the chapter.
+Replacing $m-1$ by $m$ moves us from an unbiased estimate of the variance to a maximum likelihood estimate. Maximum likelihood estimates are discussed later in the chapter.
 
-[^25]: $^{4}$ Note that the $u$'s in this chapter play the same role as the $\Delta x$'s in Chapter 22. Both are daily percentage changes in market variables. In the case of the $u$'s, the subscripts count observations made on different days on the same market variable. In the case of the $\Delta x$'s, they count observations made on the same day on different market variables. The use of subscripts for $\sigma$ is similarly different between the two chapters. In this chapter, the subscripts refer to days; in Chapter 22 they referred to market variables.
+[^4]: Note that the $u$'s in this chapter play the same role as the $\Delta x$'s in Chapter 22. Both are daily percentage changes in market variables. In the case of the $u$'s, the subscripts count observations made on different days on the same market variable. In the case of the $\Delta x$'s, they count observations made on the same day on different market variables. The use of subscripts for $\sigma$ is similarly different between the two chapters. In this chapter, the subscripts refer to days; in Chapter 22 they referred to market variables.
 
 <!-- page 546 -->
 
@@ -89,7 +89,7 @@ $$
 \gamma+\sum_{i=1}^{m}\alpha_{i}=1
 $$
 
-This is known as an ARCH$(m)$ model. It was first suggested by Engle.$^{5}$ The estimate of the variance is based on a long-run average variance and $m$ observations. The older an observation, the less weight it is given. Defining $\omega=\gamma V_{L}$, the model in equation (23.5) can be written
+This is known as an ARCH$(m)$ model. It was first suggested by Engle.[^5] The estimate of the variance is based on a long-run average variance and $m$ observations. The older an observation, the less weight it is given. Defining $\omega=\gamma V_{L}$, the model in equation (23.5) can be written
 
 $$
 \sigma_{n}^{2}=\omega+\sum_{i=1}^{m}\alpha_{i}u_{n-i}^{2}\tag{23.6}
@@ -125,7 +125,7 @@ $$
 \sigma_{n}^{2}=(1-\lambda)(u_{n-1}^{2}+\lambda u_{n-2}^{2}+\lambda^{2}u_{n-3}^{2})+\lambda^{3}\sigma_{n-3}^{2}
 $$
 
-[^19]: $^{5}$ See R. Engle “Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of UK Inflation,” Econometrica, 50 (1982): 987–1008.
+[^5]: See R. Engle “Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of UK Inflation,” Econometrica, 50 (1982): 987–1008.
 
 <!-- page 547 -->
 
@@ -151,15 +151,15 @@ The EWMA approach has the attractive feature that relatively little data need be
 
 The EWMA approach is designed to track changes in the volatility. Suppose there is a big move in the market variable on day $n-1$, so that $u_{n-1}^{2}$ is large. From equation (23.7) this causes the estimate of the current volatility to move upward. The value of $\lambda$ governs how responsive the estimate of the daily volatility is to the most recent daily percentage change. A low value of $\lambda$ leads to a great deal of weight being given to the $u_{n-1}^{2}$ when $\sigma_{n}$ is calculated. In this case, the estimates produced for the volatility on successive days are themselves highly volatile. A high value of $\lambda$ (i.e., a value close to 1.0) produces estimates of the daily volatility that respond relatively slowly to new information provided by the daily percentage change.
 
-The RiskMetrics database, which was originally created by JPMorgan and made publicly available in 1994, used the EWMA model with $\lambda=0.94$ for updating daily volatility estimates. This is because the company found that, across a range of different market variables, this value of $\lambda$ gives forecasts of the variance rate that come closest to the realized variance rate.$^{6}$ The realized variance rate on a particular day was calculated as an equally weighted average of the $u_{i}^{2}$ on the subsequent 25 days (see Problem 23.19).
+The RiskMetrics database, which was originally created by JPMorgan and made publicly available in 1994, used the EWMA model with $\lambda=0.94$ for updating daily volatility estimates. This is because the company found that, across a range of different market variables, this value of $\lambda$ gives forecasts of the variance rate that come closest to the realized variance rate.[^6] The realized variance rate on a particular day was calculated as an equally weighted average of the $u_{i}^{2}$ on the subsequent 25 days (see Problem 23.19).
 
-[^11]: $^{6}$ See JPMorgan, RiskMetrics Monitor, Fourth Quarter, 1995. We will explain an alternative (maximum likelihood) approach to estimating parameters later in the chapter.
+[^6]: See JPMorgan, RiskMetrics Monitor, Fourth Quarter, 1995. We will explain an alternative (maximum likelihood) approach to estimating parameters later in the chapter.
 
 <!-- page 548 -->
 
 # 23.3 THE GARCH(1,1) MODEL
 
-We now move on to discuss what is known as the GARCH(1,1) model, proposed by Bollerslev in 1986.$^{7}$ The difference between the GARCH(1,1) model and the EWMA model is analogous to the difference between equation (23.4) and equation (23.5). In GARCH(1,1), $\sigma_{n}^{2}$ is calculated from a long-run average variance rate, $V_{L}$, as well as from $\sigma_{n-1}$ and $u_{n-1}$. The equation for GARCH(1,1) is
+We now move on to discuss what is known as the GARCH(1,1) model, proposed by Bollerslev in 1986.[^7] The difference between the GARCH(1,1) model and the EWMA model is analogous to the difference between equation (23.4) and equation (23.5). In GARCH(1,1), $\sigma_{n}^{2}$ is calculated from a long-run average variance rate, $V_{L}$, as well as from $\sigma_{n-1}$ and $u_{n-1}$. The equation for GARCH(1,1) is
 
 $$
 \sigma_{n}^{2}=\gamma V_{L}+\alpha u_{n-1}^{2}+\beta\sigma_{n-1}^{2}\tag{23.8}
@@ -173,7 +173,7 @@ $$
 
 The EWMA model is a particular case of GARCH(1,1) where $\gamma=0$, $\alpha=1-\lambda$, and $\beta=\lambda$.
 
-The “(1,1)” in GARCH(1,1) indicates that $\sigma_{n}^{2}$ is based on the most recent observation of $u^{2}$ and the most recent estimate of the variance rate. The more general GARCH$(p,q)$ model calculates $\sigma_{n}^{2}$ from the most recent $p$ observations on $u^{2}$ and the most recent $q$ estimates of the variance rate.$^{8}$ GARCH(1,1) is by far the most popular of the GARCH models.
+The “(1,1)” in GARCH(1,1) indicates that $\sigma_{n}^{2}$ is based on the most recent observation of $u^{2}$ and the most recent estimate of the variance rate. The more general GARCH$(p,q)$ model calculates $\sigma_{n}^{2}$ from the most recent $p$ observations on $u^{2}$ and the most recent $q$ estimates of the variance rate.[^8] GARCH(1,1) is by far the most popular of the GARCH models.
 
 Setting $\omega=\gamma V_{L}$, the GARCH(1,1) model can also be written
 
@@ -193,9 +193,9 @@ $$
 
 This corresponds to $\alpha=0.13$, $\beta=0.86$, and $\omega=0.000002$. Because $\gamma=1-\alpha-\beta$, it follows that $\gamma=0.01$. Because $\omega=\gamma V_{L}$, it follows that $V_{L}=0.0002$. In other words, the long-run average variance per day implied by the model is 0.0002. This corresponds to a volatility of $\sqrt{0.0002}=0.014$, or 1.4%, per day.
 
-[^17]: 7 See T. Bollerslev, “Generalized Autoregressive Conditional Heteroscedasticity,” Journal of Econometrics, 31 (1986): 307-27.
+[^7]: See T. Bollerslev, “Generalized Autoregressive Conditional Heteroscedasticity,” Journal of Econometrics, 31 (1986): 307-27.
 
-[^19]: 8 Other GARCH models have been proposed that incorporate asymmetric news. These models are designed so that $\sigma_{n}$ depends on the sign of $u_{n-1}$. Arguably, the models are more appropriate for equities than GARCH(1,1). As mentioned in Chapter 20, the volatility of an equity's price tends to be inversely related to the price so that a negative $u_{n-1}$ should have a bigger effect on $\sigma_{n}$ than the same positive $u_{n-1}$. For a discussion of models for handling asymmetric news, see D. Nelson, "Conditional Heteroscedasticity and Asset Returns: A New Approach," Econometrica, 59 (1990): 347-70; R. F. Engle and V. Ng, "Measuring and Testing the Impact of News on Volatility," Journal of Finance, 48 (1993): 1749-78.
+[^8]: Other GARCH models have been proposed that incorporate asymmetric news. These models are designed so that $\sigma_{n}$ depends on the sign of $u_{n-1}$. Arguably, the models are more appropriate for equities than GARCH(1,1). As mentioned in Chapter 20, the volatility of an equity's price tends to be inversely related to the price so that a negative $u_{n-1}$ should have a bigger effect on $\sigma_{n}$ than the same positive $u_{n-1}$. For a discussion of models for handling asymmetric news, see D. Nelson, "Conditional Heteroscedasticity and Asset Returns: A New Approach," Econometrica, 59 (1990): 347-70; R. F. Engle and V. Ng, "Measuring and Testing the Impact of News on Volatility," Journal of Finance, 48 (1993): 1749-78.
 
 <!-- page 549 -->
 
@@ -283,7 +283,7 @@ $$
 -m\ln(v)-\sum_{i=1}^{m}\frac{u_{i}^{2}}{v}
 $$
 
-Differentiating this expression with respect to $v$ and setting the resulting equation to zero, we see that the maximum likelihood estimator of $v$ is $^{9}$
+Differentiating this expression with respect to $v$ and setting the resulting equation to zero, we see that the maximum likelihood estimator of $v$ is [^9]
 
 $$
 \frac{1}{m}\sum_{i=1}^{m}u_{i}^{2}
@@ -305,13 +305,13 @@ $$
 
 This is the same as the expression in equation (23.11), except that $v$ is replaced by $v_{i}$. It is necessary to search iteratively to find the parameters in the model that maximize the expression in equation (23.12).
 
-The spreadsheet in Table 23.1 indicates how the calculations could be organized for the GARCH(1,1) model. The table analyzes data on the S&P 500 between July 18, 2005, and August 13, 2010.$^{10}$ The first column in the table records the date. The second column counts the days. The third column shows the S&P 500, $S_{i}$, at the end of day $i$. The fourth column shows the proportional change in the S&P 500 between the end of day $i-1$ and the end of day $i$. This is $u_{i}=(S_{i}-S_{i-1})/S_{i-1}$. The fifth column shows the estimate of the variance rate, $v_{i}=\sigma_{i}^{2}$, for day $i$ made at the end of day $i-1$. On day 3, we start things off by setting the variance equal to $u^{2}$. On subsequent days, equation (23.9) is used. The sixth column tabulates the likelihood measure, $-\ln(v_{i})-u_{i}^{2}/v_{i}$. The values in the fifth and sixth columns are based on the current trial estimates of $\omega$, $\alpha$, and $\beta$. We are interested in choosing $\omega$, $\alpha$, and $\beta$ to maximize the sum of the numbers in the sixth column. This involves an iterative search procedure.$^{11}$
+The spreadsheet in Table 23.1 indicates how the calculations could be organized for the GARCH(1,1) model. The table analyzes data on the S&P 500 between July 18, 2005, and August 13, 2010.[^10] The first column in the table records the date. The second column counts the days. The third column shows the S&P 500, $S_{i}$, at the end of day $i$. The fourth column shows the proportional change in the S&P 500 between the end of day $i-1$ and the end of day $i$. This is $u_{i}=(S_{i}-S_{i-1})/S_{i-1}$. The fifth column shows the estimate of the variance rate, $v_{i}=\sigma_{i}^{2}$, for day $i$ made at the end of day $i-1$. On day 3, we start things off by setting the variance equal to $u^{2}$. On subsequent days, equation (23.9) is used. The sixth column tabulates the likelihood measure, $-\ln(v_{i})-u_{i}^{2}/v_{i}$. The values in the fifth and sixth columns are based on the current trial estimates of $\omega$, $\alpha$, and $\beta$. We are interested in choosing $\omega$, $\alpha$, and $\beta$ to maximize the sum of the numbers in the sixth column. This involves an iterative search procedure.[^11]
 
-[^11]: $^{9}$ This confirms the point made in footnote 3.
+[^9]: This confirms the point made in footnote 3.
 
-[^12]: $^{10}$ The data and calculations can be found at www.rotman.utoronto.ca/~hull/OFOD/GarchExample.
+[^10]: The data and calculations can be found at www.rotman.utoronto.ca/~hull/OFOD/GarchExample.
 
-[^13]: $^{11}$ As discussed later, a general purpose algorithm such as Solver in Microsoft's Excel can be used. Alternatively, a special purpose algorithm, such as Levenberg–Marquardt, can be used. See, e.g., W. H. Press, B. P. Flannery, S. A. Teukolsky, and W. T. Vetterling. Numerical Recipes in C: The Art of Scientific Computing, Cambridge University Press, 1988.
+[^11]: As discussed later, a general purpose algorithm such as Solver in Microsoft's Excel can be used. Alternatively, a special purpose algorithm, such as Levenberg–Marquardt, can be used. See, e.g., W. H. Press, B. P. Flannery, S. A. Teukolsky, and W. T. Vetterling. Numerical Recipes in C: The Art of Scientific Computing, Cambridge University Press, 1988.
 
 <!-- page 552 -->
 
@@ -341,9 +341,9 @@ The long-term volatility is $\sqrt{0.0002075}$, or 1.4404%, per day.
 
 Figures 23.1 and 23.2 show the S&P 500 index and its GARCH(1,1) volatility during the 5-year period covered by the data. Most of the time, the volatility was less than 2% per day, but volatilities as high as 5% per day were experienced during the credit crisis. (Very high volatilities are also indicated by the VIX index—see Section 15.11.)
 
-An alternative approach to estimating parameters in GARCH(1,1), which is sometimes more robust, is known as variance targeting.$^{12}$ This involves setting the long-run average variance rate, $V_{L}$, equal to the sample variance calculated from the data (or to some other value that is believed to be reasonable). The value of $\omega$ then equals $V_{L}(1-\alpha-\beta)$ and only two parameters have to be estimated. For the data in Table 23.1, the sample variance is 0.0002412, which gives a daily volatility of 1.5531%. Setting $V_{L}$ equal to the sample variance, the values of $\alpha$ and $\beta$ that maximize the objective function in equation (23.12) are 0.08445 and 0.9101, respectively. The value of the objective function is 10,228.1941, only marginally below the value of 10,228.2349 obtained using the earlier procedure.
+An alternative approach to estimating parameters in GARCH(1,1), which is sometimes more robust, is known as variance targeting.[^12] This involves setting the long-run average variance rate, $V_{L}$, equal to the sample variance calculated from the data (or to some other value that is believed to be reasonable). The value of $\omega$ then equals $V_{L}(1-\alpha-\beta)$ and only two parameters have to be estimated. For the data in Table 23.1, the sample variance is 0.0002412, which gives a daily volatility of 1.5531%. Setting $V_{L}$ equal to the sample variance, the values of $\alpha$ and $\beta$ that maximize the objective function in equation (23.12) are 0.08445 and 0.9101, respectively. The value of the objective function is 10,228.1941, only marginally below the value of 10,228.2349 obtained using the earlier procedure.
 
-[^13]: $^{12}$ See R. Engle and J. Mezrich, “GARCH for Groups,” Risk, August 1996: 36–40.
+[^12]: See R. Engle and J. Mezrich, “GARCH for Groups,” Risk, August 1996: 36–40.
 
 <!-- page 553 -->
 
@@ -375,11 +375,11 @@ Table 23.2 shows results for the S&P 500 data used above. The first column shows
 
 <table><tr><td>Time lag</td><td>Autocorrelation for $u_{i}^{2}$</td><td>Autocorrelation for $u_{i}^{2}/\sigma_{i}^{2}$</td></tr><tr><td>1</td><td>0.183</td><td>-0.063</td></tr><tr><td>2</td><td>0.385</td><td>-0.004</td></tr><tr><td>3</td><td>0.160</td><td>-0.007</td></tr><tr><td>4</td><td>0.301</td><td>0.022</td></tr><tr><td>5</td><td>0.339</td><td>0.014</td></tr><tr><td>6</td><td>0.308</td><td>-0.011</td></tr><tr><td>7</td><td>0.329</td><td>0.026</td></tr><tr><td>8</td><td>0.207</td><td>0.038</td></tr><tr><td>9</td><td>0.324</td><td>0.041</td></tr><tr><td>10</td><td>0.269</td><td>0.083</td></tr><tr><td>11</td><td>0.431</td><td>-0.007</td></tr><tr><td>12</td><td>0.286</td><td>0.006</td></tr><tr><td>13</td><td>0.224</td><td>0.001</td></tr><tr><td>14</td><td>0.121</td><td>0.017</td></tr><tr><td>15</td><td>0.222</td><td>-0.031</td></tr></table>
 
-[^8]: 13 For a series $x_{i}$, the autocorrelation with a lag of $k$ is the coefficient of correlation between $x_{i}$ and $x_{i+k}$.
+For a series $x_{i}$, the autocorrelation with a lag of $k$ is the coefficient of correlation between $x_{i}$ and $x_{i+k}$.
 
 <!-- page 555 -->
 
-The GARCH model appears to have done a good job in explaining the data. For a more scientific test, we can use what is known as the Ljung–Box statistic.$^{14}$ If a certain series has $m$ observations the Ljung–Box statistic is
+The GARCH model appears to have done a good job in explaining the data. For a more scientific test, we can use what is known as the Ljung–Box statistic.[^14] If a certain series has $m$ observations the Ljung–Box statistic is
 
 $$
 m\sum_{k=1}^{K}w_{k}\eta_{k}^{2}
@@ -435,7 +435,7 @@ $$
 
 This equation forecasts the volatility on day $n+t$ using the information available at the end of day $n-1$. In the EWMA model, $\alpha+\beta=1$ and equation (23.13) shows that the expected future variance rate equals the current variance rate. When $\alpha+\beta<1$, the final term in the equation becomes progressively smaller as $t$ increases. Figure 23.3 shows the expected path followed by the variance rate for situations where the current variance rate is different from $V_{L}$. As mentioned earlier, the variance rate exhibits mean reversion with a reversion level of $V_{L}$ and a reversion rate of $1-\alpha-\beta$. Our forecast of the future
 
-[^22]: $^{14}$ See G. M. Ljung and G. E. P. Box, “On a Measure of Lack of Fit in Time Series Models,” Biometrica, 65 (1978): 297–303.
+[^14]: See G. M. Ljung and G. E. P. Box, “On a Measure of Lack of Fit in Time Series Models,” Biometrica, 65 (1978): 297–303.
 
 <!-- page 556 -->
 
@@ -555,7 +555,7 @@ $$
 E[(X-\mu_{X})(Y-\mu_{Y})]
 $$
 
-where $\mu_{X}$ and $\mu_{Y}$ are the means of $X$ and $Y$, and $E$ denotes the expected value. Although it is easier to develop intuition about the meaning of a correlation than it is for a covariance, it is covariances that are the fundamental variables of our analysis.$^{15}$
+where $\mu_{X}$ and $\mu_{Y}$ are the means of $X$ and $Y$, and $E$ denotes the expected value. Although it is easier to develop intuition about the meaning of a correlation than it is for a covariance, it is covariances that are the fundamental variables of our analysis.[^15]
 Define $x_{i}$ and $y_{i}$ as the percentage changes in $X$ and $Y$ between the end of day $i-1$ and the end of day $i$:
 
 $$
@@ -564,7 +564,7 @@ $$
 
 where $X_{i}$ and $Y_{i}$ are the values of $X$ and $Y$ at the end of day $i$. We also define the
 
-[^13]: ^{15} An analogy here is that variance rates were the fundamental variables for the EWMA and GARCH procedures in the first part of this chapter, even though volatilities are easier to understand.
+[^15]: An analogy here is that variance rates were the fundamental variables for the EWMA and GARCH procedures in the first part of this chapter, even though volatilities are easier to understand.
 
 <!-- page 559 -->
 
@@ -638,7 +638,7 @@ $$
 \text{cov}_{n}=\omega+\alpha x_{n-1}y_{n-1}+\beta\text{cov}_{n-1}
 $$
 
-and the long-term average covariance is $\omega/(1-\alpha-\beta)$. Formulas similar to those in equations (23.13) and (23.14) can be developed for forecasting future covariances and calculating the average covariance during the life of an option.$^{16}$
+and the long-term average covariance is $\omega/(1-\alpha-\beta)$. Formulas similar to those in equations (23.13) and (23.14) can be developed for forecasting future covariances and calculating the average covariance during the life of an option.[^16]
 
 # Consistency Condition for Covariances
 
@@ -661,11 +661,11 @@ $$
 \left[\begin{array}{c c c}{1}&{0}&{0.9}\\ {0}&{1}&{0.9}\\ {0.9}&{0.9}&{1}\end{array}\right]
 $$
 
-The variance of each variable is $1.0$, and so the covariances are also coefficients of correlation. The first variable is highly correlated with the third variable and the second variable is highly correlated with the third variable. However, there is no correlation at all between the first and second variables. This seems strange. When $w$ is set equal to $(1,1,-1)$, the condition in equation (23.17) is not satisfied, proving that the matrix is not positive-semidefinite.$^{17}$
+The variance of each variable is $1.0$, and so the covariances are also coefficients of correlation. The first variable is highly correlated with the third variable and the second variable is highly correlated with the third variable. However, there is no correlation at all between the first and second variables. This seems strange. When $w$ is set equal to $(1,1,-1)$, the condition in equation (23.17) is not satisfied, proving that the matrix is not positive-semidefinite.[^17]
 
-[^14]: $^{16}$ The ideas in this chapter can be extended to multivariate GARCH models, where an entire variance-covariance matrix is updated in a consistent way. For a discussion of alternative approaches, see R. Engle and J. Mezrich, “GARCH for Groups,” Risk, August 1996: 36-40.
+[^16]: The ideas in this chapter can be extended to multivariate GARCH models, where an entire variance-covariance matrix is updated in a consistent way. For a discussion of alternative approaches, see R. Engle and J. Mezrich, “GARCH for Groups,” Risk, August 1996: 36-40.
 
-[^16]: $^{17}$ It can be shown that the condition for a $3\times3$ matrix of correlations to be internally consistent is
+[^17]: It can be shown that the condition for a $3\times3$ matrix of correlations to be internally consistent is
 
 $$
 \rho_{12}^{2}+\rho_{13}^{2}+\rho_{23}^{2}-2\rho_{12}\rho_{13}\rho_{23}\leqslant1
@@ -683,7 +683,7 @@ The correlation matrix that would be calculated on September 25, 2008, by giving
 
 The covariance matrix for the equal-weight case is shown in Table 23.6. From equation (22.3), this matrix gives the variance of the portfolio losses ($000s) as 8,761.833. The standard deviation is the square root of this, or 93.60. The one-day 99% VaR in $000s is therefore $2.33\times93.60=217.757$. This is $217,757$, which compares with $253,385$, calculated using the historical simulation approach in Section 22.2.
 
-Instead of calculating variances and covariances by giving equal weight to all observed returns, we now use the exponentially weighted moving average method with $\lambda=0.94$. This gives the variance–covariance matrix in Table 23.7.$^{18}$ From equation (22.3), the
+Instead of calculating variances and covariances by giving equal weight to all observed returns, we now use the exponentially weighted moving average method with $\lambda=0.94$. This gives the variance–covariance matrix in Table 23.7.[^18] From equation (22.3), the
 
 *Table 23.5 Correlation matrix on September 25, 2008, calculated by giving equal weight to the last 500 daily returns: variable 1 is DJIA; variable 2 is FTSE 100; variable 3 is CAC 40; variable 4 is Nikkei 225.*
 
@@ -693,7 +693,7 @@ Instead of calculating variances and covariances by giving equal weight to all o
 
 <table><tr><td>0.0001227</td><td>0.0000768</td><td>0.0000767</td><td>-0.0000095</td></tr><tr><td>0.0000768</td><td>0.0002010</td><td>0.0001817</td><td>0.0000394</td></tr><tr><td>0.0000767</td><td>0.0001817</td><td>0.0001950</td><td>0.0000407</td></tr><tr><td>-0.0000095</td><td>0.0000394</td><td>0.0000407</td><td>0.0001909</td></tr></table>
 
-[^9]: $^{18}$ In the EWMA calculations, the variance was initially set equal to the population variance. This is an alternative to setting it equal to the first squared return as in Table 23.1. The two approaches give similar final variances, and the final variance is all we are interested in.
+[^18]: In the EWMA calculations, the variance was initially set equal to the population variance. This is an alternative to setting it equal to the first squared return as in Table 23.1. The two approaches give similar final variances, and the final variance is all we are interested in.
 
 <!-- page 562 -->
 
@@ -707,7 +707,7 @@ $$
 2.33\times202.474=471.025
 $$
 
-This is $471,025, over twice as high as the value given when returns are equally weighted. Tables 23.8 and 23.9 show the reasons. The standard deviation of a portfolio consisting of long positions in securities increases with the standard deviations of security returns and also with the correlations between security returns. Table 23.8 shows that the estimated daily standard deviations are much higher when EWMA is used than when data are equally weighted. This is because volatilities were much higher during the period immediately preceding September 25, 2008, than during the rest of the 500 days covered by the data. Comparing Table 23.9 with Table 23.5, we see that correlations had also increased.$^{19}$
+This is $471,025, over twice as high as the value given when returns are equally weighted. Tables 23.8 and 23.9 show the reasons. The standard deviation of a portfolio consisting of long positions in securities increases with the standard deviations of security returns and also with the correlations between security returns. Table 23.8 shows that the estimated daily standard deviations are much higher when EWMA is used than when data are equally weighted. This is because volatilities were much higher during the period immediately preceding September 25, 2008, than during the rest of the 500 days covered by the data. Comparing Table 23.9 with Table 23.5, we see that correlations had also increased.[^19]
 
 *Table 23.8 Volatilities (% per day) using equal weighting and EWMA.*
 
@@ -717,7 +717,7 @@ This is $471,025, over twice as high as the value given when returns are equally
 
 <table><tr><td>1</td><td>0.611</td><td>0.629</td><td>-0.113</td></tr><tr><td>0.611</td><td>1</td><td>0.971</td><td>0.409</td></tr><tr><td>0.629</td><td>0.971</td><td>1</td><td>0.342</td></tr><tr><td>-0.113</td><td>0.409</td><td>0.342</td><td>1</td></tr></table>
 
-[^10]: $^{19}$ This is an example of the phenomenon that correlations tend to increase in adverse market conditions.
+[^19]: This is an example of the phenomenon that correlations tend to increase in adverse market conditions.
 
 <!-- page 563 -->
 

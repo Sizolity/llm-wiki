@@ -164,7 +164,7 @@ $$
 
 The difference between this put-call parity relationship and the one for a non-dividend-paying stock in equation (11.6) is that the stock price, $S_{0}$, is replaced by the discounted futures price, $F_{0}e^{-rT}$.
 
-[^18]: $^{1}$ This analysis assumes that a futures contract is like a forward contract and settled at the end of its life rather than on a day-to-day basis.
+This analysis assumes that a futures contract is like a forward contract and settled at the end of its life rather than on a day-to-day basis.
 
 <!-- page 411 -->
 
@@ -235,7 +235,7 @@ price is always higher than the lower bound for the corresponding European optio
 
 This section examines, more formally than in Chapter 13, how binomial trees can be used to price futures options. A key difference between futures options and stock options is that there are no up-front costs when a futures contract is entered into.
 
-Suppose that the current futures price is $30$ and that it will move either up to $33$ or down to $28$ over the next month. We consider a one-month call option on the futures with a strike price of $29$ and ignore daily settlement. The situation is as indicated in Figure 18.1. If the futures price proves to be $33$, the payoff from the option is $4$ and the value of the futures contract is $3$. If the futures price proves to be $28$, the payoff from the option is zero and the value of the futures contract is $-2$.$^{2}$
+Suppose that the current futures price is $30$ and that it will move either up to $33$ or down to $28$ over the next month. We consider a one-month call option on the futures with a strike price of $29$ and ignore daily settlement. The situation is as indicated in Figure 18.1. If the futures price proves to be $33$, the payoff from the option is $4$ and the value of the futures contract is $3$. If the futures price proves to be $28$, the payoff from the option is zero and the value of the futures contract is $-2$.[^2]
 
 To set up a riskless hedge, we consider a portfolio consisting of a short position in one options contract and a long position in $\Delta$ futures contracts. If the futures price moves up to 33, the value of the portfolio is $3\Delta-4$; if it moves down to 28, the value of the portfolio is $-2\Delta$. The portfolio is riskless when these are the same, that is, when
 
@@ -259,7 +259,7 @@ The portfolio consists of one short option and $\Delta$ futures contracts. Becau
 
 ![](../images/a2940dff98ba18bec1bc034b.png)
 
-[^13]: $^{2}$ There is an approximation here in that the gain or loss on the futures contract is not realized at time $T$. It is realized day by day between time $0$ and time $T$. However, as the length of the time step in a multistep binomial tree becomes shorter, the approximation becomes better.
+[^2]: There is an approximation here in that the gain or loss on the futures contract is not realized at time $T$. It is realized day by day between time $0$ and time $T$. However, as the length of the time step in a multistep binomial tree becomes shorter, the approximation becomes better.
 
 <!-- page 413 -->
 
@@ -370,7 +370,7 @@ for any time $T$.
 
 <!-- page 415 -->
 
-The drift of the futures price in a risk-neutral world is therefore zero. From equation (17.7), the futures price behaves like a stock providing a dividend yield $q$ equal to $r$. This result is a very general one. It is true for all futures prices and does not depend on any assumptions about interest rates, volatilities, etc.$^{3}$
+The drift of the futures price in a risk-neutral world is therefore zero. From equation (17.7), the futures price behaves like a stock providing a dividend yield $q$ equal to $r$. This result is a very general one. It is true for all futures prices and does not depend on any assumptions about interest rates, volatilities, etc.[^3]
 
 The usual assumption made for the process followed by a futures price $F$ in the risk-neutral world is
 
@@ -382,7 +382,7 @@ where $\sigma$ is a constant.
 
 # Differential Equation
 
-For another way of seeing that a futures price behaves like a stock paying a dividend yield at rate $q$, we can derive the differential equation satisfied by a derivative dependent on a futures price in the same way as we derived the differential equation for a derivative dependent on a non-dividend-paying stock in Section 15.6. This is$^{4}$
+For another way of seeing that a futures price behaves like a stock paying a dividend yield at rate $q$, we can derive the differential equation satisfied by a derivative dependent on a futures price in the same way as we derived the differential equation for a derivative dependent on a non-dividend-paying stock in Section 15.6. This is[^4]
 
 $$
 \frac{\partial f}{\partial t}+\frac{1}{2}\frac{\partial^{2}f}{\partial F^{2}}\sigma^{2}F^{2}=rf\tag{18.8}
@@ -392,7 +392,7 @@ It has the same form as equation (17.6) with $q$ set equal to $r$. This confirms
 
 # 18.8 BLACK'S MODEL FOR VALUING FUTURES OPTIONS
 
-European futures options can be valued by extending the results we have produced. Fischer Black was the first to show this in a paper published in 1976.$^{5}$ Assuming that the futures price follows the (lognormal) process in equation (18.7), the European call price $c$ and the European put price $p$ for a futures option are given by equations (17.4) and (17.5) with $S_{0}$ replaced by $F_{0}$ and $q=r$:
+European futures options can be valued by extending the results we have produced. Fischer Black was the first to show this in a paper published in 1976.[^5] Assuming that the futures price follows the (lognormal) process in equation (18.7), the European call price $c$ and the European put price $p$ for a futures option are given by equations (17.4) and (17.5) with $S_{0}$ replaced by $F_{0}$ and $q=r$:
 
 $$
 c=e^{-rT}[F_{0}N(d_{1})-KN(d_{2})]\tag{18.9}
@@ -414,11 +414,11 @@ $$
 
 and $\sigma$ is the volatility of the futures price. When the cost of carry and the convenience
 
-[^20]: ³ As we will discover in Chapter 28, a more precise statement of the result is: “A futures price has zero drift in the traditional risk-neutral world where the numeraire is the money market account.” A zero-drift stochastic process is known as a martingale. A forward price is a martingale in a different risk-neutral world. This is one where the numeraire is a zero-coupon bond maturing at time $T$.
+[^3]: As we will discover in Chapter 28, a more precise statement of the result is: “A futures price has zero drift in the traditional risk-neutral world where the numeraire is the money market account.” A zero-drift stochastic process is known as a martingale. A forward price is a martingale in a different risk-neutral world. This is one where the numeraire is a zero-coupon bond maturing at time $T$.
 
-[^21]: $^{4}$ See Technical Note 7 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a proof of this.
+[^4]: See Technical Note 7 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a proof of this.
 
-[^22]: $^{5}$ See F. Black, “The Pricing of Commodity Contracts,” Journal of Financial Economics, 3 (March 1976): 167–79.
+[^5]: See F. Black, “The Pricing of Commodity Contracts,” Journal of Financial Economics, 3 (March 1976): 167–79.
 
 <!-- page 416 -->
 
@@ -484,7 +484,7 @@ When considering stock indices in Section 17.4, we explained that put–call par
 
 Traded futures options are in practice usually American. Assuming that the risk-free rate of interest, $r$, is positive, there is always some chance that it will be optimal to exercise an American futures option early. American futures options are therefore worth more than their European counterparts.
 
-It is not generally true that an American futures option is worth the same as the corresponding American spot option when the futures and options contracts have the same maturity.$^{6}$ Suppose, for example, that there is a normal market with futures prices consistently higher than spot prices prior to maturity. An American call futures option must be worth more than the corresponding American spot call option. The reason is that in some situations the futures option will be exercised early, in which case it will provide a greater profit to the holder. Similarly, an American put futures option must be worth less than the corresponding American spot put option. If there is an inverted market with futures prices consistently lower than spot prices, the reverse must be true. American call futures options are worth less than the corresponding American spot call option, whereas American put futures options are worth more than the corresponding American spot put option.
+It is not generally true that an American futures option is worth the same as the corresponding American spot option when the futures and options contracts have the same maturity.[^6] Suppose, for example, that there is a normal market with futures prices consistently higher than spot prices prior to maturity. An American call futures option must be worth more than the corresponding American spot call option. The reason is that in some situations the futures option will be exercised early, in which case it will provide a greater profit to the holder. Similarly, an American put futures option must be worth less than the corresponding American spot put option. If there is an inverted market with futures prices consistently lower than spot prices, the reverse must be true. American call futures options are worth less than the corresponding American spot call option, whereas American put futures options are worth more than the corresponding American spot put option.
 
 The differences just described between American futures options and American spot options hold true when the futures contract expires later than the options contract as well as when the two expire at the same time. In fact, the later the futures contract expires the greater the differences tend to be.
 
@@ -492,11 +492,11 @@ The differences just described between American futures options and American spo
 
 Some exchanges, particularly those in Europe, trade what are termed futures-style options. These are futures contracts on the payoff from an option. Normally a trader who buys (sells) an option, whether on the spot price of an asset or on the futures price of an asset, pays (receives) cash up front. By contrast, traders who buy or sell a futures-style option post margin in the same way that they do on a regular futures contract (see Chapter 2). The contract is settled daily as with any other futures contract and the final settlement price is the payoff from the option. Just as a futures contract is a bet on what
 
-[^8]: $^{6}$ The spot option “corresponding” to a futures option is defined here as one with the same strike price and the same expiration date.
+[^6]: The spot option “corresponding” to a futures option is defined here as one with the same strike price and the same expiration date.
 
 <!-- page 418 -->
 
-the future price of an asset will be, a futures-style option is a bet on what the payoff from an option will be.$^{7}$ If interest rates are constant, the futures price in a futures-style option is the same as the forward price in a forward contract on the option payoff. This shows that the futures price for a futures-style option is the price that would be paid for the option if payment were made in arrears. It is therefore the value of a regular option compounded forward at the risk-free rate.
+the future price of an asset will be, a futures-style option is a bet on what the payoff from an option will be.[^7] If interest rates are constant, the futures price in a futures-style option is the same as the forward price in a forward contract on the option payoff. This shows that the futures price for a futures-style option is the price that would be paid for the option if payment were made in arrears. It is therefore the value of a regular option compounded forward at the risk-free rate.
 
 Black's model in equations (18.9) and (18.10) gives the price of a regular European option on an asset in terms of the futures (or forward) price $F_{0}$ for a contract maturing at the same time as the option. The futures price in a call futures-style option is therefore
 
@@ -526,7 +526,7 @@ Futures options require delivery of the underlying futures contract on exercise.
 
 A futures price behaves in the same way as a stock that provides a dividend yield equal to the risk-free rate, $r$. This means that the results produced in Chapter 17 for options on a stock paying a dividend yield apply to futures options if we replace the stock price by the futures price and set the dividend yield equal to the risk-free interest
 
-[^12]: $^{7}$ For a more detailed discussion of futures-style options, see D. Lieu, “Option Pricing with Futures-Style Margining,” Journal of Futures Markets, 10, 4 (1990), 327–38. For pricing when interest rates are stochastic, see R.-R. Chen and L. Scott, “Pricing Interest Rate Futures Options with Futures-Style Margining.” Journal of Futures Markets, 13, 1 (1993) 15–22).
+[^7]: For a more detailed discussion of futures-style options, see D. Lieu, “Option Pricing with Futures-Style Margining,” Journal of Futures Markets, 10, 4 (1990), 327–38. For pricing when interest rates are stochastic, see R.-R. Chen and L. Scott, “Pricing Interest Rate Futures Options with Futures-Style Margining.” Journal of Futures Markets, 13, 1 (1993) 15–22).
 
 <!-- page 419 -->
 

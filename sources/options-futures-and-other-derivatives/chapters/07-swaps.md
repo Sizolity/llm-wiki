@@ -46,7 +46,7 @@ The first exchange of payments would take place on September 5, 2014, 6 months a
 
 <!-- page 177 -->
 
-LIBOR rate on March 5, 2014, is 4.2%. Intel pays Microsoft $0.5\times0.042\times$ $100 = $2.1 million.$^{1}$ Note that there is no uncertainty about this first exchange of payments because it is determined by the LIBOR rate at the time the swap begins.
+LIBOR rate on March 5, 2014, is 4.2%. Intel pays Microsoft $0.5\times0.042\times$ $100 = $2.1 million.[^1] Note that there is no uncertainty about this first exchange of payments because it is determined by the LIBOR rate at the time the swap begins.
 
 The second exchange of payments would take place on March 5, 2015, a year after the initiation of the agreement. Microsoft would pay $2.5 million to Intel. Intel would pay interest on the $100 million principal to Microsoft at the 6-month LIBOR rate prevailing 6 months prior to March 5, 2015—that is, on September 5, 2014. Suppose that the 6-month LIBOR rate on September 5, 2014, proves to be 4.8%. Intel pays $0.5 \times 0.048 \times \$100 = \$2.4 million$ to Microsoft.
 
@@ -60,7 +60,7 @@ If the notional principal were exchanged at the end of the life of the swap, the
 
 <table><tr><td>Date</td><td>Six-month LIBOR rate (%)</td><td>Floating cash flow received</td><td>Fixed cash flow paid</td><td>Net cash flow</td></tr><tr><td>Mar. 5, 2014</td><td>4.20</td><td></td><td></td><td></td></tr><tr><td>Sept. 5, 2014</td><td>4.80</td><td>+2.10</td><td>-2.50</td><td>-0.40</td></tr><tr><td>Mar. 5, 2015</td><td>5.30</td><td>+2.40</td><td>-2.50</td><td>-0.10</td></tr><tr><td>Sept. 5, 2015</td><td>5.50</td><td>+2.65</td><td>-2.50</td><td>+0.15</td></tr><tr><td>Mar. 5, 2016</td><td>5.60</td><td>+2.75</td><td>-2.50</td><td>+0.25</td></tr><tr><td>Sept. 5, 2016</td><td>5.90</td><td>+2.80</td><td>-2.50</td><td>+0.30</td></tr><tr><td>Mar. 5, 2017</td><td></td><td>+2.95</td><td>-2.50</td><td>+0.45</td></tr></table>
 
-[^8]: $^{1}$ The calculations here are simplified in that they ignore day count conventions. This point is discussed in more detail later in the chapter.
+[^1]: The calculations here are simplified in that they ignore day count conventions. This point is discussed in more detail later in the chapter.
 
 <!-- page 178 -->
 
@@ -158,7 +158,7 @@ In practice, it is unlikely that two companies will contact a financial institut
 
 <table><tr><td>Maturity (years)</td><td>Bid</td><td>Offer</td><td>Swap rate</td></tr><tr><td>2</td><td>6.03</td><td>6.06</td><td>6.045</td></tr><tr><td>3</td><td>6.21</td><td>6.24</td><td>6.225</td></tr><tr><td>4</td><td>6.35</td><td>6.39</td><td>6.370</td></tr><tr><td>5</td><td>6.47</td><td>6.51</td><td>6.490</td></tr><tr><td>7</td><td>6.65</td><td>6.68</td><td>6.665</td></tr><tr><td>10</td><td>6.83</td><td>6.87</td><td>6.850</td></tr></table>
 
-reason, many large financial institutions act as market makers for swaps. This means that they are prepared to enter into a swap without having an offsetting swap with another counterparty.$^{2}$ Market makers must carefully quantify and hedge the risks they are taking. Bonds, forward rate agreements, and interest rate futures are examples of the instruments that can be used for hedging by swap market makers. Table 7.3 shows quotes for plain vanilla US dollar swaps that might be posted by a market maker.$^{3}$ As mentioned earlier, the bid—offer spread is 3 to 4 basis points. The average of the bid and offer fixed rates is known as the swap rate. This is shown in the final column of Table 7.3.
+reason, many large financial institutions act as market makers for swaps. This means that they are prepared to enter into a swap without having an offsetting swap with another counterparty.[^2] Market makers must carefully quantify and hedge the risks they are taking. Bonds, forward rate agreements, and interest rate futures are examples of the instruments that can be used for hedging by swap market makers. Table 7.3 shows quotes for plain vanilla US dollar swaps that might be posted by a market maker.[^3] As mentioned earlier, the bid—offer spread is 3 to 4 basis points. The average of the bid and offer fixed rates is known as the swap rate. This is shown in the final column of Table 7.3.
 
 Consider a new swap where the fixed rate equals the current swap rate. We can reasonably assume that the value of this swap is zero. (Why else would a market maker choose bid—offer quotes centered on the swap rate?) In Table 7.2 we saw that a swap can be characterized as the difference between a fixed-rate bond and a floating-rate bond. Define:
 
@@ -178,9 +178,9 @@ We will use this result later in the chapter when discussing the determination o
 
 We discussed day count conventions in Section 6.1. The day count conventions affect payments on a swap, and some of the numbers calculated in the examples we have given do not exactly reflect these day count conventions. Consider, for example, the 6-month LIBOR payments in Table 7.1. Because it is a US money market rate, 6-month LIBOR
 
-[^12]: $^{2}$ This is sometimes referred to as warehousing swaps.
+[^2]: This is sometimes referred to as warehousing swaps.
 
-[^13]: $^{3}$ The standard swap in the United States is one where fixed payments made every 6 months are exchanged for floating LIBOR payments made every 3 months. In Table 7.1 we assumed that fixed and floating payments are exchanged every 6 months.
+[^3]: The standard swap in the United States is one where fixed payments made every 6 months are exchanged for floating LIBOR payments made every 3 months. In Table 7.1 we assumed that fixed and floating payments are exchanged every 6 months.
 
 <!-- page 182 -->
 
@@ -200,13 +200,13 @@ For clarity of exposition, we will ignore day count issues in the calculations i
 
 A confirmation is the legal agreement underlying a swap and is signed by representatives of the two parties. The drafting of confirmations has been facilitated by the work of the International Swaps and Derivatives Association (ISDA; www.isda.org) in New York. This organization has produced a number of Master Agreements that consist of clauses defining in some detail the terminology used in swap agreements, what happens in the event of default by either side, and so on. Master Agreements cover all outstanding transactions between two parties. In Business Snapshot 7.1, we show a possible extract from the confirmation for the swap shown in Figure 7.4 between Microsoft and a financial institution (assumed here to be Goldman Sachs). The full confirmation might state that the provisions of an ISDA Master Agreement apply.
 
-The confirmation specifies that the following business day convention is to be used and that the US calendar determines which days are business days and which days are holidays. This means that, if a payment date falls on a weekend or a US holiday, the payment is made on the next business day.$^{4}$ March 5, 2016, is a Saturday. The payment scheduled for that day will therefore take place on March 7, 2016.
+The confirmation specifies that the following business day convention is to be used and that the US calendar determines which days are business days and which days are holidays. This means that, if a payment date falls on a weekend or a US holiday, the payment is made on the next business day.[^4] March 5, 2016, is a Saturday. The payment scheduled for that day will therefore take place on March 7, 2016.
 
 # 7.4 THE COMPARATIVE-ADVANTAGE ARGUMENT
 
 An explanation commonly put forward to explain the popularity of swaps concerns comparative advantage. Consider the use of an interest rate swap to transform a liability. Some companies, it is argued, have a comparative advantage when borrowing
 
-[^11]: 4 Another business day convention that is sometimes specified is the modified following business day convention, which is the same as the following business day convention except that, when the next business day falls in a different month from the specified day, the payment is made on the immediately preceding business day. Preceding and modified preceding business day conventions are defined analogously.
+[^4]: Another business day convention that is sometimes specified is the modified following business day convention, which is the same as the following business day convention except that, when the next business day falls in a different month from the specified day, the payment is made on the immediately preceding business day. Preceding and modified preceding business day conventions are defined analogously.
 
 <!-- page 183 -->
 
@@ -216,19 +216,19 @@ An explanation commonly put forward to explain the popularity of swaps concerns 
 
 in fixed-rate markets, whereas other companies have a comparative advantage when borrowing in floating-rate markets. To obtain a new loan, it makes sense for a company to go to the market where it has a comparative advantage. As a result, the company may borrow fixed when it wants floating, or borrow floating when it wants fixed. The swap is used to transform a fixed-rate loan into a floating-rate loan, and vice versa.
 
-Suppose that two companies, AAACorp and BBBCorp, both wish to borrow $10 million for 5 years and have been offered the rates shown in Table 7.4. AAACorp has a AAA credit rating; BBBCorp has a BBB credit rating.$^{5}$ We assume that BBBCorp
+Suppose that two companies, AAACorp and BBBCorp, both wish to borrow $10 million for 5 years and have been offered the rates shown in Table 7.4. AAACorp has a AAA credit rating; BBBCorp has a BBB credit rating.[^5] We assume that BBBCorp
 
 *Table 7.4 Borrowing rates that provide a basis for the comparative-advantage argument.*
 
 <table><tr><td></td><td>Fixed</td><td>Floating</td></tr><tr><td>AAACorp</td><td>4.0%</td><td>6-month LIBOR - 0.1%</td></tr><tr><td>BBBCorp</td><td>5.2%</td><td>6-month LIBOR + 0.6%</td></tr></table>
 
-[^6]: $^{5}$ The credit ratings assigned to companies by S&P and Fitch (in order of decreasing creditworthiness) are AAA, AA, A, BBB, BB, B, CCC, CC, and C. The corresponding ratings assigned by Moody’s are Aaa, Aa, A, Baa, Ba, B, Caa, Ca, and C, respectively.
+[^5]: The credit ratings assigned to companies by S&P and Fitch (in order of decreasing creditworthiness) are AAA, AA, A, BBB, BB, B, CCC, CC, and C. The corresponding ratings assigned by Moody’s are Aaa, Aa, A, Baa, Ba, B, Caa, Ca, and C, respectively.
 
 <!-- page 184 -->
 
 wants to borrow at a fixed rate of interest, whereas AAACorp wants to borrow at a floating rate of interest linked to 6-month LIBOR. Because it has a worse credit rating than AAACorp, BBBCorp pays a higher rate of interest than AAACorp in both fixed and floating markets.
 
-A key feature of the rates offered to AAACorp and BBBCorp is that the difference between the two fixed rates is greater than the difference between the two floating rates. BBBCorp pays 1.2% more than AAACorp in fixed-rate markets and only 0.7% more than AAACorp in floating-rate markets. BBBCorp appears to have a comparative advantage in floating-rate markets, whereas AAACorp appears to have a comparative advantage in fixed-rate markets.$^{6}$ It is this apparent anomaly that can lead to a swap being negotiated. AAACorp borrows fixed-rate funds at 4% per annum. BBBCorp borrows floating-rate funds at LIBOR plus 0.6% per annum. They then enter into a swap agreement to ensure that AAACorp ends up with floating-rate funds and BBBCorp ends up with fixed-rate funds.
+A key feature of the rates offered to AAACorp and BBBCorp is that the difference between the two fixed rates is greater than the difference between the two floating rates. BBBCorp pays 1.2% more than AAACorp in fixed-rate markets and only 0.7% more than AAACorp in floating-rate markets. BBBCorp appears to have a comparative advantage in floating-rate markets, whereas AAACorp appears to have a comparative advantage in fixed-rate markets.[^6] It is this apparent anomaly that can lead to a swap being negotiated. AAACorp borrows fixed-rate funds at 4% per annum. BBBCorp borrows floating-rate funds at LIBOR plus 0.6% per annum. They then enter into a swap agreement to ensure that AAACorp ends up with floating-rate funds and BBBCorp ends up with fixed-rate funds.
 
 To understand how this swap might work, we first assume that AAACorp and BBBCorp get in touch with each other directly. The sort of swap they might negotiate is shown in Figure 7.6. This is similar to our example in Figure 7.2. AAACorp agrees to pay BBBCorp interest at 6-month LIBOR on $10 million. In return, BBBCorp agrees to pay AAACorp interest at a fixed rate of 4.35% per annum on $10 million.
 
@@ -254,7 +254,7 @@ The net effect of the three cash flows is that BBBCorp pays 4.95% per annum. Thi
 
 ![](../images/f3dea331bd0c0b3fafdd9a4b.png)
 
-[^14]: $^{6}$ Note that BBBCorp’s comparative advantage in floating-rate markets does not imply that BBBCorp pays less than AAACorp in this market. It means that the extra amount that BBBCorp pays over the amount paid by AAACorp is less in this market. One of my students summarized the situation as follows: “AAACorp pays more less in fixed-rate markets; BBBCorp pays less more in floating-rate markets.”
+[^6]: Note that BBBCorp’s comparative advantage in floating-rate markets does not imply that BBBCorp pays less than AAACorp in this market. It means that the extra amount that BBBCorp pays over the amount paid by AAACorp is less in this market. One of my students summarized the situation as follows: “AAACorp pays more less in fixed-rate markets; BBBCorp pays less more in floating-rate markets.”
 
 <!-- page 185 -->
 
@@ -270,11 +270,11 @@ If AAACorp and BBBCorp did not deal directly with each other and used a financia
 
 The comparative-advantage argument we have just outlined for explaining the attractiveness of interest rate swaps is open to question. Why in Table 7.4 should the spreads between the rates offered to AAACorp and BBBCorp be different in fixed and floating markets? Now that the interest rate swap market has been in existence for a long time, we might reasonably expect these types of differences to have been arbitrated away.
 
-The reason that spread differentials appear to exist is due to the nature of the contracts available to companies in fixed and floating markets. The 4.0% and 5.2% rates available to AAACorp and BBBCorp in fixed-rate markets are 5-year rates (e.g., the rates at which the companies can issue 5-year fixed-rate bonds). The LIBOR - 0.1% and LIBOR + 0.6% rates available to AAACorp and BBBCorp in floating-rate markets are 6-month rates. In the floating-rate market, the lender usually has the opportunity to review the floating rates every 6 months. If the creditworthiness of AAACorp or BBBCorp has declined, the lender has the option of increasing the spread over LIBOR that is charged. In extreme circumstances, the lender can refuse to roll over the loan at all. The providers of fixed-rate financing do not have the option to change the terms of the loan in this way.$^{7}$
+The reason that spread differentials appear to exist is due to the nature of the contracts available to companies in fixed and floating markets. The 4.0% and 5.2% rates available to AAACorp and BBBCorp in fixed-rate markets are 5-year rates (e.g., the rates at which the companies can issue 5-year fixed-rate bonds). The LIBOR - 0.1% and LIBOR + 0.6% rates available to AAACorp and BBBCorp in floating-rate markets are 6-month rates. In the floating-rate market, the lender usually has the opportunity to review the floating rates every 6 months. If the creditworthiness of AAACorp or BBBCorp has declined, the lender has the option of increasing the spread over LIBOR that is charged. In extreme circumstances, the lender can refuse to roll over the loan at all. The providers of fixed-rate financing do not have the option to change the terms of the loan in this way.[^7]
 
 The spreads between the rates offered to AAACorp and BBBCorp are a reflection of the extent to which BBBCorp is more likely than AAACorp to default. During the next 6 months, there is very little chance that either AAACorp or BBBCorp will default. As we look further ahead, the probability of a default by a company with a relatively low
 
-[^8]: $^{7}$ If the floating-rate loans are structured so that the spread over LIBOR is guaranteed in advance regardless of changes in credit rating, the spread differentials disappear.
+[^7]: If the floating-rate loans are structured so that the spread over LIBOR is guaranteed in advance regardless of changes in credit rating, the spread differentials disappear.
 
 <!-- page 186 -->
 
@@ -297,9 +297,9 @@ Like LIBOR rates, swap rates are not risk-free lending rates. However, they are 
 This shows that the 5-year swap rate is an interest rate with a credit risk corresponding to the situation where 10 consecutive 6-month LIBOR loans to AA companies are made. Similarly the 7-year swap rate is an interest rate with a credit risk corresponding to the situation where 14 consecutive 6-month LIBOR loans to AA companies are made. Swap rates of other maturities can be interpreted analogously.
 
 Note that 5-year swap rates are less than 5-year AA borrowing rates. It is much more attractive to lend money for successive 6-month periods to borrowers who are always AA at the beginning of the periods than to lend it to one borrower for the whole 5 years when all we can be sure of is that the borrower is AA at the beginning of the 5 years.
-In discussing the above points, Collin-Dufesne and Solnik refer to swap rates as “continually refreshed” LIBOR rates.$^{8}$
+In discussing the above points, Collin-Dufesne and Solnik refer to swap rates as “continually refreshed” LIBOR rates.[^8]
 
-[^10]: 8 See P. Collin-Dufesne and B. Solnik, “On the Term Structure of Default Premia in the Swap and Libor Market,” Journal of Finance, 56, 3 (June 2001).
+[^8]: See P. Collin-Dufesne and B. Solnik, “On the Term Structure of Default Premia in the Swap and Libor Market,” Journal of Finance, 56, 3 (June 2001).
 
 <!-- page 187 -->
 
@@ -327,9 +327,9 @@ Solving this, we obtain $R=4.953\%$. (Note that this calculation does not take d
 
 We now move on to discuss the valuation of interest rate swaps. An interest rate swap is worth close to zero when it is first initiated. After it has been in existence for some time, its value may be positive or negative. There are two valuation approaches when
 
-[^11]: $^{9}$ The same is of course true of a newly issued bond that pays 1-month, 3-month, or 12-month LIBOR.
+The same is of course true of a newly issued bond that pays 1-month, 3-month, or 12-month LIBOR.
 
-[^12]: 9 The same is of course true of a newly issued bond that pays 1-month, 3-month, or 12-month LIBOR.
+The same is of course true of a newly issued bond that pays 1-month, 3-month, or 12-month LIBOR.
 10 Analysts frequently interpolate between swap rates before calculating the zero curve, so that they have swap rates for maturities at 6-month intervals. For example, for the data in Table 7.3 the 2.5-year swap rate would be assumed to be 6.135%; the 7.5-year swap rate would be assumed to be 6.696%; and so on.
 
 <!-- page 188 -->
@@ -512,7 +512,7 @@ net gain of 0.2% per annum. As predicted, the total gain to all parties is 1.6% 
 
 Each year the financial institution makes a gain of USD 234,000 (=1.3% of 18 million) and incurs a loss of AUD 220,000 (=1.1% of 20 million). The financial institution can avoid any foreign exchange risk by buying AUD 220,000 per annum in the forward market for each year of the life of the swap, thus locking in a net gain in USD.
 
-It is possible to redesign the swap so that the financial institution makes a 0.2% spread in USD. Figures 7.12 and 7.13 present two alternatives. These alternatives are unlikely to be used in practice because they do not lead to General Electric and Qantas being free of foreign exchange risk.$^{11}$ In Figure 7.12, Qantas bears some foreign exchange risk because it pays 1.1% per annum in AUD and pays 5.2% per annum in USD. In Figure 7.13, General Electric bears some foreign exchange risk because it receives 1.1% per annum in USD and pays 8% per annum in AUD.
+It is possible to redesign the swap so that the financial institution makes a 0.2% spread in USD. Figures 7.12 and 7.13 present two alternatives. These alternatives are unlikely to be used in practice because they do not lead to General Electric and Qantas being free of foreign exchange risk.[^11] In Figure 7.12, Qantas bears some foreign exchange risk because it pays 1.1% per annum in AUD and pays 5.2% per annum in USD. In Figure 7.13, General Electric bears some foreign exchange risk because it receives 1.1% per annum in USD and pays 8% per annum in AUD.
 
 # 7.10 VALUATION OF FIXED-FOR-FIXED CURRENCY SWAPS
 
@@ -532,7 +532,7 @@ where $B_{F}$ is the value, measured in the foreign currency, of the bond define
 
 ![](../images/fd3c2dd2d22e5090f7f00b64.png)
 
-[^14]: $^{11}$ Usually it makes sense for the financial institution to bear the foreign exchange risk, because it is in the best position to hedge the risk.
+[^11]: Usually it makes sense for the financial institution to bear the foreign exchange risk, because it is in the best position to hedge the risk.
 
 <!-- page 196 -->
 

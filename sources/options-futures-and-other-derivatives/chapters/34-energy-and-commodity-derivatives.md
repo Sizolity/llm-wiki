@@ -70,13 +70,13 @@ Natural gas is a popular source of energy for heating buildings. It is also used
 
 # Electricity
 
-Electricity is an unusual commodity because it cannot easily be stored.$^{1}$ The maximum supply of electricity in a region at any moment is determined by the maximum capacity of all the electricity-producing plants in the region. In the United States there are 140 regions known as control areas. Demand and supply are first matched within a control area, and any excess power is sold to other control areas. It is this excess power that constitutes the wholesale market for electricity. The ability of one control area to sell power to another control area depends on the transmission capacity of the lines between the two areas. Transmission from one area to another involves a transmission cost, charged by the owner of the line, and there are generally some transmission or energy losses.
+Electricity is an unusual commodity because it cannot easily be stored.[^1] The maximum supply of electricity in a region at any moment is determined by the maximum capacity of all the electricity-producing plants in the region. In the United States there are 140 regions known as control areas. Demand and supply are first matched within a control area, and any excess power is sold to other control areas. It is this excess power that constitutes the wholesale market for electricity. The ability of one control area to sell power to another control area depends on the transmission capacity of the lines between the two areas. Transmission from one area to another involves a transmission cost, charged by the owner of the line, and there are generally some transmission or energy losses.
 
 A major use of electricity is for air-conditioning systems. As a result the demand for electricity, and therefore its price, is much greater in the summer months than in the winter months. The nonstorability of electricity causes occasional very large movements in the spot price. Heat waves have been known to increase the spot price by as much as 1,000% for short periods of time.
 
 Like natural gas, electricity has been through a period of deregulation and the elimination of government monopolies. This has been accompanied by the development of an electricity derivatives market. The CME Group now trades a futures contract on the price of electricity, and there is an active over-the-counter market in forward contracts, options, and swaps. A typical contract (exchange-traded or over-the-counter) allows one side to receive a specified number of megawatt hours for a specified price at a specified location during a particular month. In a $5\times8$ contract, power is received for five days a week (Monday to Friday) during the off-peak period (11 p.m. to 7 a.m.) for the specified month. In a $5\times16$ contract, power is received five days a week during the on-peak period (7 a.m. to 11 p.m.) for the specified month. In a $7\times24$ contract, it is received around the clock every day during the month. Option contracts have either daily exercise or monthly exercise. In the case of daily exercise, the option holder can choose on each day of the month (by giving one day’s notice) whether to receive the specified amount of power at the specified strike price. When there is monthly exercise a
 
-[^7]: $^{1}$ Electricity producers with spare capacity sometimes use it to pump water to the top of their hydroelectric plants so that it can be used to produce electricity at a later time. This is the closest they can get to storing this commodity.
+[^1]: Electricity producers with spare capacity sometimes use it to pump water to the top of their hydroelectric plants so that it can be used to produce electricity at a later time. This is the closest they can get to storing this commodity.
 
 <!-- page 802 -->
 
@@ -254,7 +254,7 @@ $$
 \frac{dS}{S}=(r-y)dt+\sigma_{1}dz_{1}
 $$
 
-Gibson and Schwartz suggest that the convenience yield $y$ be modeled as a mean-reverting process:$^{2}$
+Gibson and Schwartz suggest that the convenience yield $y$ be modeled as a mean-reverting process:[^2]
 
 $$
 dy=k(\alpha-y)dt+\sigma_{2}dz_{2}
@@ -274,7 +274,7 @@ $$
 
 where $a$, $b$, $c$, $d$, and $e$ are constants, and $dz_{1}$ and $dz_{2}$ are correlated Wiener processes. Later Geman proposed a model for oil where the reversion level $b$ is also stochastic.$^{4}$
 
-[^19]: ² See R. Gibson and E.S. Schwartz, “Stochastic Convenience Yield and the Pricing of Oil Contingent Claims,” Journal of Finance, 45 (1990): 959–76.
+[^2]: See R. Gibson and E.S. Schwartz, “Stochastic Convenience Yield and the Pricing of Oil Contingent Claims,” Journal of Finance, 45 (1990): 959–76.
 ³ A. Eydeland and H. Geman, “Pricing Power Derivatives,” Risk, September 1998.
 ⁴ H. Geman, “Scarcity and Price Volatility in Oil Markets,” EDF Trading Technical Report, 2000.
 
@@ -282,7 +282,7 @@ where $a$, $b$, $c$, $d$, and $e$ are constants, and $dz_{1}$ and $dz_{2}$ are c
 
 # 34.5 WEATHER DERIVATIVES
 
-Many companies are in the position where their performance is liable to be adversely affected by the weather.$^{5}$ It makes sense for these companies to consider hedging their weather risk in much the same way as they hedge foreign exchange or interest rate risks.
+Many companies are in the position where their performance is liable to be adversely affected by the weather.[^5] It makes sense for these companies to consider hedging their weather risk in much the same way as they hedge foreign exchange or interest rate risks.
 The first over-the-counter weather derivatives were introduced in 1997. To understand how they work, we explain two variables:
 
 <table><tr><td>HDD:</td><td>Heating degree days</td></tr><tr><td>CDD:</td><td>Cooling degree days</td></tr></table>
@@ -307,7 +307,7 @@ A day’s HDD is a measure of the volume of energy required for heating during t
 
 In September 1999 the Chicago Mercantile Exchange (CME) began trading weather futures and European options on weather futures. The contracts are on the cumulative HDD and CDD for a month observed at a weather station. The contracts are settled in cash just after the end of the month once the HDD and CDD are known. One futures contract is on $20 times the cumulative HDD or CDD for the month. The CME now offers weather futures and options for many cities throughout the world. It also offers futures and options on hurricanes, frost, and snowfall.
 
-[^11]: $^{5}$ The US Department of Energy has estimated that one-seventh of the US economy is subject to weather risk.
+[^5]: The US Department of Energy has estimated that one-seventh of the US economy is subject to weather risk.
 
 <!-- page 809 -->
 
@@ -315,7 +315,7 @@ In September 1999 the Chicago Mercantile Exchange (CME) began trading weather fu
 
 When derivative contracts are used for hedging purposes, they have many of the same characteristics as insurance contracts. Both types of contracts are designed to provide protection against adverse events. It is not surprising that many insurance companies have subsidiaries that trade derivatives and that many of the activities of insurance companies are becoming very similar to those of investment banks.
 
-Traditionally the insurance industry has hedged its exposure to catastrophic (CAT) risks such as hurricanes and earthquakes using a practice known as reinsurance. Reinsurance contracts can take a number of forms. Suppose that an insurance company has an exposure of \$100 million to earthquakes in California and wants to limit this to \$30 million. One alternative is to enter into annual reinsurance contracts that cover on a pro rata basis 70% of its exposure. If California earthquake claims in a particular year total \$50 million, the costs to the company would then be only \$15 million. Another more popular alternative, involving lower reinsurance premiums, is to buy a series of reinsurance contracts covering what are known as excess cost layers. The first layer might provide indemnification for losses between \$30 million and \$40 million; the next might cover losses between \$40 million and \$50 million; and so on. Each reinsurance contract is known as an excess-of-loss reinsurance contract. The reinsurer has written a bull spread on the total losses. It is long a call option with a strike price equal to the lower end of the layer and short a call option with a strike price equal to the upper end of the layer.$^{6}$
+Traditionally the insurance industry has hedged its exposure to catastrophic (CAT) risks such as hurricanes and earthquakes using a practice known as reinsurance. Reinsurance contracts can take a number of forms. Suppose that an insurance company has an exposure of \$100 million to earthquakes in California and wants to limit this to \$30 million. One alternative is to enter into annual reinsurance contracts that cover on a pro rata basis 70% of its exposure. If California earthquake claims in a particular year total \$50 million, the costs to the company would then be only \$15 million. Another more popular alternative, involving lower reinsurance premiums, is to buy a series of reinsurance contracts covering what are known as excess cost layers. The first layer might provide indemnification for losses between \$30 million and \$40 million; the next might cover losses between \$40 million and \$50 million; and so on. Each reinsurance contract is known as an excess-of-loss reinsurance contract. The reinsurer has written a bull spread on the total losses. It is long a call option with a strike price equal to the lower end of the layer and short a call option with a strike price equal to the upper end of the layer.[^6]
 
 Some payouts on CAT risks have been very high. Hurricane Andrew in 1992 caused about $15 billion of insurance costs in Florida. This exceeded the total of relevant insurance premiums received in Florida during the previous seven years. If Hurricane Andrew had hit Miami, it is estimated that insured losses would have exceeded $40 billion. Hurricane Andrew and other catastrophes have led to increases in insurance/reinsurance premiums.
 
@@ -325,7 +325,7 @@ The over-the-counter market has come up with a number of products that are alter
 
 One distinctive feature of weather and insurance derivatives is that there is no systematic risk (i.e., risk that is priced by the market) in their payoffs. This means that estimates
 
-[^7]: $^{6}$ Reinsurance is also sometimes offered in the form of a lump sum if a certain loss level is reached. The reinsurer is then writing a cash-or-nothing binary call option on the losses.
+[^6]: Reinsurance is also sometimes offered in the form of a lump sum if a certain loss level is reached. The reinsurer is then writing a cash-or-nothing binary call option on the losses.
 
 <!-- page 810 -->
 
@@ -373,7 +373,7 @@ temperature trends. Suppose that a linear regression shows that the cumulative H
 
 Finally, suppose that long-range weather forecasters consider it likely that February 2013 will be particularly mild. The estimate of the expected HDD might then be reduced even further making the option even less valuable.
 
-In the insurance area, Litzenberger et al. have shown that there is (as one would expect) no statistically significant correlation between the returns from CAT bonds and stock market returns.$^{8}$ This confirms that there is no systematic risk and that valuations can be based on the actuarial data collected by insurance companies.
+In the insurance area, Litzenberger et al. have shown that there is (as one would expect) no statistically significant correlation between the returns from CAT bonds and stock market returns.[^8] This confirms that there is no systematic risk and that valuations can be based on the actuarial data collected by insurance companies.
 
 CAT bonds typically give a high probability of an above-normal rate of interest and a low probability of a big loss. Why would investors be interested in such instruments? The answer is that the expected return (taking account of possible losses) is higher than the return that can be earned on risk-free investments. However, the risk in CAT bonds can (at least in theory) be completely diversified away in a large portfolio. CAT bonds therefore have the potential to improve risk-return trade-offs.
 
@@ -395,9 +395,9 @@ $$
 
 where $\epsilon$ is the error term. The energy producer can then hedge risks for the month by taking a position of $-b$ in energy forwards or futures and a position of $-c$ in weather forwards or futures. The relationship can also be used to analyze the effectiveness of alternative option strategies.
 
-[^12]: 7 The mean decreased at 0.5 per year over the last 50 years and was 710 on average. This suggests that the mean was about 722.5 at the beginning of the 50 years and 697.5 at the end of the 50 years. A reasonable estimate for next year is 697.
+The mean decreased at 0.5 per year over the last 50 years and was 710 on average. This suggests that the mean was about 722.5 at the beginning of the 50 years and 697.5 at the end of the 50 years. A reasonable estimate for next year is 697.
 
-[^13]: $^{8}$ R. H. Litzenberger, D. R. Beaglehole, and C. E. Reynolds, “Assessing Catastrophe Reinsurance-Linked Securities as a New Asset Class,” Journal of Portfolio Management, Winter 1996: 76–86.
+[^8]: R. H. Litzenberger, D. R. Beaglehole, and C. E. Reynolds, “Assessing Catastrophe Reinsurance-Linked Securities as a New Asset Class,” Journal of Portfolio Management, Winter 1996: 76–86.
 
 <!-- page 812 -->
 

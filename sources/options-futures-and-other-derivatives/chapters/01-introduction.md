@@ -82,7 +82,7 @@ Systemic risk is the risk that a default by one financial institution will creat
 
 The financial system has survived defaults such as Drexel in 1990 and Lehman Brothers in 2008, but regulators continue to be concerned. During the market turmoil of 2007 and 2008, many large financial institutions were bailed out, rather than being allowed to fail, because governments were concerned about systemic risk.
 
-the over-the-counter market is much larger than the exchange-traded market. The Bank for International Settlements (www.bis.org) started collecting statistics on the markets in 1998. Figure 1.1 compares (a) the estimated total principal amounts underlying transactions that were outstanding in the over-the counter markets between June 1998 and December 2012 and (b) the estimated total value of the assets underlying exchange-traded contracts during the same period. Using these measures, by December 2012 the over-the-counter market had grown to $632.6 trillion and the exchange-traded market had grown to $52.6 trillion.$^{1}$
+the over-the-counter market is much larger than the exchange-traded market. The Bank for International Settlements (www.bis.org) started collecting statistics on the markets in 1998. Figure 1.1 compares (a) the estimated total principal amounts underlying transactions that were outstanding in the over-the counter markets between June 1998 and December 2012 and (b) the estimated total value of the assets underlying exchange-traded contracts during the same period. Using these measures, by December 2012 the over-the-counter market had grown to $632.6 trillion and the exchange-traded market had grown to $52.6 trillion.[^1]
 
 In interpreting these numbers, we should bear in mind that the principal underlying an over-the-counter transaction is not the same as its value. An example of an over-the-counter transaction is an agreement to buy 100 million US dollars with British pounds
 
@@ -90,11 +90,11 @@ In interpreting these numbers, we should bear in mind that the principal underly
 
 ![](../images/8d8675a2c7207772432d326b.png)
 
-[^7]: $^{1}$ When a CCP stands between two sides in an OTC transaction, two transactions are considered to have been created for the purposes of the BIS statistics.
+[^1]: When a CCP stands between two sides in an OTC transaction, two transactions are considered to have been created for the purposes of the BIS statistics.
 
 <!-- page 29 -->
 
-at a predetermined exchange rate in 1 year. The total principal amount underlying this transaction is $100 million. However, the value of the transaction might be only $1 million. The Bank for International Settlements estimates the gross market value of all over-the-counter transactions outstanding in December 2012 to be about $24.7 trillion.$^{2}$
+at a predetermined exchange rate in 1 year. The total principal amount underlying this transaction is $100 million. However, the value of the transaction might be only $1 million. The Bank for International Settlements estimates the gross market value of all over-the-counter transactions outstanding in December 2012 to be about $24.7 trillion.[^2]
 
 # 1.3 FORWARD CONTRACTS
 
@@ -110,7 +110,7 @@ Forward contracts can be used to hedge foreign currency risk. Suppose that, on M
 
 <table><tr><td></td><td>Bid</td><td>Offer</td></tr><tr><td>Spot</td><td>1.5541</td><td>1.5545</td></tr><tr><td>1-month forward</td><td>1.5538</td><td>1.5543</td></tr><tr><td>3-month forward</td><td>1.5533</td><td>1.5538</td></tr><tr><td>6-month forward</td><td>1.5526</td><td>1.5532</td></tr></table>
 
-[^9]: $^{2}$ A contract that is worth $1 million to one side and -$1 million to the other side would be counted as having a gross market value of $1 million.
+[^2]: A contract that is worth $1 million to one side and -$1 million to the other side would be counted as having a gross market value of $1 million.
 
 <!-- page 30 -->
 
@@ -166,7 +166,7 @@ Options are traded both on exchanges and in the over-the-counter market. There a
 
 <table><tr><td rowspan="2">Strike price ($)</td><td colspan="2">June 2013</td><td colspan="2">September 2013</td><td colspan="2">December 2013</td></tr><tr><td>Bid</td><td>Offer</td><td>Bid</td><td>Offer</td><td>Bid</td><td>Offer</td></tr><tr><td>820</td><td>56.00</td><td>57.50</td><td>76.00</td><td>77.80</td><td>88.00</td><td>90.30</td></tr><tr><td>840</td><td>39.50</td><td>40.70</td><td>62.90</td><td>63.90</td><td>75.70</td><td>78.00</td></tr><tr><td>860</td><td>25.70</td><td>26.50</td><td>51.20</td><td>52.30</td><td>65.10</td><td>66.40</td></tr><tr><td>880</td><td>15.00</td><td>15.60</td><td>41.00</td><td>41.60</td><td>55.00</td><td>56.30</td></tr><tr><td>900</td><td>7.90</td><td>8.40</td><td>32.10</td><td>32.80</td><td>45.90</td><td>47.20</td></tr><tr><td>920</td><td>n.a.</td><td>n.a.</td><td>24.80</td><td>25.60</td><td>37.90</td><td>39.40</td></tr></table>
 
-underlying asset by a certain date for a certain price. The price in the contract is known as the exercise price or strike price; the date in the contract is known as the expiration date or maturity. American options can be exercised at any time up to the expiration date. European options can be exercised only on the expiration date itself.$^{3}$ Most of the options that are traded on exchanges are American. In the exchange-traded equity option market, one contract is usually an agreement to buy or sell 100 shares. European options are generally easier to analyze than American options, and some of the properties of an American option are frequently deduced from those of its European counterpart.
+underlying asset by a certain date for a certain price. The price in the contract is known as the exercise price or strike price; the date in the contract is known as the expiration date or maturity. American options can be exercised at any time up to the expiration date. European options can be exercised only on the expiration date itself.[^3] Most of the options that are traded on exchanges are American. In the exchange-traded equity option market, one contract is usually an agreement to buy or sell 100 shares. European options are generally easier to analyze than American options, and some of the properties of an American option are frequently deduced from those of its European counterpart.
 
 It should be emphasized that an option gives the holder the right to do something. The holder does not have to exercise this right. This is what distinguishes options from forwards and futures, where the holder is obligated to buy or sell the underlying asset. Whereas it costs nothing to enter into a forward or futures contract, there is a cost to acquiring an option.
 
@@ -176,7 +176,7 @@ The largest exchange in the world for trading stock options is the Chicago Board
 
 <table><tr><td rowspan="2">Strike price ($)</td><td colspan="2">June 2013</td><td colspan="2">September 2013</td><td colspan="2">December 2013</td></tr><tr><td>Bid</td><td>Offer</td><td>Bid</td><td>Offer</td><td>Bid</td><td>Offer</td></tr><tr><td>820</td><td>5.00</td><td>5.50</td><td>24.20</td><td>24.90</td><td>36.20</td><td>37.50</td></tr><tr><td>840</td><td>8.40</td><td>8.90</td><td>31.00</td><td>31.80</td><td>43.90</td><td>45.10</td></tr><tr><td>860</td><td>14.30</td><td>14.80</td><td>39.20</td><td>40.10</td><td>52.60</td><td>53.90</td></tr><tr><td>880</td><td>23.40</td><td>24.40</td><td>48.80</td><td>49.80</td><td>62.40</td><td>63.70</td></tr><tr><td>900</td><td>36.20</td><td>37.30</td><td>59.20</td><td>60.90</td><td>73.40</td><td>75.00</td></tr><tr><td>920</td><td>n.a.</td><td>n.a.</td><td>71.60</td><td>73.50</td><td>85.50</td><td>87.40</td></tr></table>
 
-[^8]: $^{3}$ Note that the terms American and European do not refer to the location of the option or the exchange. Some options trading on North American exchanges are European.
+[^3]: Note that the terms American and European do not refer to the location of the option or the exchange. Some options trading on North American exchanges are European.
 
 <!-- page 33 -->
 
@@ -186,7 +186,7 @@ The tables illustrate a number of properties of options. The price of a call opt
 
 Suppose an investor instructs a broker to buy one December call option contract on Google with a strike price of $880. The broker will relay these instructions to a trader at the CBOE and the deal will be done. The (offer) price indicated in Table 1.2 is $56.30. This is the price for an option to buy one share. In the United States, an option contract is a contract to buy or sell 100 shares. Therefore, the investor must arrange for $5,630 to be remitted to the exchange through the broker. The exchange will then arrange for this amount to be passed on to the party on the other side of the transaction.
 
-In our example, the investor has obtained at a cost of $5,630 the right to buy 100 Google shares for $880 each. If the price of Google does not rise above $880 by December 21, 2013, the option is not exercised and the investor loses $5,630.$^{4}$ But if Google does well and the option is exercised when the bid price for the stock is $1,000, the investor is able to buy 100 shares at $880 and immediately sell them for $1,000 for a profit of $12,000, or $6,370 when the initial cost of the options is taken into account.$^{5}$
+In our example, the investor has obtained at a cost of $5,630 the right to buy 100 Google shares for $880 each. If the price of Google does not rise above $880 by December 21, 2013, the option is not exercised and the investor loses $5,630.[^4] But if Google does well and the option is exercised when the bid price for the stock is $1,000, the investor is able to buy 100 shares at $880 and immediately sell them for $1,000 for a profit of $12,000, or $6,370 when the initial cost of the options is taken into account.[^5]
 
 An alternative trade would be to sell one September put option contract with a strike price of $840 at the bid price of $31.00. This would lead to an immediate cash inflow of $100\times31.00=\$3,100$. If the Google stock price stays above $840, the option is not exercised and the investor makes a profit of this amount. However, if stock price falls and the option is exercised when the stock price is $800, then there is a loss. The investor must buy 100 shares at $840 when they are worth only $800$. This leads to a loss of $4,000, or $900 when the initial amount received for the option contract is taken into account.
 
@@ -202,9 +202,9 @@ Further details about the operation of options markets and how prices such as th
 
 4. Sellers of puts.
 
-[^11]: $^{4}$ The calculations here ignore commissions paid by the investor.
+[^4]: The calculations here ignore commissions paid by the investor.
 
-[^12]: $^{5}$ The calculations here ignore the effect of discounting. Theoretically, the $12,000 should be discounted from the time of exercise to the purchase date, when calculating the profit.
+[^5]: The calculations here ignore the effect of discounting. Theoretically, the $12,000 should be discounted from the time of exercise to the purchase date, when calculating the profit.
 
 <!-- page 34 -->
 
@@ -258,7 +258,7 @@ Emerging Markets: Invest in debt and equity of companies in developing or emergi
 Global Macro: Carry out trades that reflect anticipated global macroeconomic trends.
 Merger Arbitrage: Trade after a possible merger or acquisition is announced so that a profit is made if the announced deal takes place.
 
-[^14]: at 1.5538. This would have the effect of fixing the price to be paid to the British exporter at $15,538,000.
+at 1.5538. This would have the effect of fixing the price to be paid to the British exporter at $15,538,000.
 Consider next another US company, which we will refer to as ExportCo, that is exporting goods to the United Kingdom and, on May 6, 2013, knows that it will receive £30 million 3 months later. ExportCo can hedge its foreign exchange risk by selling £30 million in the 3-month forward market at an exchange rate of 1.5533. This would have the effect of locking in the US dollars to be realized for the sterling at $46,599,000.
 Note that a company might do better if it chooses not to hedge than if it chooses to hedge. Alternatively, it might do worse. Consider ImportCo. If the exchange rate
 

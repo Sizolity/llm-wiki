@@ -181,9 +181,9 @@ $$
 L\delta_{k}\max(R_{k}-R_{K},0)\tag{29.5}
 $$
 
-where $\delta_{k}=t_{k+1}-t_{k}.$$^{1}$ Both $R_{k}$ and $R_{K}$ are expressed with a compounding frequency equal to the frequency of resets.
+where $\delta_{k}=t_{k+1}-t_{k}.$[^1] Both $R_{k}$ and $R_{K}$ are expressed with a compounding frequency equal to the frequency of resets.
 
-[^13]: $^{1}$ Day count issues are discussed at the end of this section.
+[^1]: Day count issues are discussed at the end of this section.
 
 <!-- page 702 -->
 
@@ -291,7 +291,7 @@ $$
 
 It is $5,162. This result can also be obtained using the DerivaGem software accompanying this book.
 
-Each caplet of a cap must be valued separately using equation (29.7). Similarly, each floorlet of a floor must be valued separately using equation (29.8). One approach is to use a different volatility for each caplet (or floorlet). The volatilities are then referred to as spot volatilities. An alternative approach is to use the same volatility for all the caplets (floorlets) comprising any particular cap (floor) but to vary this volatility according to the life of the cap (floor). The volatilities used are then referred to as flat volatilities.$^{2}$ The volatilities quoted in the market are usually flat volatilities. However, many traders like to estimate spot volatilities because this allows them to identify underpriced and overpriced caplets (floorlets). The put (call) options on Eurodollar futures are very similar to caplets (floorlets) and the spot volatilities used for caplets and floorlets on 3-month LIBOR are frequently compared with those calculated from the prices of Eurodollar futures options.
+Each caplet of a cap must be valued separately using equation (29.7). Similarly, each floorlet of a floor must be valued separately using equation (29.8). One approach is to use a different volatility for each caplet (or floorlet). The volatilities are then referred to as spot volatilities. An alternative approach is to use the same volatility for all the caplets (floorlets) comprising any particular cap (floor) but to vary this volatility according to the life of the cap (floor). The volatilities used are then referred to as flat volatilities.[^2] The volatilities quoted in the market are usually flat volatilities. However, many traders like to estimate spot volatilities because this allows them to identify underpriced and overpriced caplets (floorlets). The put (call) options on Eurodollar futures are very similar to caplets (floorlets) and the spot volatilities used for caplets and floorlets on 3-month LIBOR are frequently compared with those calculated from the prices of Eurodollar futures options.
 
 # Spot Volatilities vs. Flat Volatilities
 
@@ -301,7 +301,7 @@ Figure 29.3 shows a typical pattern for spot volatilities and flat volatilities 
 
 ![](../images/154d92e3abca3c948d64874d.png)
 
-[^12]: $^{2}$ Flat volatilities can be calculated from spot volatilities and vice versa (see Problem 29.20).
+[^2]: Flat volatilities can be calculated from spot volatilities and vice versa (see Problem 29.20).
 
 <!-- page 705 -->
 

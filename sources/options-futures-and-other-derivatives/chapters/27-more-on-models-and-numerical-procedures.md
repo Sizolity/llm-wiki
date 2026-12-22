@@ -22,7 +22,7 @@ As in earlier chapters, results are presented for derivatives dependent on an as
 
 # 27.1 ALTERNATIVES TO BLACK–SCHOLES–MERTON
 
-The Black–Scholes–Merton model assumes that an asset’s price changes continuously in a way that produces a lognormal distribution for the price at any future time. There are many alternative processes that can be assumed. One possibility is to retain the property that the asset price changes continuously, but assume a process other than geometric Brownian motion. Another alternative is to overlay continuous asset price changes with jumps. Yet another alternative is to assume a process where all the asset price changes that take place are jumps. We will consider examples of all three types of processes in this section. In particular, we will consider the constant elasticity of variance model, Merton’s mixed jump–diffusion model, and the variance-gamma model. All three models are implemented in DerivaGem version 3.00. The types of processes we consider in this section are known collectively as Levy processes.$^{1}$
+The Black–Scholes–Merton model assumes that an asset’s price changes continuously in a way that produces a lognormal distribution for the price at any future time. There are many alternative processes that can be assumed. One possibility is to retain the property that the asset price changes continuously, but assume a process other than geometric Brownian motion. Another alternative is to overlay continuous asset price changes with jumps. Yet another alternative is to assume a process where all the asset price changes that take place are jumps. We will consider examples of all three types of processes in this section. In particular, we will consider the constant elasticity of variance model, Merton’s mixed jump–diffusion model, and the variance-gamma model. All three models are implemented in DerivaGem version 3.00. The types of processes we consider in this section are known collectively as Levy processes.[^1]
 
 # The Constant Elasticity of Variance Model
 
@@ -32,9 +32,9 @@ $$
 dS=(r-q)Sdt+\sigma S^{\alpha}dz
 $$
 
-where $r$ is the risk-free rate, $q$ is the dividend yield, $dz$ is a Wiener process, $\sigma$ is a volatility parameter, and $\alpha$ is a positive constant.$^{2}$
+where $r$ is the risk-free rate, $q$ is the dividend yield, $dz$ is a Wiener process, $\sigma$ is a volatility parameter, and $\alpha$ is a positive constant.[^2]
 
-When $\alpha=1$, the CEV model is the geometric Brownian motion model we have been using up to now. When $\alpha<1$, the volatility increases as the stock price decreases. This creates a probability distribution similar to that observed for equities with a heavy left tail and less heavy right tail (see Figure 20.4).$^{3}$ When $\alpha>1$, the volatility increases as the stock price increases. This creates a probability distribution with a heavy right tail and a less heavy left tail. This corresponds to a volatility smile where the implied volatility is an increasing function of the strike price. This type of volatility smile is sometimes observed for options on futures.
+When $\alpha=1$, the CEV model is the geometric Brownian motion model we have been using up to now. When $\alpha<1$, the volatility increases as the stock price decreases. This creates a probability distribution similar to that observed for equities with a heavy left tail and less heavy right tail (see Figure 20.4).[^3] When $\alpha>1$, the volatility increases as the stock price increases. This creates a probability distribution with a heavy right tail and a less heavy left tail. This corresponds to a volatility smile where the implied volatility is an increasing function of the strike price. This type of volatility smile is sometimes observed for options on futures.
 
 The valuation formulas for European call and put options under the CEV model are
 
@@ -56,11 +56,11 @@ $$
 p=Ke^{-rT}[1-\chi^{2}(a,2-b,c)]-S_{0}e^{-qT}\chi^{2}(c,-b,a)
 $$
 
-[^13]: $^{1}$ Roughly speaking, a Levy process is a continuous-time stochastic process with stationary independent increments.
+[^1]: Roughly speaking, a Levy process is a continuous-time stochastic process with stationary independent increments.
 
-[^14]: $^{2}$ See J. C. Cox and S. A. Ross, “The Valuation of Options for Alternative Stochastic Processes,” Journal of Financial Economics, 3 (March 1976): 145–66.
+[^2]: See J. C. Cox and S. A. Ross, “The Valuation of Options for Alternative Stochastic Processes,” Journal of Financial Economics, 3 (March 1976): 145–66.
 
-[^16]: $^{3}$ The reason is as follows. As the stock price decreases, the volatility increases making even lower stock price more likely; when the stock price increases, the volatility decreases making higher stock prices less likely.
+[^3]: The reason is as follows. As the stock price decreases, the volatility increases making even lower stock price more likely; when the stock price increases, the volatility decreases making higher stock prices less likely.
 
 <!-- page 649 -->
 
@@ -82,7 +82,7 @@ The CEV model is useful for valuing exotic equity options. The parameters of the
 
 # Merton's Mixed Jump-Diffusion Model
 
-Merton has suggested a model where jumps are combined with continuous changes.$^{4}$ Define:
+Merton has suggested a model where jumps are combined with continuous changes.[^4] Define:
 
 $\lambda$: Average number of jumps per year
 
@@ -110,7 +110,7 @@ $$
 \sigma^{2}+\frac{ns^{2}}{T}
 $$
 
-[^19]: $^{4}$ See R.C. Merton, “Option Pricing When Underlying Stock Returns Are Discontinuous,” Journal of Financial Economics, 3 (March 1976): 125–44.
+[^4]: See R.C. Merton, “Option Pricing When Underlying Stock Returns Are Discontinuous,” Journal of Financial Economics, 3 (March 1976): 125–44.
 
 <!-- page 650 -->
 
@@ -160,7 +160,7 @@ In Merton’s mixed jump–diffusion model, jumps are superimposed upon the usua
 
 # The Variance-Gamma Model
 
-An example of a pure jump model that is proving quite popular is the variance-gamma model.$^{5}$ Define a variable $g$ as the change over time $T$ in a variable that follows a gamma process with mean rate of 1 and variance rate of $v$. A gamma process is a pure jump process where small jumps occur very frequently and large jumps occur only occasionally. The probability density for $g$ is
+An example of a pure jump model that is proving quite popular is the variance-gamma model.[^5] Define a variable $g$ as the change over time $T$ in a variable that follows a gamma process with mean rate of 1 and variance rate of $v$. A gamma process is a pure jump process where small jumps occur very frequently and large jumps occur only occasionally. The probability density for $g$ is
 
 $$
 \frac{g^{T/v-1}e^{-g/v}}{v^{T/v}\Gamma(T/v)}
@@ -186,10 +186,10 @@ $$
 \omega=(T/v)\ln(1-\theta v-\sigma^{2}v/2)
 $$
 
-The variance-gamma model has three parameters: $v$, $\sigma$, and $\theta$. $^{6}$ The parameter $v$ is the variance rate of the gamma process, $\sigma$ is the volatility, and $\theta$ is a parameter defining skewness. When $\theta=0$, $\ln S_{T}$ is symmetric; when $\theta<0$, it is negatively skewed (as for equities); and when $\theta>0$, it is positively skewed.
+The variance-gamma model has three parameters: $v$, $\sigma$, and $\theta$. [^6] The parameter $v$ is the variance rate of the gamma process, $\sigma$ is the volatility, and $\theta$ is a parameter defining skewness. When $\theta=0$, $\ln S_{T}$ is symmetric; when $\theta<0$, it is negatively skewed (as for equities); and when $\theta>0$, it is positively skewed.
 
-[^15]: $^{5}$ See D. B. Madan, P. P. Carr, and E. C. Chang, “The Variance-Gamma Process and Option Pricing,” European Finance Review, 2 (1998): 79–105.
-$^{6}$ Note that all these parameters are liable to change when we move from the real world to the risk-neutral world. This is in contrast to pure diffusion models where the volatility remains the same.
+[^5]: See D. B. Madan, P. P. Carr, and E. C. Chang, “The Variance-Gamma Process and Option Pricing,” European Finance Review, 2 (1998): 79–105.
+[^6]: Note that all these parameters are liable to change when we move from the real world to the risk-neutral world. This is in contrast to pure diffusion models where the volatility remains the same.
 
 <!-- page 652 -->
 
@@ -277,7 +277,7 @@ $$
 
 where $a$, $V_{L}$, $\xi$, and $\alpha$ are constants, and $dz_{S}$ and $dz_{V}$ are Wiener processes. The variable $V$ in this model is the asset's variance rate. The variance rate has a drift that pulls it back to a level $V_{L}$ at rate $a$.
 
-Hull and White show that, when volatility is stochastic but uncorrelated with the asset price, the price of a European option is the Black–Scholes–Merton price integrated over the probability distribution of the average variance rate during the life of the option.$^{7}$ Thus, a European call price is
+Hull and White show that, when volatility is stochastic but uncorrelated with the asset price, the price of a European option is the Black–Scholes–Merton price integrated over the probability distribution of the average variance rate during the life of the option.[^7] Thus, a European call price is
 
 $$
 \int_{0}^{\infty}c(\bar{V})g(\bar{V})d\bar{V}
@@ -291,7 +291,7 @@ Chapter 23 discusses exponentially weighted moving average (EWMA) and GARCH(1,1)
 
 Stochastic volatility models can be fitted to the prices of plain vanilla options and then used to price exotic options.$^{11}$ For options that last less than a year, the impact of a stochastic volatility on pricing is fairly small in absolute terms (although in percentage
 
-[^17]: 7 See J. C. Hull and A. White, “The Pricing of Options on Assets with Stochastic Volatilities,” Journal of Finance, 42 (June 1987): 281–300. This result is independent of the process followed by the variance rate.
+[^7]: See J. C. Hull and A. White, “The Pricing of Options on Assets with Stochastic Volatilities,” Journal of Finance, 42 (June 1987): 281–300. This result is independent of the process followed by the variance rate.
 8 See J. C. Hull and A. White, “An Analysis of the Bias in Option Pricing Caused by a Stochastic Volatility,” Advances in Futures and Options Research, 3 (1988): 27–61; S. L. Heston, “A Closed Form Solution for Options with Stochastic Volatility with Applications to Bonds and Currency Options,” Review of Financial Studies, 6, 2 (1993): 327–43.
 9 The reason is given in footnote 3.
 10 See J.-C. Duan, “The GARCH Option Pricing Model,” Mathematical Finance, vol. 5 (1995), 13–32; and J.-C. Duan, “Cracking the Smile” RISK, vol. 9 (December 1996), 55-59.
@@ -303,7 +303,7 @@ terms it can be quite large for deep-out-of-the-money options). It becomes progr
 
 # 27.3 THE IVF MODEL
 
-The parameters of the models we have discussed so far can be chosen so that they provide an approximate fit to the prices of plain vanilla options on any given day. Financial institutions sometimes want to go one stage further and use a model that provides an exact fit to the prices of these options.$^{12}$ In 1994 Derman and Kani, Dupire, and Rubinstein developed a model that is designed to do this. It has become known as the implied volatility function (IVF) model or the implied tree model.$^{13}$ It provides an exact fit to the European option prices observed on any given day, regardless of the shape of the volatility surface.
+The parameters of the models we have discussed so far can be chosen so that they provide an approximate fit to the prices of plain vanilla options on any given day. Financial institutions sometimes want to go one stage further and use a model that provides an exact fit to the prices of these options.[^12] In 1994 Derman and Kani, Dupire, and Rubinstein developed a model that is designed to do this. It has become known as the implied volatility function (IVF) model or the implied tree model.[^13] It provides an exact fit to the European option prices observed on any given day, regardless of the shape of the volatility surface.
 
 The risk-neutral process for the asset price in the model has the form
 
@@ -311,29 +311,29 @@ $$
 dS=[r(t)-q(t)]Sdt+\sigma(S,t)Sdz
 $$
 
-where $r(t)$ is the instantaneous forward interest rate for a contract maturing at time $t$ and $q(t)$ is the dividend yield as a function of time. The volatility $\sigma(S,t)$ is a function of both $S$ and $t$ and is chosen so that the model prices all European options consistently with the market. It is shown both by Dupire and by Andersen and Brotherton-Ratcliffe that $\sigma(S,t)$ can be calculated analytically:$^{14}$
+where $r(t)$ is the instantaneous forward interest rate for a contract maturing at time $t$ and $q(t)$ is the dividend yield as a function of time. The volatility $\sigma(S,t)$ is a function of both $S$ and $t$ and is chosen so that the model prices all European options consistently with the market. It is shown both by Dupire and by Andersen and Brotherton-Ratcliffe that $\sigma(S,t)$ can be calculated analytically:[^14]
 
 $$
 [\sigma(K,T)]^{2}=2\frac{\partial c_{\text{mkt}}/\partial T+q(T)c_{\text{mkt}}+K[r(T)-q(T)]\partial c_{\text{mkt}}/\partial K}{K^{2}(\partial^{2}c_{\text{mkt}}/\partial K^{2})}\tag{27.4}
 $$
 
-where $c_{mkt}(K,T)$ is the market price of a European call option with strike price $K$ and maturity $T$. If a sufficiently large number of European call prices are available in the market, this equation can be used to estimate the $\sigma(S,t)$ function.$^{15}$
+where $c_{mkt}(K,T)$ is the market price of a European call option with strike price $K$ and maturity $T$. If a sufficiently large number of European call prices are available in the market, this equation can be used to estimate the $\sigma(S,t)$ function.[^15]
 
 Andersen and Brotherton-Ratcliffe implement the model by using equation (27.4) together with the implicit finite difference method. An alternative approach, the implied tree methodology suggested by Derman and Kani and Rubinstein, involves constructing a tree for the asset price that is consistent with option prices in the market.
 
 When it is used in practice the IVF model is recalibrated daily to the prices of plain vanilla options. It is a tool to price exotic options consistently with plain vanilla options. As discussed in Chapter 20 plain vanilla options define the risk-neutral
 
-[^11]: $^{12}$ There is a practical reason for this. If the bank does not use a model with this property, there is a danger that traders working for the bank will spend their time arbitraging the bank's internal models.
+[^12]: There is a practical reason for this. If the bank does not use a model with this property, there is a danger that traders working for the bank will spend their time arbitraging the bank's internal models.
 
-[^12]: $^{13}$ See B. Dupire, “Pricing with a Smile,” Risk, February (1994): 18–20; E. Derman and I. Kani, “Riding on a Smile,” Risk, February (1994): 32–39; M. Rubinstein, “Implied Binomial Trees” Journal of Finance, 49, 3 (July 1994), 771–818.
+[^13]: See B. Dupire, “Pricing with a Smile,” Risk, February (1994): 18–20; E. Derman and I. Kani, “Riding on a Smile,” Risk, February (1994): 32–39; M. Rubinstein, “Implied Binomial Trees” Journal of Finance, 49, 3 (July 1994), 771–818.
 
-[^13]: $^{14}$ See B. Dupire, “Pricing with a Smile,” Risk, February (1994), 18–20; L. B. G. Andersen and R. Brotherton-Ratcliffe “The Equity Option Volatility Smile: An Implicit Finite Difference Approach,” Journal of Computation Finance 1, No. 2 (Winter 1997/98): 5–37. Dupire considers the case where r and q are zero; Andersen and Brotherton-Ratcliffe consider the more general situation.
+[^14]: See B. Dupire, “Pricing with a Smile,” Risk, February (1994), 18–20; L. B. G. Andersen and R. Brotherton-Ratcliffe “The Equity Option Volatility Smile: An Implicit Finite Difference Approach,” Journal of Computation Finance 1, No. 2 (Winter 1997/98): 5–37. Dupire considers the case where r and q are zero; Andersen and Brotherton-Ratcliffe consider the more general situation.
 
-[^14]: $^{15}$ Some smoothing of the observed volatility surface is typically necessary.
+[^15]: Some smoothing of the observed volatility surface is typically necessary.
 
 <!-- page 656 -->
 
-probability distribution of the asset price at all future times. It follows that the IVF model gets the risk-neutral probability distribution of the asset price at all future times correct. This means that options providing payoffs at just one time (e.g., all-or-nothing and asset-or-nothing options) are priced correctly by the IVF model. However, the model does not necessarily get the joint distribution of the asset price at two or more times correct. This means that exotic options such as compound options and barrier options may be priced incorrectly.$^{16}$
+probability distribution of the asset price at all future times. It follows that the IVF model gets the risk-neutral probability distribution of the asset price at all future times correct. This means that options providing payoffs at just one time (e.g., all-or-nothing and asset-or-nothing options) are priced correctly by the IVF model. However, the model does not necessarily get the joint distribution of the asset price at two or more times correct. This means that exotic options such as compound options and barrier options may be priced incorrectly.[^16]
 
 # 27.4 CONVERTIBLE BONDS
 
@@ -341,7 +341,7 @@ We now move on to discuss how the numerical procedures presented in Chapter 21 c
 
 Convertible bonds are bonds issued by a company where the holder has the option to exchange the bonds for the company’s stock at certain times in the future. The conversion ratio is the number of shares of stock obtained for one bond (this can be a function of time). The bonds are almost always callable (i.e., the issuer has the right to buy them back at certain times at a predetermined prices). The holder always has the right to convert the bond once it has been called. The call feature is therefore usually a way of forcing conversion earlier than the holder would otherwise choose. Sometimes the holder’s call option is conditional on the price of the company’s stock being above a certain level.
 
-Credit risk plays an important role in the valuation of convertibles. If credit risk is ignored, poor prices are obtained because the coupons and principal payments on the bond are overvalued. Ingersoll provides a way of valuing convertibles using a model similar to Merton's (1974) model discussed in Section 24.6.$^{17}$ He assumes geometric Brownian motion for the issuer's total assets and models the company's equity, its convertible debt, and its other debt as claims contingent on the value of the assets. Credit risk is taken into account because the debt holders get repaid in full only if the value of the assets exceeds the amount owing to them.
+Credit risk plays an important role in the valuation of convertibles. If credit risk is ignored, poor prices are obtained because the coupons and principal payments on the bond are overvalued. Ingersoll provides a way of valuing convertibles using a model similar to Merton's (1974) model discussed in Section 24.6.[^17] He assumes geometric Brownian motion for the issuer's total assets and models the company's equity, its convertible debt, and its other debt as claims contingent on the value of the assets. Credit risk is taken into account because the debt holders get repaid in full only if the value of the assets exceeds the amount owing to them.
 
 A simpler model that is widely used in practice involves modeling the issuer's stock price. It is assumed that the stock follows geometric Brownian motion except that there is a probability $\lambda\Delta t$ that there will be a default in each short period of time $\Delta t$. In the event of a default the stock price falls to zero and there is a recovery on the bond. The variable $\lambda$ is the risk-neutral hazard rate defined in Section 24.2.
 
@@ -349,9 +349,9 @@ The stock price process can be represented by varying the usual binomial tree so
 
 1. A probability $p_{u}$ of a percentage up movement of size $u$ over the next time period of length $\Delta t$
 
-[^8]: $^{16}$ Hull and Suo test the IVF model by assuming that all derivative prices are determined by a stochastic volatility model. They found that the model works reasonably well for compound options, but sometimes gives serious errors for barrier options. See J. C. Hull and W. Suo, “A Methodology for the Assessment of Model Risk and its Application to the Implied Volatility Function Model,” Journal of Financial and Quantitative Analysis, 37, 2 (June 2002): 297–318
+[^16]: Hull and Suo test the IVF model by assuming that all derivative prices are determined by a stochastic volatility model. They found that the model works reasonably well for compound options, but sometimes gives serious errors for barrier options. See J. C. Hull and W. Suo, “A Methodology for the Assessment of Model Risk and its Application to the Implied Volatility Function Model,” Journal of Financial and Quantitative Analysis, 37, 2 (June 2002): 297–318
 
-[^9]: $^{17}$ See J. E. Ingersoll, “A Contingent Claims Valuation of Convertible Securities,” Journal of Financial Economics, 4, (May 1977), 289–322.
+[^17]: See J. E. Ingersoll, “A Contingent Claims Valuation of Convertible Securities,” Journal of Financial Economics, 4, (May 1977), 289–322.
 
 <!-- page 657 -->
 
@@ -416,13 +416,13 @@ When interest is paid on the debt, it must be taken into account. At each node, 
 
 <!-- page 659 -->
 
-One disadvantage of the model we have presented is that the probability of default is independent of the stock price. This has led some researchers to suggest an implicit finite difference method implementation of the model where the hazard rate $\lambda$ is a function of the stock price as well as time.$^{18}$
+One disadvantage of the model we have presented is that the probability of default is independent of the stock price. This has led some researchers to suggest an implicit finite difference method implementation of the model where the hazard rate $\lambda$ is a function of the stock price as well as time.[^18]
 
 # 27.5 PATH-DEPENDENT DERIVATIVES
 
 A path-dependent derivative (or history-dependent derivative) is a derivative where the payoff depends on the path followed by the price of the underlying asset, not just its final value. Asian options and lookback options are examples of path-dependent derivatives. As explained in Chapter 26, the payoff from an Asian option depends on the average price of the underlying asset; the payoff from a lookback option depends on its maximum or minimum price. One approach to valuing path-dependent options when analytic results are not available is Monte Carlo simulation, as discussed in Chapter 21. A sample value of the derivative can be calculated by sampling a random path for the underlying asset in a risk-neutral world, calculating the payoff, and discounting the payoff at the risk-free interest rate. An estimate of the value of the derivative is found by obtaining many sample values of the derivative in this way and calculating their mean.
 
-The main problem with Monte Carlo simulation is that the computation time necessary to achieve the required level of accuracy can be unacceptably high. Also, American-style path-dependent derivatives (i.e., path-dependent derivatives where one side has exercise opportunities or other decisions to make) cannot easily be handled. In this section, we show how the binomial tree methods presented in Chapter 21 can be extended to cope with some path-dependent derivatives.$^{19}$ The procedure can handle American-style path-dependent derivatives and is computationally more efficient than Monte Carlo simulation for European-style path-dependent derivatives.
+The main problem with Monte Carlo simulation is that the computation time necessary to achieve the required level of accuracy can be unacceptably high. Also, American-style path-dependent derivatives (i.e., path-dependent derivatives where one side has exercise opportunities or other decisions to make) cannot easily be handled. In this section, we show how the binomial tree methods presented in Chapter 21 can be extended to cope with some path-dependent derivatives.[^19] The procedure can handle American-style path-dependent derivatives and is computationally more efficient than Monte Carlo simulation for European-style path-dependent derivatives.
 
 For the procedure to work, two conditions must be satisfied:
 
@@ -432,15 +432,15 @@ For the procedure to work, two conditions must be satisfied:
 
 # Illustration Using Lookback Options
 
-As a first illustration of the procedure, consider an American floating lookback put option on a non-dividend-paying stock.$^{20}$ If exercised at time $\tau$, this pays off the amount by which the maximum stock price between time $0$ and time $\tau$ exceeds the current stock
+As a first illustration of the procedure, consider an American floating lookback put option on a non-dividend-paying stock.[^20] If exercised at time $\tau$, this pays off the amount by which the maximum stock price between time $0$ and time $\tau$ exceeds the current stock
 
-[^9]: $^{18}$ See, e.g., L. Andersen and D. Buffum, “Calibration and Implementation of Convertible Bond Models,” Journal of Computational Finance, 7, 1 (Winter 2003/04), 1–34. These authors suggest assuming that the hazard rate is inversely proportional to $S^{\alpha}$, where $S$ is the stock price and $\alpha$ is a positive constant.
+[^18]: See, e.g., L. Andersen and D. Buffum, “Calibration and Implementation of Convertible Bond Models,” Journal of Computational Finance, 7, 1 (Winter 2003/04), 1–34. These authors suggest assuming that the hazard rate is inversely proportional to $S^{\alpha}$, where $S$ is the stock price and $\alpha$ is a positive constant.
 
-[^10]: 19 This approach was suggested in J. Hull and A. White, “Efficient Procedures for Valuing European and American Path-Dependent Options,” Journal of Derivatives, 1, 1 (Fall 1993): 21–31.
+[^19]: This approach was suggested in J. Hull and A. White, “Efficient Procedures for Valuing European and American Path-Dependent Options,” Journal of Derivatives, 1, 1 (Fall 1993): 21–31.
 
-[^11]: $^{20}$ This example is used as a first illustration of the general procedure for handling path dependence. For a more efficient approach to valuing American-style lookback options, see Technical Note 13 at:
+[^20]: This example is used as a first illustration of the general procedure for handling path dependence. For a more efficient approach to valuing American-style lookback options, see Technical Note 13 at:
 
-[^12]: www.rotman.utoronto.ca/~hull/TechnicalNotes.
+www.rotman.utoronto.ca/~hull/TechnicalNotes.
 
 <!-- page 660 -->
 
@@ -532,13 +532,13 @@ Chapter 26 presented analytic results for standard barrier options. This section
 
 In principle, many barrier options can be valued using the binomial and trinomial trees discussed in Chapter 21. Consider an up-and-out option. A simple approach is to value this in the same way as a regular option except that, when a node above the barrier is encountered, the value of the option is set equal to zero.
 
-Trinomial trees work better than binomial trees, but even for them convergence is very slow when the simple approach is used. A large number of time steps are required to obtain a reasonably accurate result. The reason for this is that the barrier being assumed by the tree is different from the true barrier.$^{21}$ Define the inner barrier as the barrier formed by nodes just on the inside of the true barrier (i.e., closer to the center of the tree) and the outer barrier as the barrier formed by nodes just outside the true barrier (i.e., farther away from the center of the tree). Figure 27.5 shows the inner and outer barrier for a trinomial tree on the assumption that the true barrier is horizontal. The usual tree calculations implicitly assume that the outer barrier is the true barrier because the barrier conditions are first used at nodes on this barrier. When the time step is $\Delta t$, the vertical spacing between the nodes is of order $\sqrt{\Delta t}$. This means that errors created by the difference between the true barrier and the outer barrier also tend to be of order $\sqrt{\Delta t}$.
+Trinomial trees work better than binomial trees, but even for them convergence is very slow when the simple approach is used. A large number of time steps are required to obtain a reasonably accurate result. The reason for this is that the barrier being assumed by the tree is different from the true barrier.[^21] Define the inner barrier as the barrier formed by nodes just on the inside of the true barrier (i.e., closer to the center of the tree) and the outer barrier as the barrier formed by nodes just outside the true barrier (i.e., farther away from the center of the tree). Figure 27.5 shows the inner and outer barrier for a trinomial tree on the assumption that the true barrier is horizontal. The usual tree calculations implicitly assume that the outer barrier is the true barrier because the barrier conditions are first used at nodes on this barrier. When the time step is $\Delta t$, the vertical spacing between the nodes is of order $\sqrt{\Delta t}$. This means that errors created by the difference between the true barrier and the outer barrier also tend to be of order $\sqrt{\Delta t}$.
 
 One approach to overcoming this problem is to:
 
 1. Calculate the price of the derivative on the assumption that the inner barrier is the true barrier.
 
-[^9]: $^{21}$ For a discussion of this, see P. P. Boyle and S. H. Lau, “Bumping Up Against the Barrier with the Binomial Method,” Journal of Derivatives, 1, 4 (Summer 1994): 6–14.
+[^21]: For a discussion of this, see P. P. Boyle and S. H. Lau, “Bumping Up Against the Barrier with the Binomial Method,” Journal of Derivatives, 1, 4 (Summer 1994): 6–14.
 
 <!-- page 664 -->
 
@@ -592,9 +592,9 @@ $$
 
 # The Adaptive Mesh Model
 
-The methods presented so far work reasonably well when the initial asset price is not close to the barrier. When the initial asset price is close to a barrier, the adaptive mesh model, which was introduced in Section 21.4, can be used.$^{22}$ The idea behind the model is that computational efficiency can be improved by grafting a fine tree onto a coarse tree to achieve a more detailed modeling of the asset price in the regions of the tree where it is needed most.
+The methods presented so far work reasonably well when the initial asset price is not close to the barrier. When the initial asset price is close to a barrier, the adaptive mesh model, which was introduced in Section 21.4, can be used.[^22] The idea behind the model is that computational efficiency can be improved by grafting a fine tree onto a coarse tree to achieve a more detailed modeling of the asset price in the regions of the tree where it is needed most.
 
-[^9]: 22 See S. Figlewski and B. Gao, “The Adaptive Mesh Model: A New Approach to Efficient Option Pricing,” Journal of Financial Economics, 53 (1999): 313–51.
+[^22]: See S. Figlewski and B. Gao, “The Adaptive Mesh Model: A New Approach to Efficient Option Pricing,” Journal of Financial Economics, 53 (1999): 313–51.
 
 <!-- page 666 -->
 
@@ -644,7 +644,7 @@ $$
 d\ln S_{2}=(r-q_{2}-\sigma_{2}^{2}/2)dt+\sigma_{2}dz_{2}
 $$
 
-Two new uncorrelated variables can be defined:$^{23}$
+Two new uncorrelated variables can be defined:[^23]
 
 $$
 x_{1}=\sigma_{2}\ln S_{1}+\sigma_{1}\ln S_{2}
@@ -668,7 +668,7 @@ where $dz_{A}$ and $dz_{B}$ are uncorrelated Wiener processes.
 
 The variables $x_{1}$ and $x_{2}$ can be modeled using two separate binomial trees. In time $\Delta t$, $x_{i}$ has a probability $p_{i}$ of increasing by $h_{i}$ and a probability $1-p_{i}$ of decreasing by $h_{i}$. The variables $h_{i}$ and $p_{i}$ are chosen so that the tree gives correct values for the first two moments of the distribution of $x_{1}$ and $x_{2}$. Because they are uncorrelated, the two trees can be combined into a single three-dimensional tree, as already described. At each node of the tree, $S_{1}$ and $S_{2}$ can be calculated from $x_{1}$ and $x_{2}$ using the inverse
 
-[^20]: $^{23}$ This idea was suggested in J. Hull and A. White, “Valuing Derivative Securities Using the Explicit Finite Difference Method,” Journal of Financial and Quantitative Analysis, 25 (1990): 87–100.
+[^23]: This idea was suggested in J. Hull and A. White, “Valuing Derivative Securities Using the Explicit Finite Difference Method,” Journal of Financial and Quantitative Analysis, 25 (1990): 87–100.
 
 <!-- page 668 -->
 
@@ -682,7 +682,7 @@ The procedure for rolling back through a three-dimensional tree to value a deriv
 
 # Using a Nonrectangular Tree
 
-Rubinstein has suggested a way of building a three-dimensional tree for two correlated stock prices by using a nonrectangular arrangement of the nodes.$^{24}$ From a node $(S_{1},S_{2})$, where the first stock price is $S_{1}$ and the second stock price is $S_{2}$, there is a 0.25 chance of moving to each of the following:
+Rubinstein has suggested a way of building a three-dimensional tree for two correlated stock prices by using a nonrectangular arrangement of the nodes.[^24] From a node $(S_{1},S_{2})$, where the first stock price is $S_{1}$ and the second stock price is $S_{2}$, there is a 0.25 chance of moving to each of the following:
 
 $$
 (S_{1}u_{1},S_{2}A),(S_{1}u_{1},S_{2}B),(S_{1}d_{1},S_{2}C),(S_{2}d_{1},S_{2}D)
@@ -720,15 +720,15 @@ When the correlation is zero, this method is equivalent to constructing separate
 
 # Adjusting the Probabilities
 
-A third approach to building a three-dimensional tree for $S_{1}$ and $S_{2}$ involves first assuming no correlation and then adjusting the probabilities at each node to reflect the correlation.$^{25}$ The alternative binomial tree construction method for each of $S_{1}$ and $S_{2}$ in Section 21.4 is used. This method has the property that all probabilities are 0.5. When the
+A third approach to building a three-dimensional tree for $S_{1}$ and $S_{2}$ involves first assuming no correlation and then adjusting the probabilities at each node to reflect the correlation.[^25] The alternative binomial tree construction method for each of $S_{1}$ and $S_{2}$ in Section 21.4 is used. This method has the property that all probabilities are 0.5. When the
 
 *Table 27.2 Combination of binomials assuming no correlation.*
 
 <table><tr><td>$S_{2}$-move</td><td colspan="2">$S_{1}$-move</td></tr><tr><td></td><td>Down</td><td>Up</td></tr><tr><td>Up</td><td>0.25</td><td>0.25</td></tr><tr><td>Down</td><td>0.25</td><td>0.25</td></tr></table>
 
-[^20]: $^{24}$ See M. Rubinstein, “Return to Oz,” Risk, November (1994): 67–70.
+[^24]: See M. Rubinstein, “Return to Oz,” Risk, November (1994): 67–70.
 
-[^22]: $^{25}$ This approach was suggested in the context of interest rate trees in J. Hull and A. White, “Numerical Procedures for Implementing Term Structure Models II: Two-Factor Models,” Journal of Derivatives, Winter (1994): 37–48.
+[^25]: This approach was suggested in the context of interest rate trees in J. Hull and A. White, “Numerical Procedures for Implementing Term Structure Models II: Two-Factor Models,” Journal of Derivatives, Winter (1994): 37–48.
 
 <!-- page 669 -->
 
@@ -740,17 +740,17 @@ two binomial trees are combined on the assumption that there is no correlation, 
 
 # 27.8 MONTE CARLO SIMULATION AND AMERICAN OPTIONS
 
-Monte Carlo simulation is well suited to valuing path-dependent options and options where there are many stochastic variables. Trees and finite difference methods are well suited to valuing American-style options. What happens if an option is both path dependent and American? What happens if an American option depends on several stochastic variables? Section 27.5 explained a way in which the binomial tree approach can be modified to value path-dependent options in some situations. A number of researchers have adopted a different approach by searching for a way in which Monte Carlo simulation can be used to value American-style options.$^{26}$ This section explains two alternative ways of proceeding.
+Monte Carlo simulation is well suited to valuing path-dependent options and options where there are many stochastic variables. Trees and finite difference methods are well suited to valuing American-style options. What happens if an option is both path dependent and American? What happens if an American option depends on several stochastic variables? Section 27.5 explained a way in which the binomial tree approach can be modified to value path-dependent options in some situations. A number of researchers have adopted a different approach by searching for a way in which Monte Carlo simulation can be used to value American-style options.[^26] This section explains two alternative ways of proceeding.
 
 # The Least-Squares Approach
 
-In order to value an American-style option it is necessary to choose between exercising and continuing at each early exercise point. The value of exercising is normally easy to determine. A number of researchers including Longstaff and Schwartz provide a way of determining the value of continuing when Monte Carlo simulation is used.$^{27}$ Their approach involves using a least-squares analysis to determine the best-fit relationship between the value of continuing and the values of relevant variables at each time an early exercise decision has to be made. The approach is best illustrated with a numerical example. We use the one in the Longstaff–Schwartz paper.
+In order to value an American-style option it is necessary to choose between exercising and continuing at each early exercise point. The value of exercising is normally easy to determine. A number of researchers including Longstaff and Schwartz provide a way of determining the value of continuing when Monte Carlo simulation is used.[^27] Their approach involves using a least-squares analysis to determine the best-fit relationship between the value of continuing and the values of relevant variables at each time an early exercise decision has to be made. The approach is best illustrated with a numerical example. We use the one in the Longstaff–Schwartz paper.
 
 Consider a 3-year American put option on a non-dividend-paying stock that can be exercised at the end of year 1, the end of year 2, and the end of year 3. The risk-free rate is 6% per annum (continuously compounded). The current stock price is 1.00 and the strike price is 1.10. Assume that the eight paths shown in Table 27.4 are sampled for the stock price. (This example is for illustration only; in practice many more paths would be sampled.) If the option can be exercised only at the 3-year point, it provides a cash flow equal to its intrinsic value at that point. This is shown in the last column of Table 27.5.
 
-[^8]: $^{26}$ Tilley was the first researcher to publish a solution to the problem. See J. A. Tilley, “Valuing American Options in a Path Simulation Model,” Transactions of the Society of Actuaries, 45 (1993): 83–104.
+[^26]: Tilley was the first researcher to publish a solution to the problem. See J. A. Tilley, “Valuing American Options in a Path Simulation Model,” Transactions of the Society of Actuaries, 45 (1993): 83–104.
 
-[^9]: $^{27}$ See F. A. Longstaff and E. S. Schwartz, “Valuing American Options by Simulation: A Simple Least-Squares Approach,” Review of Financial Studies, 14, 1 (Spring 2001): 113–47.
+[^27]: See F. A. Longstaff and E. S. Schwartz, “Valuing American Options by Simulation: A Simple Least-Squares Approach,” Review of Financial Studies, 14, 1 (Spring 2001): 113–47.
 
 <!-- page 670 -->
 
@@ -814,7 +814,7 @@ This method can be extended in a number of ways. If the option can be exercised 
 
 # The Exercise Boundary Parameterization Approach
 
-A number of researchers, such as Andersen, have proposed an alternative approach where the early exercise boundary is parameterized and the optimal values of the parameters are determined iteratively by starting at the end of the life of the option and working backward.$^{28}$ To illustrate the approach, we continue with the put option example and assume that the eight paths shown in Table 27.4 have been sampled. In this case, the early exercise boundary at time $t$ can be parameterized by a critical value of $S$, $S^{*}(t)$. If the asset price at time $t$ is below $S^{*}(t)$ we exercise at time $t$; if it is above $S^{*}(t)$ we do not exercise at time $t$. The value of $S^{*}(3)$ is 1.10. If the stock price is above 1.10 when $t=3$ (the end of the option’s life) we do not exercise; if it is below 1.10 we exercise. We now consider the determination of $S^{*}(2)$.
+A number of researchers, such as Andersen, have proposed an alternative approach where the early exercise boundary is parameterized and the optimal values of the parameters are determined iteratively by starting at the end of the life of the option and working backward.[^28] To illustrate the approach, we continue with the put option example and assume that the eight paths shown in Table 27.4 have been sampled. In this case, the early exercise boundary at time $t$ can be parameterized by a critical value of $S$, $S^{*}(t)$. If the asset price at time $t$ is below $S^{*}(t)$ we exercise at time $t$; if it is above $S^{*}(t)$ we do not exercise at time $t$. The value of $S^{*}(3)$ is 1.10. If the stock price is above 1.10 when $t=3$ (the end of the option’s life) we do not exercise; if it is below 1.10 we exercise. We now consider the determination of $S^{*}(2)$.
 
 Suppose that we choose a value of $S^{*}(2)$ less than 0.77. The option is not exercised at the 2-year point for any of the paths. The value of the option at the 2-year point for the eight paths is then 0.00, 0.00, $0.07e^{-0.06\times1}$, $0.18e^{-0.06\times1}$, 0.00, $0.20e^{-0.06\times1}$, $0.09e^{-0.06\times1}$, and 0.00, respectively. The average of these is 0.0636. Suppose next that $S^{*}(2)=0.77$. The value of the option at the 2-year point for the eight paths is then 0.00, 0.00, $0.07e^{-0.06\times1}$, $0.18e^{-0.06\times1}$, 0.00, 0.33, $0.09e^{-0.06\times1}$, and 0.00, respectively. The average of these is 0.0813. Similarly when $S^{*}(2)$ equals 0.84, 0.97, 1.07, and 1.08, the average value of the option at the 2-year point is 0.1032, 0.0982, 0.0938, and 0.0963, respectively. This analysis shows that the optimal value of $S^{*}(2)$ (i.e., the one that maximizes the average value of the option) is 0.84. (More precisely, it is optimal to choose $0.84\leqslant S^{*}(2)<0.97$.) When we choose this optimal value for $S^{*}(2)$, the value of the option at the 2-year point for the eight paths is 0.00, 0.00, 0.0659, 0.1695, 0.00, 0.33, 0.26, and 0.00, respectively. The average value is 0.1032.
 
@@ -823,7 +823,7 @@ As noted, the choice of the paths and the value at the option is not exercised a
 
 In practice, tens of thousands of simulations are carried out to determine the early exercise boundary in the way we have described. Once the early exercise boundary has
 
-[^6]: 28 See L. Andersen, “A Simple Approach to the Pricing of Bermudan Swaptions in the Multifactor LIBOR Market Model,” Journal of Computational Finance, 3, 2 (Winter 2000): 1–32.
+[^28]: See L. Andersen, “A Simple Approach to the Pricing of Bermudan Swaptions in the Multifactor LIBOR Market Model,” Journal of Computational Finance, 3, 2 (Winter 2000): 1–32.
 
 <!-- page 673 -->
 
@@ -831,7 +831,7 @@ been obtained, the paths for the variables are discarded and a new Monte Carlo s
 
 # Upper Bounds
 
-The two approaches we have outlined tend to underprice American-style options because they assume a suboptimal early exercise boundary. This has led Andersen and Broadie to propose a procedure that provides an upper bound to the price.$^{29}$ This procedure can be used in conjunction with any algorithm that generates a lower bound and pinpoints the true value of an American-style option more precisely than the algorithm does by itself.
+The two approaches we have outlined tend to underprice American-style options because they assume a suboptimal early exercise boundary. This has led Andersen and Broadie to propose a procedure that provides an upper bound to the price.[^29] This procedure can be used in conjunction with any algorithm that generates a lower bound and pinpoints the true value of an American-style option more precisely than the algorithm does by itself.
 
 # SUMMARY
 
@@ -845,7 +845,7 @@ Trees can be used to value many types of barrier options, but the convergence of
 
 One way of valuing options dependent on the prices of two correlated assets is to apply a transformation to the asset price to create two new uncorrelated variables.
 
-[^9]: 29 See L. Andersen and M. Broadie, “A Primal-Dual Simulation Algorithm for Pricing Multi-Dimensional American Options,” Management Science, 50, 9 (2004), 1222–34.
+[^29]: See L. Andersen and M. Broadie, “A Primal-Dual Simulation Algorithm for Pricing Multi-Dimensional American Options,” Management Science, 50, 9 (2004), 1222–34.
 
 <!-- page 674 -->
 

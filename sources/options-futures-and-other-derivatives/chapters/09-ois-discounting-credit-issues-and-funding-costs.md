@@ -34,13 +34,13 @@ Traditionally derivatives dealers have assumed that LIBOR rates are risk-free an
 
 application of this idea. Swaps are portfolios of FRAs or forward contracts and so their valuations also rely on risk-free discounting. Indeed, as our understanding of derivatives develops, we will see that the valuation of almost any derivative requires risk-free discounting. This makes the choice of the risk-free rate important.
 
-In the United States, the rates on Treasury bills, Treasury notes, and Treasury bonds might be thought to be natural candidates for risk-free rates. These instruments are issued by the US government and denominated in US dollars. Most analysts consider it extremely unlikely that the US government will ever default on the instruments as it always has the opportunity of increasing the money supply (which can be thought of as “printing more money”) in order to repay lenders. Similar arguments can be made for instruments issued by other governments in their own currencies.$^{1}$
+In the United States, the rates on Treasury bills, Treasury notes, and Treasury bonds might be thought to be natural candidates for risk-free rates. These instruments are issued by the US government and denominated in US dollars. Most analysts consider it extremely unlikely that the US government will ever default on the instruments as it always has the opportunity of increasing the money supply (which can be thought of as “printing more money”) in order to repay lenders. Similar arguments can be made for instruments issued by other governments in their own currencies.[^1]
 
 In fact, derivatives market participants do not use treasury rates as risk-free rates. This is because treasury rates are generally considered to be artificially low. Some of the reasons for this are listed in Business Snapshot 9.1. Pre-2008, market participants used LIBOR rates and LIBOR-for-fixed swap rates as risk-free rates. LIBOR is, as described in Section 4.1, the short-term (1 year or less) rate of interest at which creditworthy banks (typically those rated AA or better) can borrow from other banks. Prior to the credit crisis that started in 2007, LIBOR was thought to be close to risk-free. The chance of a bank defaulting on a loan lasting 1 year or less, when the bank is rated AA at the time the loan is granted, was thought to very small.
 
 During the credit crisis, LIBOR rates soared because banks were reluctant to lend to each other. As mentioned in Chapter 8, the TED spread, which is the excess of 3-month Eurodollar deposit rate (which like 3-month LIBOR is an interbank borrowing rate)
 
-[^10]: $^{1}$ Note that the argument does not apply to eurozone countries, that is, countries which use the euro as their currency. This is because any one eurozone country, such as Italy or Spain, does not have control over the European Central Bank.
+[^1]: Note that the argument does not apply to eurozone countries, that is, countries which use the euro as their currency. This is because any one eurozone country, such as Italy or Spain, does not have control over the European Central Bank.
 
 <!-- page 225 -->
 
@@ -96,11 +96,11 @@ Although OIS swaps are becoming more liquid, they do not trade for maturities th
 
 <!-- page 228 -->
 
-for the average federal funds rate. These swaps have maturities as long as 30 years in the US.$^{2}$
+for the average federal funds rate. These swaps have maturities as long as 30 years in the US.[^2]
 
 # 9.3 VALUING SWAPS AND FRAS WITH OIS DISCOUNTING
 
-Once the OIS zero curve has been determined, many types of derivatives can be valued using OIS rates as the risk-free discount rates. For example, the value of a forward contract on an asset can be calculated using equation (5.4) with $r$ equal to the OIS zero rate for a maturity of $T$ years.$^{3}$ To value swaps and FRAs we have a little more work to do. It is first necessary to calculate forward LIBOR in a way that is consistent with OIS discounting.
+Once the OIS zero curve has been determined, many types of derivatives can be valued using OIS rates as the risk-free discount rates. For example, the value of a forward contract on an asset can be calculated using equation (5.4) with $r$ equal to the OIS zero rate for a maturity of $T$ years.[^3] To value swaps and FRAs we have a little more work to do. It is first necessary to calculate forward LIBOR in a way that is consistent with OIS discounting.
 
 # Determining Forward LIBOR Rates with OIS Discounting
 
@@ -122,9 +122,9 @@ $$
 
 As a check of this result, we can calculate $F$ so that it makes the value of the swap zero. The exchange in 1 year to the party receiving fixed is worth $+1$ per 100 of
 
-[^12]: ² If the swap rate for a 30-year LIBOR interest rate swap is 5% and LIBOR is swapped for the average federal funds rate plus 20 basis points, it might be assumed that the 30-year OIS rate is 4.8% (assuming appropriate adjustments have been made for day counts). Unfortunately, this would involve an approximation as a swap of fed funds for LIBOR involves the arithmetic average (not geometric average) of overnight rates during a period being swapped for the LIBOR rate applicable to the period. A “convexity adjustment” is in theory necessary. See, for example, K. Takada, “Valuation of Arithmetic Average of Fed Funds Rates and Construction of the US Dollar Swap Yield Curve,” 2011, SSRN-id981668.
+[^2]: If the swap rate for a 30-year LIBOR interest rate swap is 5% and LIBOR is swapped for the average federal funds rate plus 20 basis points, it might be assumed that the 30-year OIS rate is 4.8% (assuming appropriate adjustments have been made for day counts). Unfortunately, this would involve an approximation as a swap of fed funds for LIBOR involves the arithmetic average (not geometric average) of overnight rates during a period being swapped for the LIBOR rate applicable to the period. A “convexity adjustment” is in theory necessary. See, for example, K. Takada, “Valuation of Arithmetic Average of Fed Funds Rates and Construction of the US Dollar Swap Yield Curve,” 2011, SSRN-id981668.
 
-[^13]: $^{3}$ To apply equation (5.4), the forward price $F_{0}$ for maturity $T$ is required. Typically, this is obtained by interpolating between forward prices observed in the market.
+[^3]: To apply equation (5.4), the forward price $F_{0}$ for maturity $T$ is required. Typically, this is obtained by interpolating between forward prices observed in the market.
 
 <!-- page 229 -->
 
@@ -148,20 +148,20 @@ Solving this gives $F=7.0651\%$.
 
 In Examples 9.2 and 9.3, when we switch from LIBOR discounting to OIS discounting, the forward LIBOR changes from 7.0707% to 7.0651%. The change is a little more than half a basis point. It is small, but is something that traders would not want to ignore. In practice, the impact of the switch depends on the steepness of the zero curve and the maturity of the forward rate (see DerivaGem 3.00).
 
-Calculations of the sort we have given in Example 9.3 enable a forward LIBOR curve to be constructed when OIS rates are used as risk-free discount rates. Using a series of swaps where exchanges are made every 3 months enables the 3-month forward rates as a function of maturity (i.e., as a function of the start of the 3-month period) to be constructed; using swaps where exchanges are made every 6 months enables the 6-month forward rate as a function of maturity to be constructed; and so on.$^{4}$ (Interpolation between calculated forward rates is used to determine complete forward LIBOR curves.)
+Calculations of the sort we have given in Example 9.3 enable a forward LIBOR curve to be constructed when OIS rates are used as risk-free discount rates. Using a series of swaps where exchanges are made every 3 months enables the 3-month forward rates as a function of maturity (i.e., as a function of the start of the 3-month period) to be constructed; using swaps where exchanges are made every 6 months enables the 6-month forward rate as a function of maturity to be constructed; and so on.[^4] (Interpolation between calculated forward rates is used to determine complete forward LIBOR curves.)
 When a swap is valued using OIS discounting, the forward rates corresponding to the swap’s cash flows are obtained from the appropriate forward LIBOR curves. Cash flows on the swap are then calculated assuming these forward rates will occur and the cash flows are discounted at the appropriate OIS zero rates.
 
 # 9.4 OIS vs. LIBOR: WHICH IS CORRECT?
 
 As already mentioned, most derivatives dealers now use discount rates based on OIS rates when valuing collateralized derivatives (i.e., derivatives where there is a collateral
 
-[^13]: $^{4}$ Basis swaps where, for example, 1-month LIBOR is exchanged for 6-month LIBOR, provide extra information to assist in the compilation of a complete set of LIBOR forward curves corresponding to different accrual periods.
+[^4]: Basis swaps where, for example, 1-month LIBOR is exchanged for 6-month LIBOR, provide extra information to assist in the compilation of a complete set of LIBOR forward curves corresponding to different accrual periods.
 
 <!-- page 230 -->
 
-agreement similar to that outlined in Section 2.5) and discount rates based on LIBOR when valuing non-collateralized derivatives.$^{5}$ The reason most commonly given for this concerns funding costs. Collateralized derivatives are funded by the collateral and the federal funds rate (which, as we have explained, is linked to the OIS rate) is the overnight interest rate most commonly paid on collateral. In the case of non-collateralized transactions, it is argued that funding costs are higher and the discount rate should reflect this.
+agreement similar to that outlined in Section 2.5) and discount rates based on LIBOR when valuing non-collateralized derivatives.[^5] The reason most commonly given for this concerns funding costs. Collateralized derivatives are funded by the collateral and the federal funds rate (which, as we have explained, is linked to the OIS rate) is the overnight interest rate most commonly paid on collateral. In the case of non-collateralized transactions, it is argued that funding costs are higher and the discount rate should reflect this.
 
-As explained later, arguments based on funding costs are questionable because it is a long-established principle in finance that the evaluation of an investment should not depend on the way it is funded. It is the risk of the investment and its expected cash flows that are important. Finance theory leads to the conclusion that we should always use the best proxy available for the risk-free rate when discounting in situations where riskless portfolios have been set up. Arguably the OIS zero curve is as close to risk-free as we can get. It should therefore be used for discounting regardless of whether the transaction is collateralized.$^{6}$
+As explained later, arguments based on funding costs are questionable because it is a long-established principle in finance that the evaluation of an investment should not depend on the way it is funded. It is the risk of the investment and its expected cash flows that are important. Finance theory leads to the conclusion that we should always use the best proxy available for the risk-free rate when discounting in situations where riskless portfolios have been set up. Arguably the OIS zero curve is as close to risk-free as we can get. It should therefore be used for discounting regardless of whether the transaction is collateralized.[^6]
 
 # 9.5 CREDIT RISK: CVA AND DVA
 
@@ -172,9 +172,9 @@ Suppose that a bank and a counterparty have entered into a portfolio of derivati
 Suppose first that no collateral posted. If the early termination happens when the derivatives portfolio has a positive value to the bank and a negative value to the counterparty, the bank will be an unsecured creditor for an amount equal to the value of the portfolio and is likely to incur a loss because it will fail to recover the full value of the derivatives portfolio. In the opposite situation, where the portfolio has a negative value to the bank and a positive value to the counterparty, the bank makes a settlement payment to the counterparty (or to the counterparty’s liquidators) and there is no loss.
 The credit value adjustment (CVA) is the bank’s estimate of the present value of the
 
-[^6]: $^{5}$ LCH.Clearnet is a large CCP that was clearing interest rate swap transactions with a total notional principal of over $350 trillion in 2013. Its transactions are collateralized with initial margin and variation margin. Following the practice of dealers, it now uses OIS discounting rather than LIBOR discounting.
+[^5]: LCH.Clearnet is a large CCP that was clearing interest rate swap transactions with a total notional principal of over $350 trillion in 2013. Its transactions are collateralized with initial margin and variation margin. Following the practice of dealers, it now uses OIS discounting rather than LIBOR discounting.
 
-[^7]: $^{6}$ For further discussion of this, see J. Hull and A. White, “LIBOR vs. OIS: The Derivatives Discounting Dilemma,” Journal of Investment Management, 11, 3 (2013), 14–27.
+[^6]: For further discussion of this, see J. Hull and A. White, “LIBOR vs. OIS: The Derivatives Discounting Dilemma,” Journal of Investment Management, 11, 3 (2013), 14–27.
 
 <!-- page 231 -->
 
@@ -238,9 +238,9 @@ Not all derivatives practitioners would agree with these arguments. Indeed, as i
 
 <!-- page 233 -->
 
-Those banks that consider funding costs to be relevant in derivatives valuation sometimes make what is termed a funding value adjustment (FVA) for non-collateralized derivatives. The purpose of an FVA is to change the value of a derivative to what it would be if the bank’s average funding cost were used as the “risk-free” discount rate. If the bank’s average funding cost is, say, 3.8% and the risk-free discount rate used by the bank is 3%, FVA captures the impact of increasing the discount rate by 80 basis points.$^{7}$
+Those banks that consider funding costs to be relevant in derivatives valuation sometimes make what is termed a funding value adjustment (FVA) for non-collateralized derivatives. The purpose of an FVA is to change the value of a derivative to what it would be if the bank’s average funding cost were used as the “risk-free” discount rate. If the bank’s average funding cost is, say, 3.8% and the risk-free discount rate used by the bank is 3%, FVA captures the impact of increasing the discount rate by 80 basis points.[^7]
 
-FVA adjustments are controversial. Whether they withstand the test of time remains to be seen. We have already made the point that funding costs should not influence how an investment is valued. It is the riskiness of the investment that is important. CVA and DVA adjustments should be made, but much of the debate surrounding FVA seems to arise from a confusion between FVA and DVA. High-funding-cost banks that make FVA adjustments will tend to provide competitive pricing for derivatives that generate funding (e.g., the sale of options); low-funding-cost banks that make FVA adjustments will tend to provide competitive pricing for derivatives that require funding. FVA can create arbitrage opportunities for end-users. They can buy options from high-funding-cost dealers and sell the same options to low-funding-cost dealers.$^{8}$
+FVA adjustments are controversial. Whether they withstand the test of time remains to be seen. We have already made the point that funding costs should not influence how an investment is valued. It is the riskiness of the investment that is important. CVA and DVA adjustments should be made, but much of the debate surrounding FVA seems to arise from a confusion between FVA and DVA. High-funding-cost banks that make FVA adjustments will tend to provide competitive pricing for derivatives that generate funding (e.g., the sale of options); low-funding-cost banks that make FVA adjustments will tend to provide competitive pricing for derivatives that require funding. FVA can create arbitrage opportunities for end-users. They can buy options from high-funding-cost dealers and sell the same options to low-funding-cost dealers.[^8]
 
 The traders working for banks should of course be free to use any procedures they like for determining the prices at which they are prepared to trade. However, transactions have to be valued daily for accounting and other purposes. (This is referred to as marking-to-market the transactions.) Accountants working for a bank aim to value a transaction at the “exit price.” This is the current market price at which the bank could enter into an offsetting transaction. At any given time the exit price should be a price that clears the market (i.e., balances supply and demand). It should not depend on the funding cost of the bank holding the derivative.
 
@@ -251,9 +251,9 @@ The OIS rate is a rate swapped for the geometric average of the overnight federa
 
 Using OIS rates rather than LIBOR rates for discounting changes estimates of forward LIBOR rates. When OIS discounting is used, forward LIBOR rates must be
 
-[^6]: 7 As we shall see in later chapters, interest rates play two roles in the valuation of derivatives. They define the discount rate and they define the growth rate of the underlying asset in a risk-neutral world. We increase the interest rate when it is used for the first purpose but not the second. This is because the positions in the underlying asset that are used to hedge the derivative can be reposed and therefore funded at very close to the risk-free rate. Positions in derivatives cannot be reposed.
+[^7]: As we shall see in later chapters, interest rates play two roles in the valuation of derivatives. They define the discount rate and they define the growth rate of the underlying asset in a risk-neutral world. We increase the interest rate when it is used for the first purpose but not the second. This is because the positions in the underlying asset that are used to hedge the derivative can be reposed and therefore funded at very close to the risk-free rate. Positions in derivatives cannot be reposed.
 
-[^7]: $^{8}$ For further discussion of all these points, see J. Hull and A. White, “Valuing Derivatives: Funding Value Adjustments and Fair Value,” Financial Analysts Journal, forthcoming.
+[^8]: For further discussion of all these points, see J. Hull and A. White, “Valuing Derivatives: Funding Value Adjustments and Fair Value,” Financial Analysts Journal, forthcoming.
 
 <!-- page 234 -->
 

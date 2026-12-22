@@ -32,6 +32,7 @@ sources/options-futures-and-other-derivatives/
 - 按原书目录、PDF 书签一级条目与内容边界（第 840/841 页）拆分为 43 个文件：前置内容与 36 章放 `chapters/`，术语表、DerivaGem 软件说明、主要交易所、N(x) 表、作者索引与主题索引放 `reference/`；逐页核对 PDF 第 1–892 页全部覆盖且无重复。
 - 图片下载为本地 PNG 存于 `images/` 并改写为 `../images/<file>` 引用：243 张图片、243 处引用一一对应，无远端 URL 残留（未被正文引用的 1 张主题索引标题图片已移除）。
 - 例外说明：`reference/major-exchanges.md`（第 868 页，交易所与网址两列表格）与 `reference/subject-index.md`（第 875–892 页，三栏纯文本索引）的 OXR 版面结果存在列丢失或重复，按 `AGENT.md` §5.8（简单表格/纯文本页可保留 v2）使用 `scripts/pdf/oxr_pipeline.py --mode v2`（RapidDoc）的提取结果；这两个文件头标注 `engine: RapidDoc v2`，其余 41 个文件标注 `engine: OXR API`。
+- 脚注后处理：OXR 输出的脚注定义（`[^旧标签]: $^{n}$ 文本`）与正文上标（`$^{n}$`）原本没有 Markdown 引用关系，且旧标签在按页拼接后会重复。已按各文件内的印刷编号配对重写为标准 Markdown 脚注 `[^n]` 引用与定义，共 327 对（其中 12 条原本以普通文本行开头的脚注定义一并纳入）；22 条无法唯一配对的旧定义改为普通文本段落，19 处找不到对应定义或编号重复的正文上标保留为行内上标，未强行配对。
 
 ## 已知留白
 

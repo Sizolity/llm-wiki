@@ -162,7 +162,7 @@ When a new expiration date is introduced, the two or three strike prices closest
 
 For any given asset at any given time, many different option contracts may be trading. Suppose there are four expiration dates and five strike prices for options on a particular stock. If call and put options trade with every expiration date and every strike price, there are a total of 40 different contracts. All options of the same type (calls or puts) on a stock are referred to as an option class. For example, IBM calls are one class, whereas IBM puts are another class. An option series consists of all the options of a given class with the same expiration date and strike price. In other words, it refers to a particular contract that is traded. For example, IBM 200 October 2014 calls would constitute an option series.
 
-Options are referred to as in the money, at the money, or out of the money. If $S$ is the stock price and $K$ is the strike price, a call option is in the money when $S>K$, at the money when $S=K$, and out of the money when $S<K$. A put option is in the money when $S<K$, at the money when $S=K$, and out of the money when $S>K$. Clearly, an option will be exercised only when it is in the money. In the absence of transaction costs, an in-the-money option will always be exercised on the expiration date if it has not been exercised previously.$^{1}$
+Options are referred to as in the money, at the money, or out of the money. If $S$ is the stock price and $K$ is the strike price, a call option is in the money when $S>K$, at the money when $S=K$, and out of the money when $S<K$. A put option is in the money when $S<K$, at the money when $S=K$, and out of the money when $S>K$. Clearly, an option will be exercised only when it is in the money. In the absence of transaction costs, an in-the-money option will always be exercised on the expiration date if it has not been exercised previously.[^1]
 
 The intrinsic value of an option is defined as the value it would have if there were no time to maturity, so that the exercise decision had to be made immediately. For a call option, the intrinsic value is therefore $\max(S-K,0)$. For a put option, it is $\max(K-S,0)$. An in-the-money American option must be worth at least as much as its intrinsic value because the holder has the right to exercise it immediately. Often it is optimal for the holder of an in-the-money American option to wait rather than exercise immediately. The option is then said to have time value. The total value of an option can be thought of as the sum of its intrinsic value and its time value.
 
@@ -174,13 +174,13 @@ The Chicago Board Options Exchange offers FLEX (short for flexible) options on e
 
 In addition to flex options, the CBOE trades a number of other nonstandard products. Examples are:
 
-1. Options on exchange-traded funds.$^{2}$
+1. Options on exchange-traded funds.[^2]
 
 2. Weeklys. These are options that are created on a Thursday and expire on Friday of the following week.
 
-[^10]: $^{1}$ Section 20.4 provides alternative definitions, often used by traders, for in the money, out of the money, and at the money.
+[^1]: Section 20.4 provides alternative definitions, often used by traders, for in the money, out of the money, and at the money.
 
-[^11]: $^{2}$ Exchange-traded funds (ETFs) have become a popular alternative to mutual funds for investors. They are traded like stocks and are designed so that their prices reflect the value of the assets of the fund closely.
+[^2]: Exchange-traded funds (ETFs) have become a popular alternative to mutual funds for investors. They are traded like stocks and are designed so that their prices reflect the value of the assets of the fund closely.
 
 <!-- page 244 -->
 
@@ -337,13 +337,13 @@ As an example of the rules, consider an investor who writes a covered call. This
 
 The Options Clearing Corporation (OCC) performs much the same function for options markets as the clearing house does for futures markets (see Chapter 2). It guarantees that options writers will fulfill their obligations under the terms of options contracts and keeps a record of all long and short positions. The OCC has a number of members, and all option trades must be cleared through a member. If a broker is not itself a member of an exchange’s OCC, it must arrange to clear its trades with a member. Members are required to have a certain minimum amount of capital and to contribute to a special fund that can be used if any member defaults on an option obligation.
 
-The funds used to purchase an option must be deposited with the OCC by the morning of the business day following the trade. The writer of the option maintains a margin account with a broker, as described earlier.$^{3}$ The broker maintains a margin account with the OCC member that clears its trades. The OCC member in turn maintains a margin account with the OCC.
+The funds used to purchase an option must be deposited with the OCC by the morning of the business day following the trade. The writer of the option maintains a margin account with a broker, as described earlier.[^3] The broker maintains a margin account with the OCC member that clears its trades. The OCC member in turn maintains a margin account with the OCC.
 
 # Exercising an Option
 
 When an investor instructs a broker to exercise an option, the broker notifies the OCC member that clears its trades. This member then places an exercise order with the OCC. The OCC randomly selects a member with an outstanding short position in the same option. The member, using a procedure established in advance, selects a particular investor who has written the option. If the option is a call, this investor is required to sell stock at the strike price. If it is a put, the investor is required to buy stock at the
 
-[^9]: $^{3}$ The margin requirements described in the previous section are the minimum requirements specified by the OCC. A broker may require a higher margin from its clients. However, it cannot require a lower margin. Some brokers do not allow their retail clients to write uncovered options at all.
+[^3]: The margin requirements described in the previous section are the minimum requirements specified by the OCC. A broker may require a higher margin from its clients. However, it cannot require a lower margin. Some brokers do not allow their retail clients to write uncovered options at all.
 
 <!-- page 250 -->
 

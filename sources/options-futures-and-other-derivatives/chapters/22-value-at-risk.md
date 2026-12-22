@@ -51,7 +51,7 @@ If we accept that it is useful to have a single number to describe the risk of a
 
 ![](../images/8b02e4f4fc0f85cf4af91a5f.png)
 
-A measure that deals with the problem we have just mentioned is expected shortfall.$^{1}$ Whereas VaR asks the question “How bad can things get?”, expected shortfall asks “If things do get bad, how much can the company expect to lose?” Expected shortfall is the expected loss during an $N$-day period conditional on the loss being worse than the VaR loss. For example, with $X=99$ and $N=10$, the expected shortfall is the average amount the company loses over a 10-day period when the loss is worse than the 10-day 99% VaR.
+A measure that deals with the problem we have just mentioned is expected shortfall.[^1] Whereas VaR asks the question “How bad can things get?”, expected shortfall asks “If things do get bad, how much can the company expect to lose?” Expected shortfall is the expected loss during an $N$-day period conditional on the loss being worse than the VaR loss. For example, with $X=99$ and $N=10$, the expected shortfall is the average amount the company loses over a 10-day period when the loss is worse than the 10-day 99% VaR.
 
 # The Time Horizon
 
@@ -61,7 +61,7 @@ $$
 N\text{-day VaR}=1\text{-day VaR}\times\sqrt{N}
 $$
 
-[^9]: ¹ This measure, which is also known as $C-VaR$ or tail loss, was suggested by P. Artzner, F. Delbaen, J.-M. Eber, and D. Heath, “Coherent Measures of Risk,” Mathematical Finance, 9 (1999): 203–28. These authors define certain properties that a good risk measure should have and show that the standard VaR measure does not have all of them. For more details, see J. Hull, Risk Management and Financial Institutions, 3rd edn. Hoboken, NJ: Wiley, 2012.
+[^1]: This measure, which is also known as $C-VaR$ or tail loss, was suggested by P. Artzner, F. Delbaen, J.-M. Eber, and D. Heath, “Coherent Measures of Risk,” Mathematical Finance, 9 (1999): 203–28. These authors define certain properties that a good risk measure should have and show that the standard VaR measure does not have all of them. For more details, see J. Hull, Risk Management and Financial Institutions, 3rd edn. Hoboken, NJ: Wiley, 2012.
 
 <!-- page 520 -->
 
@@ -71,7 +71,7 @@ This formula is exactly true when the changes in the value of the portfolio on s
 
 Historical simulation is one popular way of estimating VaR. It involves using past data as a guide to what will happen in the future. Suppose that we want to calculate VaR for a portfolio using a one-day time horizon, a 99% confidence level, and 501 days of data. (The time horizon and confidence level are those typically used for a market risk VaR calculation; 501 is a popular choice for the number of days of data used because, as we shall see, it leads to 500 scenarios being created.) The first step is to identify the market variables affecting the portfolio. These will typically be interest rates, equity prices, commodity prices, and so on. All prices are measured in the domestic currency. For example, one market variable for a German bank is likely to be the S&P 500 measured in euros.
 
-Data are collected on movements in the market variables over the most recent 501 days. This provides 500 alternative scenarios for what can happen between today and tomorrow. Denote the first day for which we have data as Day 0, the second day as Day 1, and so on. Scenario 1 is where the percentage changes in the values of all variables are the same as they were between Day 0 and Day 1, Scenario 2 is where they are the same as between Day 1 and Day 2, and so on. For each scenario, the dollar change in the value of the portfolio between today and tomorrow is calculated. This defines a probability distribution for daily loss (gains are negative losses) in the value of our portfolio. The 99th percentile of the distribution can be estimated as the fifth-highest loss.$^{2}$ The estimate of VaR is the loss when we are at this 99th percentile point. We are 99% certain that we will not take a loss greater than the VaR estimate if the changes in market variables in the last 501 days are representative of what will happen between today and tomorrow.
+Data are collected on movements in the market variables over the most recent 501 days. This provides 500 alternative scenarios for what can happen between today and tomorrow. Denote the first day for which we have data as Day 0, the second day as Day 1, and so on. Scenario 1 is where the percentage changes in the values of all variables are the same as they were between Day 0 and Day 1, Scenario 2 is where they are the same as between Day 1 and Day 2, and so on. For each scenario, the dollar change in the value of the portfolio between today and tomorrow is calculated. This defines a probability distribution for daily loss (gains are negative losses) in the value of our portfolio. The 99th percentile of the distribution can be estimated as the fifth-highest loss.[^2] The estimate of VaR is the loss when we are at this 99th percentile point. We are 99% certain that we will not take a loss greater than the VaR estimate if the changes in market variables in the last 501 days are representative of what will happen between today and tomorrow.
 
 To express the approach algebraically, define $v_{i}$ as the value of a market variable on Day $i$ and suppose that today is Day $n$. The $i$th scenario in the historical simulation approach assumes that the value of the market variable tomorrow will be
 
@@ -81,7 +81,7 @@ Value under $i$th scenario $=v_{n}\frac{v_{i}}{v_{i-1}}$
 
 To illustrate the calculations underlying the approach, suppose that an investor in the United States owns, on September 25, 2008, a portfolio worth \$10 million consisting of investments in four stock indices: the Dow Jones Industrial Average (DJIA) in the US, the FTSE 100 in the UK, the CAC 40 in France, and the Nikkei 225 in Japan. The value of the investment in each index on September 25, 2008, is shown in Table 22.1. An Excel spreadsheet containing 501 days of historical data on the closing prices of the
 
-[^8]: $^{2}$ There are alternatives here. A case can be made for using the fifth-highest loss, the sixth-highest loss, or an average of the two. In Excel's PERCENTILE function, when there are $n$ observations and $k$ is an integer, the $k/(n-1)$ percentile is the observation ranked $k+1$. Other percentiles are calculated using linear interpolation.
+[^2]: There are alternatives here. A case can be made for using the fifth-highest loss, the sixth-highest loss, or an average of the two. In Excel's PERCENTILE function, when there are $n$ observations and $k$ is an integer, the $k/(n-1)$ percentile is the observation ranked $k+1$. Other percentiles are calculated using linear interpolation.
 
 <!-- page 521 -->
 
@@ -89,7 +89,7 @@ To illustrate the calculations underlying the approach, suppose that an investor
 
 <table><tr><td>Index</td><td>Portfolio value ($000s)</td></tr><tr><td>DJIA</td><td>4,000</td></tr><tr><td>FTSE 100</td><td>3,000</td></tr><tr><td>CAC 40</td><td>1,000</td></tr><tr><td>Nikkei 225</td><td>2,000</td></tr><tr><td>Total</td><td>10,000</td></tr></table>
 
-four indices, together with exchange rates and a complete set of VaR calculations are on the author's website:$^{3}$
+four indices, together with exchange rates and a complete set of VaR calculations are on the author's website:[^3]
 
 www.rotman.utoronto.ca/~hull/OFOD/VaRExample
 
@@ -103,7 +103,7 @@ Table 22.3 shows the values of the indices (measured in US dollars) on September
 
 <table><tr><td>Day</td><td>Date</td><td>DJIA</td><td>FTSE 100</td><td>CAC 40</td><td>Nikkei 225</td></tr><tr><td>0</td><td>Aug. 7, 2006</td><td>11,219.38</td><td>11,131.84</td><td>6,373.89</td><td>131.77</td></tr><tr><td>1</td><td>Aug. 8, 2006</td><td>11,173.59</td><td>11,096.28</td><td>6,378.16</td><td>134.38</td></tr><tr><td>2</td><td>Aug. 9, 2006</td><td>11,076.18</td><td>11,185.35</td><td>6,474.04</td><td>135.94</td></tr><tr><td>3</td><td>Aug. 10, 2006</td><td>11,124.37</td><td>11,016.71</td><td>6,357.49</td><td>135.44</td></tr><tr><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td></tr><tr><td>499</td><td>Sept. 24, 2008</td><td>10,825.17</td><td>9,438.58</td><td>6,033.93</td><td>114.26</td></tr><tr><td>500</td><td>Sept. 25, 2008</td><td>11,022.06</td><td>9,599.90</td><td>6,200.40</td><td>112.82</td></tr></table>
 
-[^9]: $^{3}$ To keep the example as straightforward as possible, only days when all four indices traded were included in the compilation of the data and dividends are not considered.
+[^3]: To keep the example as straightforward as possible, only days when all four indices traded were included in the compilation of the data and dividends are not considered.
 
 <!-- page 522 -->
 
@@ -195,7 +195,7 @@ Assume that the volatility of Microsoft is $2\%$ per day (corresponding to about
 
 It is customary in the model-building approach to assume that the expected change in a market variable over the time period considered is zero. This is not strictly true, but it is a reasonable assumption. The expected change in the price of a market variable over a short time period is generally small when compared with the standard deviation of the change. Suppose, for example, that Microsoft has an expected return of 20% per annum. Over a 1-day period, the expected return is 0.20/252, or about 0.08%, whereas the standard deviation of the return is 2%. Over a 10-day period, the expected return is $0.08\times10$, or about 0.8%, whereas the standard deviation of the return is $2\sqrt{10}$, or about 6.3%.
 
-So far, we have established that the change in the value of the portfolio of Microsoft shares over a 1-day period has a standard deviation of $200,000 and (at least approximately) a mean of zero. We assume that the change is normally distributed.$^{4}$ From the Excel NORMSINV function, $N^{-1}(0.01)=2.326$. This means that there is a 1% probability that a normally distributed variable will decrease in value by more than 2.326 standard deviations. Equivalently, it means that we are 99% certain that a normally distributed variable will not decrease in value by more than 2.326 standard deviations. The 1-day 99% VaR for our portfolio consisting of a $10 million position in Microsoft is therefore
+So far, we have established that the change in the value of the portfolio of Microsoft shares over a 1-day period has a standard deviation of $200,000 and (at least approximately) a mean of zero. We assume that the change is normally distributed.[^4] From the Excel NORMSINV function, $N^{-1}(0.01)=2.326$. This means that there is a 1% probability that a normally distributed variable will decrease in value by more than 2.326 standard deviations. Equivalently, it means that we are 99% certain that a normally distributed variable will not decrease in value by more than 2.326 standard deviations. The 1-day 99% VaR for our portfolio consisting of a $10 million position in Microsoft is therefore
 
 $$
 2.326\times200,000=\$465,300
@@ -209,7 +209,7 @@ $$
 
 Consider next a portfolio consisting of a $5 million position in AT&T, and suppose the daily volatility of AT&T is 1% (approximately 16% per year). A similar calculation
 
-[^11]: $^{4}$ To be consistent with the option pricing assumption in Chapter 15, we could assume that the price of Microsoft is lognormal tomorrow. Because 1 day is such a short period of time, this is almost indistinguishable from the assumption we do make—that the change in the stock price between today and tomorrow is normal.
+[^4]: To be consistent with the option pricing assumption in Chapter 15, we could assume that the price of Microsoft is lognormal tomorrow. Because 1 day is such a short period of time, this is almost indistinguishable from the assumption we do make—that the change in the stock price between today and tomorrow is normal.
 
 <!-- page 526 -->
 
@@ -275,7 +275,7 @@ $$
 
 <!-- page 527 -->
 
-represents the benefits of diversification. If Microsoft and AT&T were perfectly correlated, the VaR for the portfolio of both Microsoft and AT&T would equal the VaR for the Microsoft portfolio plus the VaR for the AT&T portfolio. Less than perfect correlation leads to some of the risk being “diversified away.”$^{5}$
+represents the benefits of diversification. If Microsoft and AT&T were perfectly correlated, the VaR for the portfolio of both Microsoft and AT&T would equal the VaR for the Microsoft portfolio plus the VaR for the AT&T portfolio. Less than perfect correlation leads to some of the risk being “diversified away.”[^5]
 
 # 22.4 THE LINEAR MODEL
 
@@ -308,7 +308,7 @@ $$
 
 The standard deviation of the change over $N$ days is $\sigma_{P}\sqrt{N}$, and the $99\%$ VaR for an $N$-day time horizon is $2.326\sigma_{P}\sqrt{N}$.
 
-[^15]: $^{5}$ Harry Markowitz was one of the first researchers to study the benefits of diversification to a portfolio manager. He was awarded a Nobel prize for this research in 1990. See H. Markowitz, "Portfolio Selection," Journal of Finance, 7, 1 (March 1952): 77–91.
+[^5]: Harry Markowitz was one of the first researchers to study the benefits of diversification to a portfolio manager. He was awarded a Nobel prize for this research in 1990. See H. Markowitz, "Portfolio Selection," Journal of Finance, 7, 1 (March 1952): 77–91.
 
 <!-- page 528 -->
 
@@ -403,13 +403,13 @@ Consider next an interest rate swap. As explained in Chapter 7, this can be rega
 
 # The Linear Model and Options
 
-We now consider how we might try to use the linear model when there are options. Consider first a portfolio consisting of options on a single stock whose current price is $S$. Suppose that the delta of the position (calculated in the way described in Chapter 19) is $\delta$.$^{6}$ Since $\delta$ is the rate of change of the value of the portfolio with $S$, it is approximately true that
+We now consider how we might try to use the linear model when there are options. Consider first a portfolio consisting of options on a single stock whose current price is $S$. Suppose that the delta of the position (calculated in the way described in Chapter 19) is $\delta$.[^6] Since $\delta$ is the rate of change of the value of the portfolio with $S$, it is approximately true that
 
 $$
 \delta=\frac{\Delta P}{\Delta S}
 $$
 
-[^10]: $^{6}$ Normally we denote the delta and gamma of a portfolio by $\Delta$ and $\Gamma$. In this section and the next, we use the lower case Greek letters $\delta$ and $\gamma$ to avoid overworking $\Delta$.
+[^6]: Normally we denote the delta and gamma of a portfolio by $\Delta$ and $\Gamma$. In this section and the next, we use the lower case Greek letters $\delta$ and $\gamma$ to avoid overworking $\Delta$.
 
 <!-- page 531 -->
 
@@ -474,7 +474,7 @@ $$
 
 When a portfolio includes options, the linear model is an approximation. It does not take account of the gamma of the portfolio. As discussed in Chapter 19, delta is defined as the rate of change of the portfolio value with respect to an underlying market variable and gamma is defined as the rate of change of the delta with respect to the market variable. Gamma measures the curvature of the relationship between the portfolio value and an underlying market variable.
 
-Figure 22.4 shows the impact of a nonzero gamma on the probability distribution of the value of the portfolio. When gamma is positive, the probability distribution tends to be positively skewed; when gamma is negative, it tends to be negatively skewed. Figures 22.5 and 22.6 illustrate the reason for this result. Figure 22.5 shows the relationship between the value of a long call option and the price of the underlying asset. A long call is an example of an option position with positive gamma. The figure shows that, when the probability distribution for the price of the underlying asset at the end of 1 day is normal, the probability distribution for the option price is positively skewed.$^{7}$ Figure 22.6 shows the relationship between the value of a short call position and the price of the underlying asset. A short call position has a negative gamma. In this case, we see that a normal distribution for the price of the underlying asset at the end of 1 day gets mapped into a negatively skewed distribution for the value of the option position.
+Figure 22.4 shows the impact of a nonzero gamma on the probability distribution of the value of the portfolio. When gamma is positive, the probability distribution tends to be positively skewed; when gamma is negative, it tends to be negatively skewed. Figures 22.5 and 22.6 illustrate the reason for this result. Figure 22.5 shows the relationship between the value of a long call option and the price of the underlying asset. A long call is an example of an option position with positive gamma. The figure shows that, when the probability distribution for the price of the underlying asset at the end of 1 day is normal, the probability distribution for the option price is positively skewed.[^7] Figure 22.6 shows the relationship between the value of a short call position and the price of the underlying asset. A short call position has a negative gamma. In this case, we see that a normal distribution for the price of the underlying asset at the end of 1 day gets mapped into a negatively skewed distribution for the value of the option position.
 
 The VaR for a portfolio is critically dependent on the left tail of the probability distribution of the portfolio value. For example, when the confidence level used is 99%, the VaR is the value in the left tail below which there is only 1% of the distribution. As indicated in Figures 22.4a and 22.5, a positive gamma portfolio tends to have a less heavy left tail than the normal distribution. If the distribution of $\Delta P$ is normal, the calculated VaR tends to be too high. Similarly, as indicated in Figures 22.4b and 22.6, a negative gamma portfolio tends to have a heavier left tail than the normal distribution. If the distribution of $\Delta P$ is normal, the calculated VaR tends to be too low.
 
@@ -484,7 +484,7 @@ For a more accurate estimate of VaR than that given by the linear model, both de
 
 ![](../images/9df5d9cbc6e5fe0c3777e4ab.png)
 
-[^7]: 7 As mentioned in footnote 4, we can use the normal distribution as an approximation to the lognormal distribution in VaR calculations.
+[^7]: As mentioned in footnote 4, we can use the normal distribution as an approximation to the lognormal distribution in VaR calculations.
 
 <!-- page 533 -->
 
@@ -504,7 +504,7 @@ $$
 \Delta P=\delta\Delta S+\frac{1}{2}\gamma(\Delta S)^{2}
 $$
 
-is an improvement over the approximation in equation (22.4).$^{8}$ Setting
+is an improvement over the approximation in equation (22.4).[^8] Setting
 
 $$
 \Delta x=\frac{\Delta S}{S}
@@ -534,16 +534,16 @@ $$
 \nu_{i\,j}=\frac{\partial^{2}P}{\partial S_{i}\partial S_{j}}
 $$
 
-Equation (22.7) is not as easy to work with as equation (22.1), but it can be used to calculate moments for $\Delta P$. A result in statistics known as the Cornish–Fisher expansion can be used to estimate percentiles of the probability distribution from the moments.$^{9}$
+Equation (22.7) is not as easy to work with as equation (22.1), but it can be used to calculate moments for $\Delta P$. A result in statistics known as the Cornish–Fisher expansion can be used to estimate percentiles of the probability distribution from the moments.[^9]
 
 # 22.6 MONTE CARLO SIMULATION
 
 As an alternative to the procedure described so far, the model-building approach can be implemented using Monte Carlo simulation to generate the probability distribution
 
-[^21]: $^{8}$ The Taylor series expansion in the appendix to Chapter 19 suggests the approximation
+[^8]: The Taylor series expansion in the appendix to Chapter 19 suggests the approximation
 $\Delta P=\Theta\Delta t+\delta\Delta S+\frac{1}{2}\gamma(\Delta S)^{2}$
 when terms of higher order than $\Delta t$ are ignored. In practice, the $\Theta\Delta t$ term is so small that it is usually ignored.
-$^{9}$ See Technical Note 10 at www.rotman.utoronto.ca/~hull/TechnicalNotes for details of the calculation of moments and the use of Cornish–Fisher expansions. When there is a single underlying variable, $E(\Delta P)=0.5S^{2}\gamma\sigma^{2}$, $E(\Delta P^{2})=S^{2}\delta^{2}\sigma^{2}+0.75S^{4}\gamma^{2}\sigma^{4}$, and $E(\Delta P^{3})=4.5S^{4}\delta^{2}\gamma\sigma^{4}+1.875S^{6}\gamma^{3}\sigma^{6}$, where $S$ is the value of the variable and $\sigma$ is its daily volatility. Sample Application E in the DerivaGem Applications implements the Cornish–Fisher expansion method for this case.
+[^9]: See Technical Note 10 at www.rotman.utoronto.ca/~hull/TechnicalNotes for details of the calculation of moments and the use of Cornish–Fisher expansions. When there is a single underlying variable, $E(\Delta P)=0.5S^{2}\gamma\sigma^{2}$, $E(\Delta P^{2})=S^{2}\delta^{2}\sigma^{2}+0.75S^{4}\gamma^{2}\sigma^{4}$, and $E(\Delta P^{3})=4.5S^{4}\delta^{2}\gamma\sigma^{4}+1.875S^{6}\gamma^{3}\sigma^{6}$, where $S$ is the value of the variable and $\sigma$ is its daily volatility. Sample Application E in the DerivaGem Applications implements the Cornish–Fisher expansion method for this case.
 
 <!-- page 535 -->
 
@@ -551,7 +551,7 @@ for $\Delta P$. Suppose we wish to calculate a 1-day VaR for a portfolio. The pr
 
 1. Value the portfolio today in the usual way using the current values of market variables.
 
-2. Sample once from the multivariate normal probability distribution of the $\Delta x_{i}$.$^{10}$
+2. Sample once from the multivariate normal probability distribution of the $\Delta x_{i}$.[^10]
 
 3. Use the values of the $\Delta x_{i}$ that are sampled to determine the value of each market variable at the end of one day.
 
@@ -561,9 +561,9 @@ for $\Delta P$. Suppose we wish to calculate a 1-day VaR for a portfolio. The pr
 
 6. Repeat Steps 2 to 5 many times to build up a probability distribution for $\Delta P$.
 
-The VaR is calculated as the appropriate percentile of the probability distribution of $\Delta P$. Suppose, for example, that we calculate 5,000 different sample values of $\Delta P$ in the way just described. The 1-day 99% VaR is the value of $\Delta P$ for the 50th worst outcome; the 1-day VaR 95% is the value of $\Delta P$ for the 250th worst outcome; and so on.$^{11}$ The $N$-day VaR is usually assumed to be the 1-day VaR multiplied by $\sqrt{N}$.$^{12}$
+The VaR is calculated as the appropriate percentile of the probability distribution of $\Delta P$. Suppose, for example, that we calculate 5,000 different sample values of $\Delta P$ in the way just described. The 1-day 99% VaR is the value of $\Delta P$ for the 50th worst outcome; the 1-day VaR 95% is the value of $\Delta P$ for the 250th worst outcome; and so on.[^11] The $N$-day VaR is usually assumed to be the 1-day VaR multiplied by $\sqrt{N}$.[^12]
 
-The drawback of Monte Carlo simulation is that it tends to be slow because a company's complete portfolio (which might consist of hundreds of thousands of different instruments) has to be revalued many times.$^{13}$ One way of speeding things up is to assume that equation (22.7) describes the relationship between $\Delta P$ and the $\Delta x_{i}$. We can then jump straight from Step 2 to Step 5 in the Monte Carlo simulation and avoid the need for a complete revaluation of the portfolio. This is sometimes referred to as the partial simulation approach. A similar approach is sometimes used when implementing historical simulation.
+The drawback of Monte Carlo simulation is that it tends to be slow because a company's complete portfolio (which might consist of hundreds of thousands of different instruments) has to be revalued many times.[^13] One way of speeding things up is to assume that equation (22.7) describes the relationship between $\Delta P$ and the $\Delta x_{i}$. We can then jump straight from Step 2 to Step 5 in the Monte Carlo simulation and avoid the need for a complete revaluation of the portfolio. This is sometimes referred to as the partial simulation approach. A similar approach is sometimes used when implementing historical simulation.
 
 # 22.7 COMPARISON OF APPROACHES
 
@@ -571,17 +571,17 @@ We have discussed two methods for estimating VaR: the historical simulation appr
 
 The historical simulation approach has the advantage that historical data determine the joint probability distribution of the market variables. It also avoids the need for
 
-[^12]: $^{10}$ One way of doing so is given in Section 21.6.
+[^10]: One way of doing so is given in Section 21.6.
 
-[^13]: $^{11}$ As in the case of historical simulation, extreme value theory can be used to “smooth the tails” so that better estimates of extreme percentiles are obtained.
+[^11]: As in the case of historical simulation, extreme value theory can be used to “smooth the tails” so that better estimates of extreme percentiles are obtained.
 
-[^14]: $^{12}$ This is only approximately true when the portfolio includes options, but it is the assumption that is made in practice for most VaR calculation methods.
+[^12]: This is only approximately true when the portfolio includes options, but it is the assumption that is made in practice for most VaR calculation methods.
 
-[^15]: $^{13}$ An approach for limiting the number of portfolio revaluations is proposed in F. Jamshidian and Y. Zhu “Scenario simulation model: theory and methodology,” Finance and Stochastics, 1 (1997), 43–67.
+[^13]: An approach for limiting the number of portfolio revaluations is proposed in F. Jamshidian and Y. Zhu “Scenario simulation model: theory and methodology,” Finance and Stochastics, 1 (1997), 43–67.
 
 <!-- page 536 -->
 
-cash-flow mapping. The main disadvantages of historical simulation are that it is computationally slow and does not easily allow volatility updating schemes to be used.$^{14}$
+cash-flow mapping. The main disadvantages of historical simulation are that it is computationally slow and does not easily allow volatility updating schemes to be used.[^14]
 One disadvantage of the model-building approach is that it tends to give poor results for low-delta portfolios (see Problem 22.21).
 
 # 22.8 STRESS TESTING AND BACK TESTING
@@ -602,7 +602,7 @@ Whatever the method used for calculating VaR, an important reality check is back
 
 One approach to handling the risk arising from groups of highly correlated market variables is principal components analysis. This is a standard statistical tool with many
 
-[^10]: $^{14}$ For a way of adapting the historical simulation approach to incorporate volatility updating, see J. Hull and A. White. “Incorporating volatility updating into the historical simulation method for value-at-risk,” Journal of Risk 1, No. 1 (1998): 5–19.
+[^14]: For a way of adapting the historical simulation approach to incorporate volatility updating, see J. Hull and A. White. “Incorporating volatility updating into the historical simulation method for value-at-risk,” Journal of Risk 1, No. 1 (1998): 5–19.
 
 <!-- page 537 -->
 
@@ -612,7 +612,7 @@ One approach to handling the risk arising from groups of highly correlated marke
 
 applications in risk management. It takes historical data on movements in the market variables and attempts to define a set of components or factors that explain the movements.
 
-The approach is best illustrated with an example. The market variables we will consider are swap rates with maturities 1 year, 2 years 3 years, 4 years, 5 years, 7 years, 10 years, and 30 years. Tables 22.7 and 22.8 show results produced for these market variables using 2,780 daily observations between 2000 and 2011. The first column in Table 22.7 shows the maturities of the rates that were considered. The remaining eight columns in the table show the eight factors (or principal components) describing the rate moves. The first factor, shown in the column labeled PC1, corresponds to a roughly parallel shift in the yield curve. When we have one unit of that factor, the 1-year rate increases by 0.216 basis points, the 2-year rate increases by 0.331 basis points, and so on. The second factor is shown in the column labeled PC2. It corresponds to a “twist” or change of slope of the yield curve. Rates between 1 year and 4 years move in one direction; rates between 5 years and 30 years move in the other direction. The third factor corresponds to a “bowing” of the yield curve. Relatively short rates (1 year and 2 year) and relatively long rates (10 year and 30 year) move in one direction; the intermediate rates move in the other direction. The interest rate move for a particular factor is known as factor loading. In our example, the first factor’s loading for the 1-year rate is 0.216.$^{15}$
+The approach is best illustrated with an example. The market variables we will consider are swap rates with maturities 1 year, 2 years 3 years, 4 years, 5 years, 7 years, 10 years, and 30 years. Tables 22.7 and 22.8 show results produced for these market variables using 2,780 daily observations between 2000 and 2011. The first column in Table 22.7 shows the maturities of the rates that were considered. The remaining eight columns in the table show the eight factors (or principal components) describing the rate moves. The first factor, shown in the column labeled PC1, corresponds to a roughly parallel shift in the yield curve. When we have one unit of that factor, the 1-year rate increases by 0.216 basis points, the 2-year rate increases by 0.331 basis points, and so on. The second factor is shown in the column labeled PC2. It corresponds to a “twist” or change of slope of the yield curve. Rates between 1 year and 4 years move in one direction; rates between 5 years and 30 years move in the other direction. The third factor corresponds to a “bowing” of the yield curve. Relatively short rates (1 year and 2 year) and relatively long rates (10 year and 30 year) move in one direction; the intermediate rates move in the other direction. The interest rate move for a particular factor is known as factor loading. In our example, the first factor’s loading for the 1-year rate is 0.216.[^15]
 
 Because there are eight rates and eight factors, the interest rate changes observed on any given day can always be expressed as a linear sum of the factors by solving a set of eight simultaneous equations. The quantity of a particular factor in the interest rate changes on a particular day is known as the factor score for that day.
 
@@ -620,7 +620,7 @@ The importance of a factor is measured by the standard deviation of its factor s
 
 Software for carrying out the calculations underlying Tables 22.7 and 22.8 is on the
 
-[^7]: $^{15}$ The factor loadings have the property that the sum of their squares for each factor is 1.0. Also, note that a factor is not changed if the signs of all its factor loadings are reversed.
+[^15]: The factor loadings have the property that the sum of their squares for each factor is 1.0. Also, note that a factor is not changed if the signs of all its factor loadings are reversed.
 
 <!-- page 538 -->
 
@@ -650,7 +650,7 @@ of the variance in the data; the third factor accounts for a further 1.3% of the
 
 dependent instruments to movements in these factors instead of considering all eight interest rates.
 
-The three most important factors from Table 22.7 are plotted in Figure 22.7.$^{16}$
+The three most important factors from Table 22.7 are plotted in Figure 22.7.[^16]
 
 # Using Principal Components Analysis to Calculate VaR
 
@@ -687,7 +687,7 @@ A principal components analysis can in theory be used for market variables other
 
 <table><tr><td>3-year rate</td><td>4-year rate</td><td>5-year rate</td><td>7-year rate</td><td>10-year rate</td></tr><tr><td>+10</td><td>+4</td><td>-8</td><td>-7</td><td>+2</td></tr></table>
 
-[^16]: $^{16}$ Results similar to those described here, concerning the nature of the factors and the amount of the total risk they account for, are obtained when a principal components analysis is used to explain the movements in almost any yield curve in any country.
+[^16]: Results similar to those described here, concerning the nature of the factors and the amount of the total risk they account for, are obtained when a principal components analysis is used to explain the movements in almost any yield curve in any country.
 
 <!-- page 540 -->
 

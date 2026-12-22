@@ -20,7 +20,7 @@ A package is a portfolio consisting of standard European calls, standard Europea
 
 <!-- page 622 -->
 
-Often a package is structured by traders so that it has zero cost initially. An example is a range forward contract.$^{1}$ This was discussed in Section 17.2. It consists of a long call and a short put or a short call and a long put. The call strike price is greater than the put strike price and the strike prices are chosen so that the value of the call equals the value of the put.
+Often a package is structured by traders so that it has zero cost initially. An example is a range forward contract.[^1] This was discussed in Section 17.2. It consists of a long call and a short put or a short call and a long put. The call strike price is greater than the put strike price and the strike prices are chosen so that the value of the call equals the value of the put.
 
 It is worth noting that any derivative can be converted into a zero-cost product by deferring payment until maturity. Consider a European call option. If $c$ is the cost of the option when payment is made at time zero, then $A=ce^{rT}$ is the cost when payment is made at time $T$, the maturity of the option. The payoff is then $\max(S_{T}-K,0)-A$ or $\max(S_{T}-K-A,-A)$. When the strike price, $K$, equals the forward price, other names for a deferred payment option are break forward, Boston option, forward with optional exit, and cancelable forward.
 
@@ -51,7 +51,7 @@ $$
 H_{1}=K\frac{\alpha_{1}}{\alpha_{1}-1}
 $$
 
-[^12]: $^{1}$ Other names used for a range forward contract are zero-cost collar, flexible forward, cylinder option, option fence, min-max, and forward band.
+[^1]: Other names used for a range forward contract are zero-cost collar, flexible forward, cylinder option, option fence, min-max, and forward band.
 
 <!-- page 623 -->
 
@@ -170,7 +170,7 @@ Compound options are options on options. There are four main types of compound o
 
 right to buy the underlying asset for the second strike price, $K_{2}$, on the second exercise date, $T_{2}$. The compound option will be exercised on the first exercise date only if the value of the option on that date is greater than the first strike price.
 
-When the usual geometric Brownian motion assumption is made, European-style compound options can be valued analytically in terms of integrals of the bivariate normal distribution.$^{2}$ With our usual notation, the value at time zero of a European call option on a call option is
+When the usual geometric Brownian motion assumption is made, European-style compound options can be valued analytically in terms of integrals of the bivariate normal distribution.[^2] With our usual notation, the value at time zero of a European call option on a call option is
 
 $$
 S_{0}e^{-qT_2}M(a_{1},b_{1};\sqrt{T_{1}/T_{2}})-K_{2}e^{-rT_2}M(a_{2},b_{2};\sqrt{T_{1}/T_{2}})-e^{-rT_1}K_{1}N(a_{2})
@@ -186,7 +186,7 @@ $$
 b_{1}=\frac{\ln(S_{0}/K_{2})+(r-q+\sigma^{2}/2)T_{2}}{\sigma\sqrt{T_{2}}},\quad b_{2}=b_{1}-\sigma\sqrt{T_{2}}
 $$
 
-The function $M(a,b:\rho)$ is the cumulative bivariate normal distribution function that the first variable will be less than $a$ and the second will be less than $b$ when the coefficient of correlation between the two is $\rho$.$^{3}$ The variable $S^{*}$ is the asset price at time $T_{1}$ for which the option price at time $T_{1}$ equals $K_{1}$. If the actual asset price is above $S^{*}$ at time $T_{1}$, the first option will be exercised; if it is not above $S^{*}$, the option expires worthless.
+The function $M(a,b:\rho)$ is the cumulative bivariate normal distribution function that the first variable will be less than $a$ and the second will be less than $b$ when the coefficient of correlation between the two is $\rho$.[^3] The variable $S^{*}$ is the asset price at time $T_{1}$ for which the option price at time $T_{1}$ equals $K_{1}$. If the actual asset price is above $S^{*}$ at time $T_{1}$, the first option will be exercised; if it is not above $S^{*}$, the option expires worthless.
 With similar notation, the value of a European put on a call is
 
 $$
@@ -217,10 +217,10 @@ where $c$ is the value of the call underlying the option and $p$ is the value of
 
 If the options underlying the chooser option are both European and have the same strike price, put-call parity can be used to provide a valuation formula. Suppose that $S_{1}$
 
-[^18]: $^{2}$ See R. Geske, “The Valuation of Compound Options,” Journal of Financial Economics, 7 (1979): 63–81;
+[^2]: See R. Geske, “The Valuation of Compound Options,” Journal of Financial Economics, 7 (1979): 63–81;
 M. Rubinstein, “Double Trouble,” Risk, December 1991/January 1992: 53–56.
 
-[^20]: $^{3}$ See Technical Note 5 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a numerical procedure for calculating $M$. A function for calculating $M$ is also on the website.
+[^3]: See Technical Note 5 at www.rotman.utoronto.ca/~hull/TechnicalNotes for a numerical procedure for calculating $M$. A function for calculating $M$ is also on the website.
 
 <!-- page 627 -->
 
@@ -363,22 +363,22 @@ $$
 p_{\mathrm{do}}=p-p_{\mathrm{di}}
 $$
 
-All of these valuations make the usual assumption that the probability distribution for the asset price at a future time is lognormal. An important issue for barrier options is the frequency with which the asset price, $S$, is observed for purposes of determining whether the barrier has been reached. The analytic formulas given in this section assume that $S$ is observed continuously and sometimes this is the case.$^{4}$ Often, the terms of a contract state that $S$ is observed periodically; for example, once a day at 3 p.m. Broadie, Glasserman, and Kou provide a way of adjusting the formulas we have just given for the situation where the price of the underlying is observed discretely.$^{5}$ The barrier level $H$ is replaced by $He^{0.5826\sigma\sqrt{T/m}}$ for an up-and-in or up-and-out option and by $He^{-0.5826\sigma\sqrt{T/m}}$ for a down-and-in or down-and-out option, where $m$ is the number of times the asset price is observed (so that $T/m$ is the time interval between observations).
+All of these valuations make the usual assumption that the probability distribution for the asset price at a future time is lognormal. An important issue for barrier options is the frequency with which the asset price, $S$, is observed for purposes of determining whether the barrier has been reached. The analytic formulas given in this section assume that $S$ is observed continuously and sometimes this is the case.[^4] Often, the terms of a contract state that $S$ is observed periodically; for example, once a day at 3 p.m. Broadie, Glasserman, and Kou provide a way of adjusting the formulas we have just given for the situation where the price of the underlying is observed discretely.[^5] The barrier level $H$ is replaced by $He^{0.5826\sigma\sqrt{T/m}}$ for an up-and-in or up-and-out option and by $He^{-0.5826\sigma\sqrt{T/m}}$ for a down-and-in or down-and-out option, where $m$ is the number of times the asset price is observed (so that $T/m$ is the time interval between observations).
 
 Barrier options often have quite different properties from regular options. For example, sometimes vega is negative. Consider an up-and-out call option when the asset price is close to the barrier level. As volatility increases, the probability that the barrier will be hit increases. As a result, a volatility increase can cause the price of the barrier option to decrease in these circumstances.
 
-One disadvantage of the barrier options we have considered so far is that a “spike” in the asset price can cause the option to be knocked in or out. An alternative structure is a Parisian option, where the asset price has to be above or below the barrier for a period of time for the option to be knocked in or out. For example, a down-and-out Parisian put option with a strike price equal to 90% of the initial asset price and a barrier at 75% of the initial asset price might specify that the option is knocked out if the asset price is below the barrier for 50 days. The confirmation might specify that the 50 days are a “continuous period of 50 days” or “any 50 days during the option’s life.” Parisian options are more difficult to value than regular barrier options.$^{6}$ Monte Carlo simulation and binomial trees can be used with the enhancements discussed in Sections 27.5 and 27.6.
+One disadvantage of the barrier options we have considered so far is that a “spike” in the asset price can cause the option to be knocked in or out. An alternative structure is a Parisian option, where the asset price has to be above or below the barrier for a period of time for the option to be knocked in or out. For example, a down-and-out Parisian put option with a strike price equal to 90% of the initial asset price and a barrier at 75% of the initial asset price might specify that the option is knocked out if the asset price is below the barrier for 50 days. The confirmation might specify that the 50 days are a “continuous period of 50 days” or “any 50 days during the option’s life.” Parisian options are more difficult to value than regular barrier options.[^6] Monte Carlo simulation and binomial trees can be used with the enhancements discussed in Sections 27.5 and 27.6.
 As a result,
 
 # 26.10 BINARY OPTIONS
 
 Binary options are options with discontinuous payoffs. A simple example of a binary option is a cash-or-nothing call. This pays off nothing if the asset price ends up below
 
-[^10]: $^{4}$ One way to track whether a barrier has been reached from below (above) is to send a limit order to the exchange to sell (buy) the asset at the barrier price and see whether the order is filled.
+[^4]: One way to track whether a barrier has been reached from below (above) is to send a limit order to the exchange to sell (buy) the asset at the barrier price and see whether the order is filled.
 
-[^11]: $^{5}$ M. Broadie, P. Glasserman, and S. G. Kou, “A Continuity Correction for Discrete Barrier Options,” Mathematical Finance 7, 4 (October 1997): 325–49.
+[^5]: M. Broadie, P. Glasserman, and S. G. Kou, “A Continuity Correction for Discrete Barrier Options,” Mathematical Finance 7, 4 (October 1997): 325–49.
 
-[^12]: 6 See, for example, M. Chesney, J. Cornwall, M. Jeanblanc-Picqué, G. Kentwell, and M. Yor, “Parisian pricing,” Risk, 10, 1 (1997), 77–79.
+[^6]: See, for example, M. Chesney, J. Cornwall, M. Jeanblanc-Picqué, G. Kentwell, and M. Yor, “Parisian pricing,” Risk, 10, 1 (1997), 77–79.
 
 <!-- page 630 -->
 
@@ -391,7 +391,7 @@ A regular European call option is equivalent to a long position in an asset-or-n
 # 26.11 LOOKBACK OPTIONS
 
 The payoffs from lookback options depend on the maximum or minimum asset price reached during the life of the option. The payoff from a floating lookback call is the amount that the final asset price exceeds the minimum asset price achieved during the life of the option. The payoff from a floating lookback put is the amount by which the maximum asset price achieved during the life of the option exceeds the final asset price.
-Valuation formulas have been produced for floating lookbacks.$^{7}$ The value of a floating lookback call at time zero is
+Valuation formulas have been produced for floating lookbacks.[^7] The value of a floating lookback call at time zero is
 
 $$
 c_{\text{fl}}=S_{0}e^{-qT}N(a_{1})-S_{0}e^{-qT}\frac{\sigma^{2}}{2(r-q)}N(-a_{1})-S_{\min}e^{-rT}\left[N(a_{2})-\frac{\sigma^{2}}{2(r-q)}e^{Y_1}N(-a_{3})\right]
@@ -417,7 +417,7 @@ $$
 
 and $S_{\min}$ is the minimum asset price achieved to date. (If the lookback has just been originated, $S_{\min}=S_{0}$.) See Problem 26.23 for the $r=q$ case.
 
-[^12]: 7 See B. Goldman, H. Sosin, and M. A. Gatto, “Path-Dependent Options: Buy at the Low, Sell at the High,” Journal of Finance, 34 (December 1979): 1111–27.; M. Garman, “Recollection in Tranquility,” Risk, March (1989): 16–19.
+[^7]: See B. Goldman, H. Sosin, and M. A. Gatto, “Path-Dependent Options: Buy at the Low, Sell at the High,” Journal of Finance, 34 (December 1979): 1111–27.; M. Garman, “Recollection in Tranquility,” Risk, March (1989): 16–19.
 
 <!-- page 631 -->
 
@@ -453,7 +453,7 @@ A floating lookback call is a way that the holder can buy the underlying asset a
 
 Consider a newly issued floating lookback put on a non-dividend-paying stock where the stock price is $50$, the stock price volatility is $40\%$ per annum, the risk-free rate is $10\%$ per annum, and the time to maturity is $3$ months. In this case, $S_{max}=50$, $S_{0}=50$, $r=0.1$, $q=0$, $\sigma=0.4$, and $T=0.25$, $b_{1}=-0.025$, $b_{2}=-0.225$, $b_{3}=0.025$, and $Y_{2}=0$, so that the value of the lookback put is $7.79$. A newly issued floating lookback call on the same stock is worth $8.04$.
 
-In a fixed lookback option, a strike price is specified. For a fixed lookback call option, the payoff is the same as a regular European call option except that the final asset price is replaced by the maximum asset price achieved during the life of the option. For a fixed lookback put option, the payoff is the same as a regular European put option except that the the final asset price is replaced by the minimum asset price achieved during the life of the option. Define $S_{max}^{*}=\max(S_{max},K)$, where as before $S_{max}$ is the maximum asset price achieved to date and $K$ is the strike price. Also, define $p_{fi}^{*}$ as the value of a floating lookback put which lasts for the same period as the fixed lookback call when the actual maximum asset price so far, $S_{max}$, is replaced by $S_{max}^{*}$. A put-call parity type of argument shows that the value of the fixed lookback call option, $c_{fix}$ is given by$^{8}$
+In a fixed lookback option, a strike price is specified. For a fixed lookback call option, the payoff is the same as a regular European call option except that the final asset price is replaced by the maximum asset price achieved during the life of the option. For a fixed lookback put option, the payoff is the same as a regular European put option except that the the final asset price is replaced by the minimum asset price achieved during the life of the option. Define $S_{max}^{*}=\max(S_{max},K)$, where as before $S_{max}$ is the maximum asset price achieved to date and $K$ is the strike price. Also, define $p_{fi}^{*}$ as the value of a floating lookback put which lasts for the same period as the fixed lookback call when the actual maximum asset price so far, $S_{max}$, is replaced by $S_{max}^{*}$. A put-call parity type of argument shows that the value of the fixed lookback call option, $c_{fix}$ is given by[^8]
 
 $$
 c_{\mathrm{fix}}=p_{\mathrm{fl}}^{*}+S_{0}e^{-qT}-Ke^{-rT}
@@ -465,13 +465,13 @@ $$
 p_{\mathrm{fix}}=c_{\mathrm{fl}}^{*}+Ke^{-rT}-S_{0}e^{-qT}
 $$
 
-[^16]: ^8 The argument was proposed by H. Y. Wong and Y. K. Kwok, “Sub-replication and Replenishing Premium: Efficient Pricing of Multi-state Lookbacks,” Review of Derivatives Research, 6 (2003), 83–106.
+[^8]: The argument was proposed by H. Y. Wong and Y. K. Kwok, “Sub-replication and Replenishing Premium: Efficient Pricing of Multi-state Lookbacks,” Review of Derivatives Research, 6 (2003), 83–106.
 
 <!-- page 632 -->
 
 where $c_{fi}^{*}$ is the value of a floating lookback call that lasts for the same period as the fixed lookback put when the actual minimum asset price so far, $S_{min}$, is replaced by $S_{min}^{*}$. This shows that the equations given above for floating lookbacks can be modified to price fixed lookbacks.
 
-Lookbacks are appealing to investors, but very expensive when compared with regular options. As with barrier options, the value of a lookback option is liable to be sensitive to the frequency with which the asset price is observed for the purposes of computing the maximum or minimum. The formulas above assume that the asset price is observed continuously. Broadie, Glasserman, and Kou provide a way of adjusting the formulas we have just given for the situation where the asset price is observed discretely.$^{9}$
+Lookbacks are appealing to investors, but very expensive when compared with regular options. As with barrier options, the value of a lookback option is liable to be sensitive to the frequency with which the asset price is observed for the purposes of computing the maximum or minimum. The formulas above assume that the asset price is observed continuously. Broadie, Glasserman, and Kou provide a way of adjusting the formulas we have just given for the situation where the asset price is observed discretely.[^9]
 
 # 26.12 SHOUT OPTIONS
 
@@ -491,13 +491,13 @@ A shout option is valued by constructing a binomial or trinomial tree for the un
 
 Asian options are options where the payoff depends on the arithmetic average of the price of the underlying asset during the life of the option. The payoff from an average price call is $\max(0,S_{\text{ave}}-K)$ and that from an average price put is $\max(0,K-S_{\text{ave}})$, where $S_{\text{ave}}$ is the average price of the underlying asset. Average price options are less
 
-[^10]: $^{9}$ M. Broadie, P. Glasserman, and S.G. Kou, “Connecting Discrete and Continuous Path-Dependent Options,” Finance and Stochastics, 2 (1998): 1–28.
+[^9]: M. Broadie, P. Glasserman, and S.G. Kou, “Connecting Discrete and Continuous Path-Dependent Options,” Finance and Stochastics, 2 (1998): 1–28.
 
 <!-- page 633 -->
 
 expensive than regular options and are arguably more appropriate than regular options for meeting some of the needs of corporate treasurers. Suppose that a US corporate treasurer expects to receive a cash flow of 100 million Australian dollars spread evenly over the next year from the company’s Australian subsidiary. The treasurer is likely to be interested in an option that guarantees that the average exchange rate realized during the year is above some level. An average price put option can achieve this more effectively than regular put options.
 
-Average price options can be valued using similar formulas to those used for regular options if it is assumed that $S_{ave}$ is lognomal. As it happens, when the usual assumption is made for the process followed by the asset price, this is a reasonable assumption.$^{10}$ A popular approach is to fit a lognormal distribution to the first two moments of $S_{ave}$ and use Black's model.$^{11}$ Suppose that $M_{1}$ and $M_{2}$ are the first two moments of $S_{ave}$. The value of average price calls and puts are given by equations (18.9) and (18.10), with
+Average price options can be valued using similar formulas to those used for regular options if it is assumed that $S_{ave}$ is lognomal. As it happens, when the usual assumption is made for the process followed by the asset price, this is a reasonable assumption.[^10] A popular approach is to fit a lognormal distribution to the first two moments of $S_{ave}$ and use Black's model.[^11] Suppose that $M_{1}$ and $M_{2}$ are the first two moments of $S_{ave}$. The value of average price calls and puts are given by equations (18.9) and (18.10), with
 
 $$
 F_{0}=M_{1}\tag{26.3}
@@ -533,9 +533,9 @@ where $F_{i}$ and $\sigma_{i}$ are the forward price and implied volatility for 
 
 Consider a newly issued average price call option on a non-dividend-paying stock where the stock price is 50, the strike price is 50, the stock price volatility is 40% per annum, the risk-free rate is 10% per annum, and the time to maturity is 1 year. In this case, $S_{0}=50$, $K=50$, $r=0.1$, $q=0$, $\sigma=0.4$, and $T=1$. If the average is calculated continuously, $M_{1}=52.59$ and $M_{2}=2,922.76$. From equations (26.3) and (26.4), $F_{0}=52.59$ and $\sigma=23.54\%$. Equation (18.9), with $K=50$, $T=1$, and $r=0.1$, gives the value of the option as 5.62. When 12, 52, and 250 observations are used for the average, the price is 6.00, 5.70, and 5.63, respectively.
 
-[^16]: $^{10}$ When the asset price follows geometric Brownian motion, the geometric average of the price is exactly lognormal and the arithmetic average is approximately lognormal.
+[^10]: When the asset price follows geometric Brownian motion, the geometric average of the price is exactly lognormal and the arithmetic average is approximately lognormal.
 
-[^19]: $^{11}$ See S. M. Turnbull and L. M. Wakeman, “A Quick Algorithm for Pricing European Average Options,” Journal of Financial and Quantitative Analysis, 26 (September 1991): 377–89.
+[^11]: See S. M. Turnbull and L. M. Wakeman, “A Quick Algorithm for Pricing European Average Options,” Journal of Financial and Quantitative Analysis, 26 (September 1991): 377–89.
 
 <!-- page 634 -->
 
@@ -576,8 +576,8 @@ $$
 \max(V_{T}-U_{T},0)
 $$
 
-[^14]: A formula for valuing this option was first produced by Margrabe.$^{12}$ Suppose that the ___________
-$^{12}$ See W. Margrabe, “The Value of an Option to Exchange One Asset for Another,” Journal of Finance, 33 (March 1978): 177–86.
+A formula for valuing this option was first produced by Margrabe.[^12] Suppose that the ___________
+[^12]: See W. Margrabe, “The Value of an Option to Exchange One Asset for Another,” Journal of Finance, 33 (March 1978): 177–86.
 
 <!-- page 635 -->
 
@@ -601,7 +601,7 @@ $$
 
 and $U_{0}$ and $V_{0}$ are the values of $U$ and $V$ at times zero.
 
-This result will be proved in Chapter 28. It is interesting to note that equation (26.5) is independent of the risk-free rate $r$. This is because, as $r$ increases, the growth rate of both asset prices in a risk-neutral world increases, but this is exactly offset by an increase in the discount rate. The variable $\hat{\sigma}$ is the volatility of $V/U$. Comparisons with equation (17.4) show that the option price is the same as the price of $U_{0}$ European call options on an asset worth $V/U$ when the strike price is 1.0, the risk-free interest rate is $q_{U}$, and the dividend yield on the asset is $q_{V}$. Mark Rubinstein shows that the American version of this option can be characterized similarly for valuation purposes.$^{13}$ It can be regarded as $U_{0}$ American options to buy an asset worth $V/U$ for 1.0 when the risk-free interest rate is $q_{U}$ and the dividend yield on the asset is $q_{V}$. The option can therefore be valued as described in Chapter 21 using a binomial tree.
+This result will be proved in Chapter 28. It is interesting to note that equation (26.5) is independent of the risk-free rate $r$. This is because, as $r$ increases, the growth rate of both asset prices in a risk-neutral world increases, but this is exactly offset by an increase in the discount rate. The variable $\hat{\sigma}$ is the volatility of $V/U$. Comparisons with equation (17.4) show that the option price is the same as the price of $U_{0}$ European call options on an asset worth $V/U$ when the strike price is 1.0, the risk-free interest rate is $q_{U}$, and the dividend yield on the asset is $q_{V}$. Mark Rubinstein shows that the American version of this option can be characterized similarly for valuation purposes.[^13] It can be regarded as $U_{0}$ American options to buy an asset worth $V/U$ for 1.0 when the risk-free interest rate is $q_{U}$ and the dividend yield on the asset is $q_{V}$. The option can therefore be valued as described in Chapter 21 using a binomial tree.
 
 An option to obtain the better or worse of two assets can be regarded as a position in one of the assets combined with an option to exchange it for the other asset:
 
@@ -619,7 +619,7 @@ Options involving two or more risky assets are sometimes referred to as rainbow 
 
 Probably the most popular option involving several assets is a European basket option. This is an option where the payoff is dependent on the value of a portfolio (or basket) of assets. The assets are usually either individual stocks or stock indices or currencies. A European basket option can be valued with Monte Carlo simulation, by assuming that the assets follow correlated geometric Brownian motion processes. A much faster approach is to calculate the first two moments of the basket at the maturity of the option in a risk-neutral world, and then assume that value of the basket is
 
-[^15]: $^{13}$ See M. Rubinstein, “One for Another,” Risk, July/August 1991: 30–32
+[^13]: See M. Rubinstein, “One for Another,” Risk, July/August 1991: 30–32
 
 <!-- page 636 -->
 
@@ -659,7 +659,7 @@ where $F_{0}$ is the forward price of the asset for a contract maturing at time 
 
 the price of a European call option with strike price $K$ and time to maturity $T$, and $p(K)$ is the price of a European put option with strike price $K$ and time to maturity $T$.
 
-This provides a way of valuing a variance swap.$^{14}$ The value of an agreement to receive the realized variance between time $0$ and time $T$ and pay a variance rate of $V_{K}$, with both being applied to a principal of $L_{var}$, is
+This provides a way of valuing a variance swap.[^14] The value of an agreement to receive the realized variance between time $0$ and time $T$ and pay a variance rate of $V_{K}$, with both being applied to a principal of $L_{var}$, is
 
 $$
 L_{\text{var}}[\hat{E}(\bar{V})-V_{K}]e^{-rT}\tag{26.7}
@@ -689,7 +689,7 @@ $$
 
 From equation (26.7), the value of the variance swap (in millions of dollars) is $100\times(0.0621-0.045)e^{-0.04\times0.25}=1.69$.
 
-[^15]: ^{14} See also K. Demeterfi, E. Derman, M. Kamal, and J. Zou, "A Guide to Volatility and Variance Swaps," The Journal of Derivatives, 6, 4 (Summer 1999), 9–32. For options on variance and volatility, see P. Carr and R. Lee, "Realized Volatility and Variance: Options via Swaps," Risk, May 2007, 76–83.
+[^14]: See also K. Demeterfi, E. Derman, M. Kamal, and J. Zou, "A Guide to Volatility and Variance Swaps," The Journal of Derivatives, 6, 4 (Summer 1999), 9–32. For options on variance and volatility, see P. Carr and R. Lee, "Realized Volatility and Variance: Options via Swaps," Risk, May 2007, 76–83.
 
 <!-- page 638 -->
 
@@ -757,7 +757,7 @@ www.cboe.com/micro/vix/vixwhite.pdf
 
 # 26.17 STATIC OPTIONS REPLICATION
 
-If the procedures described in Chapter 19 are used for hedging exotic options, some are easy to handle, but others are very difficult because of discontinuities (see Business Snapshot 26.1). For the difficult cases, a technique known as static options replication is sometimes useful.$^{15}$ This involves searching for a portfolio of actively traded options that approximately replicates the exotic option. Shorting this position provides the hedge.$^{16}$
+If the procedures described in Chapter 19 are used for hedging exotic options, some are easy to handle, but others are very difficult because of discontinuities (see Business Snapshot 26.1). For the difficult cases, a technique known as static options replication is sometimes useful.[^15] This involves searching for a portfolio of actively traded options that approximately replicates the exotic option. Shorting this position provides the hedge.[^16]
 
 The basic principle underlying static options replication is as follows. If two portfolios are worth the same on a certain boundary, they are also worth the same at all interior points of the boundary. Consider as an example a 9-month up-and-out call option on a non-dividend-paying stock where the stock price is 50, the strike price is 50, the barrier is 60, the risk-free interest rate is $10\%$ per annum, and the volatility is $30\%$ per annum. Suppose that $f(S,t)$ is the value of the option at time $t$ for a stock price of $S$. Any boundary in $(S,t)$ space can be used for the purposes of producing the replicating portfolio. A convenient one to choose is shown in Figure 26.1. It is defined by $S=60$ and $t=0.75$. The values of the up-and-out option on the boundary are given by
 
@@ -781,9 +781,9 @@ One way of matching the $f(60,t)$ boundary is to proceed as follows:
 
 and so on. Note that the options are chosen in sequence so that they have zero value on the parts of the boundary matched by earlier options.$^{17}$ The option with a strike price
 
-$^{15}$ See E. Derman, D. Ergener, and I. Kani, “Static Options Replication,” Journal of Derivatives 2, 4 (Summer 1995): 78–95.
+[^15]: See E. Derman, D. Ergener, and I. Kani, “Static Options Replication,” Journal of Derivatives 2, 4 (Summer 1995): 78–95.
 
-[^16]: $^{16}$ Technical Note 22 at www.rotman.utoronto.ca/~hull/TechnicalNotes provides an example of static replication. It shows that the variance rate of an asset can be replicated by a position in the asset and out-of-the-money options on the asset. This result, which leads to equation (26.6), can be used to hedge variance swaps.$^{17}$ This is not a requirement. If $K$ points on the boundary are to be matched, we can choose $K$ options and solve a set of $K$ linear equations to determine required positions in the options.
+[^16]: Technical Note 22 at www.rotman.utoronto.ca/~hull/TechnicalNotes provides an example of static replication. It shows that the variance rate of an asset can be replicated by a position in the asset and out-of-the-money options on the asset. This result, which leads to equation (26.6), can be used to hedge variance swaps.$^{17}$ This is not a requirement. If $K$ points on the boundary are to be matched, we can choose $K$ options and solve a set of $K$ linear equations to determine required positions in the options.
 
 <!-- page 640 -->
 
