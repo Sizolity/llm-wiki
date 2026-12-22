@@ -188,3 +188,23 @@ func TestAnalyzeMarkdownExpandsMath(t *testing.T) {
 		t.Fatalf("plain text = %q", info.PlainText)
 	}
 }
+
+func TestRenderMarkdownFootnotes(t *testing.T) {
+	md := []byte("正文脚注[^1]，公式 $x_1$。\n\n[^1]: 脚注内容 $y_2$。\n")
+	_, html, err := RenderMarkdown("wiki/fn.md", md)
+	if err != nil {
+		t.Fatalf("RenderMarkdown: %v", err)
+	}
+	wants := []string{
+		`<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>`,
+		`<li id="fn:1">`,
+		`class="footnote-backref"`,
+		`脚注内容 `,
+		`data-math-tex="y_2"`,
+	}
+	for _, want := range wants {
+		if !strings.Contains(html, want) {
+			t.Errorf("html missing %q\n%s", want, html)
+		}
+	}
+}

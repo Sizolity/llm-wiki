@@ -491,6 +491,34 @@ main#content {
   white-space: pre-wrap;
 }
 
+/* Footnotes */
+.footnote-ref {
+  font-size: 0.78em;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.footnotes {
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.footnotes hr {
+  display: none;
+}
+
+.footnotes ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.footnote-backref {
+  text-decoration: none;
+}
+
 @media (max-width: 900px) {
   .page-layout {
     grid-template-columns: minmax(0, 1fr);

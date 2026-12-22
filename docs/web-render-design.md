@@ -95,6 +95,10 @@ web/
 - 行内 `$` 遵循防误判规则：开头 `$` 后不能是空白或 `$`，结尾 `$` 前不能是空白且后面不能紧跟数字或 `$`；形如 `$5`、`$100` 的金额不当作公式。行内代码与围栏代码块中的 `$` 不提取。
 - 浏览器端使用本地 vendored 的 KaTeX（`/static/katex/`，含字体与 `LICENSE`）由 `static/math.js` 渲染 `data-math-tex` 元素；htmx 局部换页后在 `htmx:afterSwap` 重新渲染新内容。未启用 JavaScript 时保留原始 TeX 文本作为回退；无法解析的公式由 KaTeX 显示错误源码而不阻断页面。
 
+### 4.6 脚注
+
+- 启用 goldmark `extension.Footnote`：正文 `[^n]` 渲染为带 `footnote-ref` 类的上标链接（`#fn:n`），文末定义渲染为 `<div class="footnotes" role="doc-endnotes">` 脚注列表并带回链；样式见 `static/app.css` 的 Footnotes 段。来源文件中的脚注定义需与正文引用使用同一编号。
+
 ## 5. 前端与 htmx 交互
 
 ### 5.1 布局

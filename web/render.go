@@ -18,7 +18,7 @@ import (
 	"github.com/yuin/goldmark/util"
 )
 
-var mdParser = goldmark.New(goldmark.WithExtensions(extension.Table)).Parser()
+var mdParser = goldmark.New(goldmark.WithExtensions(extension.Table, extension.Footnote)).Parser()
 
 var (
 	schemeRe          = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9+.-]*:`)
@@ -293,7 +293,7 @@ func RenderMarkdown(sourcePath string, md []byte) (DocInfo, string, error) {
 		math:       math,
 	}
 	g := goldmark.New(
-		goldmark.WithExtensions(extension.Table),
+		goldmark.WithExtensions(extension.Table, extension.Footnote),
 		goldmark.WithRendererOptions(
 			renderer.WithNodeRenderers(util.Prioritized(cr, 100)),
 		),
