@@ -56,14 +56,12 @@
 
 ## 本地收录
 
-本工作区把英文影印版原 PDF 作为只读来源收录于 `sources/linear-algebra-strang/`：原件 442 页[2]，提取稿按原书目录拆为 13 个文件[3]：`chapters/` 存放前置内容（第 1–11 页）与 10 个正文章节（第 12–410 页），`reference/` 存放附录与索引（第 411–442 页）。每个文件开头标注来源与页码范围，正文以 `<!-- page N -->` 标记 PDF 页序；全书共享图片放书籍文件夹根下的 `images/`，由章节稿相对引用[3]。引用原文时宜按页标记对照 PDF 或按印刷页码对照原书。
+本工作区把英文影印版原 PDF 作为只读来源收录于 `sources/linear-algebra-strang/`：原件 442 页[2]，提取稿按原书目录拆为 13 个文件[2]：`chapters/` 存放前置内容（第 1–11 页）与 10 个正文章节（第 12–410 页），`reference/` 存放附录与索引（第 411–442 页）。每个文件开头标注来源与页码范围，正文以 `<!-- page N -->` 标记 PDF 页序；全书共享图片放书籍文件夹根下的 `images/`，由章节稿相对引用[2]。由于原件 PDF 超过 GitHub 单文件 100 MB 上限，仅保留在本地工作区而未纳入版本控制[2]。引用原文时宜按页标记对照 PDF 或按印刷页码对照原书。
 
 ## 参考
 
 1. [前置内容：版权页、目录与前言][c-strang-front]（PDF 第 1–11 页）
-2. [原书 PDF][c-strang-pdf]（第 6 版英文影印版，442 页）
-3. [提取与校验说明][c-strang-extraction]（目录结构、提取方式与已知留白）
+2. [提取与校验说明][c-strang-extraction]（目录结构、原件页数、提取方式与已知留白）
 
 [c-strang-front]: ../sources/linear-algebra-strang/chapters/00-front-matter.md
-[c-strang-pdf]: ../sources/linear-algebra-strang/linear-algebra-strang.pdf
 [c-strang-extraction]: ../sources/linear-algebra-strang/extraction.md
